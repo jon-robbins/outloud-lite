@@ -1,8 +1,9 @@
 # Commits and history
 
 This document owns the commit message, the staging discipline and the
-history rules. `AGENTS.md` §"Reporting and delivery" says when it is read
-and decides whether a commit is made at all.
+history rules. `AGENTS.md` §"Reporting and delivery" says when it is read;
+it is also where the duty to commit the current state, and the rule that
+publishing stays the user's call, live.
 
 - **(MUST)** Write semantic commit messages in the Conventional Commits
   format: `type(scope): subject`, e.g. `fix(search): keep results on

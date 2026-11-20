@@ -496,7 +496,9 @@ says which lines did not apply and why.
 10. The greenfield reflection was done, and the gap between what was built
     and what would be built from scratch is in the summary as a proposed
     refactoring — or the summary says there is none.
-11. The summary is a management summary in the user's language: what it
+11. The current state is committed (§"Reporting and delivery"); nothing
+    the work changed is left uncommitted in the working tree.
+12. The summary is a management summary in the user's language: what it
     means, what follows, what was not assessed, cited as `path:line`.
 
 ## Reporting and delivery
@@ -516,11 +518,19 @@ says which lines did not apply and why.
   main checkout works on the current branch and delivers as commits on it.
   A branch created for a task is named after the task. The summary names
   the mode that applied.
-- **(MUST NOT)** Commit, push or open a pull request without being asked.
-  The work is done when it is verified and reported; committing it is the
-  user's call, per task, and an instruction to commit in one task does not
+- **(MUST)** Commit the current state. Work that is verified and reported
+  is committed in the same turn, staged by path (`docs/COMMITS.md`), so
+  that nothing the session changed is left lying in the working tree.
+  Uncommitted work is invisible to every other session and to the user's
+  own checkout, it is gone with a reset, a stash or a branch switch, and
+  which change belonged to which step can afterwards only be guessed. A
+  change not worth committing is not worth leaving in the tree either —
+  revert it.
+- **(MUST NOT)** Push or open a pull request without being asked. A commit
+  is local and still revisable; publishing is neither, and it stays the
+  user's call, per task — an instruction to push in one task does not
   carry into the next.
-- **(MUST)** When asked to commit, rebase or open a pull request, read
+- **(MUST)** Before committing, rebasing or opening a pull request, read
   `docs/COMMITS.md` first and keep to it: the message format the changelog
   reads, staging by path so that another session's work is not swept into
   the commit, a rebase that adds no commits. Each of these fails silently
