@@ -203,7 +203,7 @@ private struct HistorySettings: View {
                     }
                     Picker("File format", selection: Bindable(app.settings).transcriptFileFormat) {
                         Text("JSONL — append to a single file").tag(TranscriptFileFormat.jsonl)
-                        Text("Text — one file per result").tag(TranscriptFileFormat.text)
+                        Text("Text — one file per day").tag(TranscriptFileFormat.text)
                         Text("JSON — one file per result").tag(TranscriptFileFormat.json)
                     }
                     Text(
