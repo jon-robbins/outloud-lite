@@ -81,3 +81,5 @@ mitigates it.>
 
 <What has to be decided by the user before or during the work.>
 ```
+
+- [Lean macOS fork](LEAN_MACOS.md) — implementation in progress. Design in [LEAN_MACOS_DESIGN.md](LEAN_MACOS_DESIGN.md).
