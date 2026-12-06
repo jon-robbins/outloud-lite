@@ -27,7 +27,7 @@ public struct PrivacyNotice: View {
                 period == .nothing
                     ? localized("Outloud keeps no results and no recordings.")
                     : localized(
-                        "Results and their recordings are kept on this device for \(period.title), then deleted."
+                        "Text results are kept on this device for \(period.title), then deleted."
                     ))
         }
     }

@@ -11,9 +11,17 @@ public protocol Cleaning: Sendable {
     func clean(_ transcript: String) async throws -> String
     /// Cleans up with the spellings the user keeps (`CleanupPrompt` rule 9).
     func clean(_ transcript: String, spellings: [String]) async throws -> String
+    func clean(_ transcript: String, spellings: [String], context: CleanupContext) async throws
+        -> String
 }
 
 extension Cleaning {
+    public func clean(_ transcript: String, spellings: [String], context: CleanupContext)
+        async throws -> String
+    {
+        try await clean(transcript, spellings: spellings)
+    }
+
     /// A cleaner that reads no spellings cleans up without them.
     public func clean(_ transcript: String, spellings: [String]) async throws -> String {
         try await clean(transcript)
@@ -53,6 +61,12 @@ public struct DictationOutcome: Equatable, Sendable {
 
     /// The text Outloud hands over.
     public var result: String { cleaned ?? transcript }
+
+    /// Separate successive pasted dictations without altering canonical history text.
+    public var pasteText: String {
+        guard let last = result.last, !last.isWhitespace else { return result }
+        return result + " "
+    }
 }
 
 public enum DictationError: Error, Equatable, Sendable {
@@ -66,6 +80,7 @@ public struct DictationPipeline: Sendable {
     /// Recordings shorter than this are not transcribed.
     public static let minimumSamples = Int(AudioRecorder.sampleRate * 0.3)
 
+    private let context: CleanupContext
     private let transcriber: any Transcribing
     private let cleaner: (any Cleaning)?
     private let corrections: [Correction]
@@ -74,8 +89,10 @@ public struct DictationPipeline: Sendable {
     ///   - cleaner: `nil` when cleanup is off.
     ///   - corrections: The user's corrections (`CorrectionStore`).
     public init(
-        transcriber: any Transcribing, cleaner: (any Cleaning)?, corrections: [Correction] = []
+        transcriber: any Transcribing, cleaner: (any Cleaning)?, corrections: [Correction] = [],
+        context: CleanupContext = .empty
     ) {
+        self.context = context
         self.transcriber = transcriber
         self.cleaner = cleaner
         self.corrections = corrections
@@ -106,7 +123,7 @@ public struct DictationPipeline: Sendable {
             let prepared = HesitationFilter.apply(to: transcript)
             let spellings = corrections.filter { $0.heard == nil }
                 .sorted { $0.uses > $1.uses }.map(\.meant)
-            let answer = try await cleaner.clean(prepared, spellings: spellings)
+            let answer = try await cleaner.clean(prepared, spellings: spellings, context: context)
             let cleaned = CleanupPrompt.sanitize(answer)
             guard Self.isUsable(cleaned, for: prepared) else {
                 // Lengths and timings only: the texts are personal data.

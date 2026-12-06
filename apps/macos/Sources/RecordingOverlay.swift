@@ -32,15 +32,21 @@ final class RecordingOverlay {
         panel.contentView = NSHostingView(rootView: OverlayView(model: model))
     }
 
-    func bind(to dictation: DictationController, pauser: PlaybackPauser) {
+    func bind(to dictation: DictationController) {
         model.dictation = dictation
-        model.pauser = pauser
     }
 
     func show() {
         model.delivery = nil
-        model.learned = nil
+        model.message = nil
         present()
+    }
+
+    func showMessage(_ text: String, briefly: Bool = false) {
+        model.delivery = nil
+        model.message = text
+        present()
+        if briefly { hide(after: .seconds(4)) }
     }
 
     /// Shows the current state — a failure, say — for a moment.
@@ -49,20 +55,12 @@ final class RecordingOverlay {
         hide(after: .seconds(3))
     }
 
-    func showDelivery(_ delivery: AutoPaster.Delivery) {
-        model.learned = nil
+    func showDelivery(_ delivery: AutoPaster.Delivery, cleanupFallback: Bool = false) {
+        model.message = nil
+        model.cleanupFallback = cleanupFallback
         model.delivery = delivery
         present()
-        hide(after: .seconds(delivery == .pasted ? 1 : 3))
-    }
-
-    /// Says which correction Outloud learned from the user's edit (ADR 0040); the menu bar panel
-    /// offers to undo it.
-    func showLearned(_ correction: Correction) {
-        model.delivery = nil
-        model.learned = correction
-        present()
-        hide(after: .seconds(4))
+        hide(after: .seconds(delivery == .pasted && !cleanupFallback ? 1 : 4))
     }
 
     /// Fades the pill out, then takes the panel away.
@@ -101,17 +99,17 @@ final class RecordingOverlay {
 @Observable
 final class OverlayModel {
     var dictation: DictationController?
-    var pauser: PlaybackPauser?
+    var message: String?
+    var cleanupFallback = false
     var delivery: AutoPaster.Delivery?
-    var learned: Correction?
     var isVisible = false
 }
 
 /// What the pill shows: a state of the dictation, or how its result was delivered.
 private enum PillContent: Equatable {
+    case message(String)
     case status(DictationState)
     case delivery(AutoPaster.Delivery)
-    case learned(Correction)
 }
 
 private struct OverlayView: View {
@@ -149,7 +147,7 @@ private struct OverlayView: View {
 
     /// The content the model asks for.
     private var target: PillContent? {
-        if let learned = model.learned { return .learned(learned) }
+        if let message = model.message { return .message(message) }
         if let delivery = model.delivery { return .delivery(delivery) }
         return model.dictation.map { .status($0.state) }
     }
@@ -252,15 +250,25 @@ private struct OverlayView: View {
     private func content(of content: PillContent?) -> some View {
         HStack(spacing: Tokens.Spacing.m) {
             switch content {
+            case .message(let text):
+                Text(text)
             case .delivery(let delivery):
                 let succeeded = delivery == .pasted
                 Image(systemName: Self.symbol(for: delivery))
                     .foregroundStyle(succeeded ? Tokens.success : Tokens.accent)
-                Text(Self.message(for: delivery))
-                    .font(Tokens.detail)
-                    .lineLimit(2)
-                    .frame(maxWidth: Tokens.overlayTextWidth)
-                    .fixedSize(horizontal: false, vertical: true)
+                Text(
+                    model.dictation?.historyError != nil
+                        ? String(localized: "File could not be saved. Check History in Settings.")
+                            + " " + Self.message(for: delivery)
+                        : model.cleanupFallback
+                            ? String(localized: "Raw transcript used. Cleanup was unavailable.")
+                                + " "
+                                + Self.message(for: delivery) : Self.message(for: delivery)
+                )
+                .font(Tokens.detail)
+                .lineLimit(2)
+                .frame(maxWidth: Tokens.overlayTextWidth)
+                .fixedSize(horizontal: false, vertical: true)
             case .status(let state):
                 // A step still shown after the dictation moved on is complete: its ring full, the
                 // line flat, rather than the next step's values.
@@ -270,31 +278,14 @@ private struct OverlayView: View {
                         state: state, progress: isLive ? model.dictation?.progress : 1,
                         secondsLeft: isLive ? model.dictation?.secondsLeft : nil,
                         voice: model.dictation?.voice)
-                    // What still sounds after the pause command, which the microphone may pick
-                    // up (ADR 0025).
-                    if state == .recording, model.pauser?.hearsBackgroundAudio == true {
-                        Label(
-                            "Something is playing in the background",
-                            systemImage: "speaker.wave.2.fill"
-                        )
-                        .font(Tokens.caption)
-                        .foregroundStyle(Tokens.warning)
-                        .transition(.opacity)
-                    }
+
                 }
                 if case .failed(let failure) = state {
                     Text(FailureNotice.message(for: failure))
                         .font(Tokens.caption)
                         .lineLimit(2)
                 }
-            case .learned(let correction):
-                Image(systemName: "character.cursor.ibeam")
-                    .foregroundStyle(Tokens.accent)
-                Text(Self.message(for: correction))
-                    .font(Tokens.detail)
-                    .lineLimit(2)
-                    .frame(maxWidth: Tokens.overlayTextWidth)
-                    .fixedSize(horizontal: false, vertical: true)
+
             case nil:
                 EmptyView()
             }
@@ -314,23 +305,13 @@ private struct OverlayView: View {
     private static func symbol(for delivery: AutoPaster.Delivery) -> String {
         switch delivery {
         case .pasted: "checkmark.circle.fill"
-        case .waiting: "clock.fill"
         case .copied: "doc.on.clipboard"
         }
-    }
-
-    static func message(for correction: Correction) -> String {
-        String(
-            localized:
-                "Learned: “\(correction.heard ?? correction.meant)” → “\(correction.meant)”. Undo it in the menu bar."
-        )
     }
 
     static func message(for delivery: AutoPaster.Delivery) -> String {
         switch delivery {
         case .pasted: String(localized: "Pasted")
-        case .waiting(let app):
-            String(localized: "Pastes into \(app) when you are back in the text field.")
         case .copied(.noPermission):
             String(localized: "Copied — press ⌘V. Allow Accessibility to paste automatically.")
         case .copied(.noTextField): String(localized: "Copied — press ⌘V where you want the text.")

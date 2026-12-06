@@ -40,6 +40,26 @@
           }
         }
       }
+    },
+    "The result could not be saved to history. It is still available on the clipboard.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Ergebnis konnte nicht im Verlauf gespeichert werden. Es ist weiterhin in der Zwischenablage verfügbar."
+          }
+        }
+      }
+    },
+    "The transcript file could not be saved. Check the selected folder. The result is still available on the clipboard.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Transkriptdatei konnte nicht gespeichert werden. Prüfe den ausgewählten Ordner. Das Ergebnis ist weiterhin in der Zwischenablage verfügbar."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

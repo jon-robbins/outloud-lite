@@ -1,22 +1,17 @@
 # End-to-end coverage (`apps/macos`)
 
-Executed as `apps/macos/AGENTS.md` §"End-to-end test plans" says.
+Execute the current fork flow under the user's approved verification session. Historical upstream test plans cover features removed from the Mac release and do not define its present acceptance criteria.
 
-| Screen or route | Plan | Note |
+| Screen or route | Plan | Current state |
 | --- | --- | --- |
-| Setup window | `first-launch.md` | |
-| Menu bar panel | `dictation.md`, `first-launch.md` | |
-| Menu bar panel's queue of what waits to be pasted, the icon's clock | `pending-pastes.md` | Needs Messages and TextEdit |
-| Menu bar panel's results, stepped through with buttons and ← → | `browse-results.md` | |
-| Menu bar icon's right-click menu | `settings.md` | |
-| Recording overlay | `dictation.md` | |
-| Auto-paste and clipboard fallback | `dictation.md` | |
-| Paste on return (leaving the field while a dictation is processed) | `paste-on-return.md` | Needs Messages, Claude and TextEdit |
-| Settings › General | `settings.md` | |
-| Settings › General › Send with Return, the Return after a paste | `return-after-paste.md` | Needs Claude and TextEdit |
-| Open at login | `first-launch.md`, `settings.md` | Log out and in once |
-| Settings › Models | `models.md` | |
-| Settings › Corrections, corrected dictations, a correction learned from an edit | `corrections.md` | Needs TextEdit and a password field in Safari |
-| Settings › History, Privacy | `settings.md` | |
-| Settings › Lip Reading, the silent practice, dictation read from the lips | `lip-reading.md` | Needs a camera and the installed lip-reading model |
-| History window | `history.md` | |
+| Setup and permissions | `lean-dictation.md` | Live verification pending |
+| Menu bar and shortcut | `lean-dictation.md` | Live verification pending |
+| Recording/transcription/cleanup popup | `lean-dictation.md` | Fixture pipeline passed; live pass pending |
+| Automatic paste and clipboard recovery | `lean-dictation.md` | Clipboard fixture passed; AX insertion pending |
+| General and Models settings | `lean-dictation.md` | Build passed; live pass pending |
+| History search, detail, copy and deletion | `lean-dictation.md` | Persistence/pagination tests passed; live pass pending |
+| Privacy and acknowledgements | `lean-dictation.md` | Content updated; live pass pending |
+
+Additional non-UI evidence is in [the verification record](../../../docs/verification-lean-macos.md). Actual microphone/keyboard/Accessibility tests, VoiceOver and clean-install publication checks remain required before release.
+
+- [Dictation controls, settings and transcript files](dictation-controls.md).

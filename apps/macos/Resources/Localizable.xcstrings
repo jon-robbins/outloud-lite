@@ -1,1198 +1,1467 @@
 {
-  "sourceLanguage" : "en",
-  "strings" : {
-    "%@ is used by another app. Choose another shortcut in Settings." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ wird von einer anderen App verwendet. Wähle in den Einstellungen ein anderes Kürzel."
+  "sourceLanguage": "en",
+  "strings": {
+    "%@ is used by another app. Choose another shortcut in Settings.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ wird von einer anderen App verwendet. Wähle in den Einstellungen ein anderes Kürzel."
           }
         }
       }
     },
-    "%@ needs Accessibility access. Until it is allowed, hold %@." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ braucht Zugriff auf die Bedienungshilfen. Bis er erlaubt ist, halte %@."
+    "%@ needs Accessibility access. Until it is allowed, hold %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ braucht Zugriff auf die Bedienungshilfen. Bis er erlaubt ist, halte %@."
           }
         }
       }
     },
-    "%@ – good enough from %@" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ – gut genug ab %2$@"
+    "%@ – good enough from %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ – gut genug ab %2$@"
           }
         }
       }
     },
-    "%@ – good enough to use" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ – gut genug zum Benutzen"
+    "%@ – good enough to use": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ – gut genug zum Benutzen"
           }
         }
       }
     },
-    "%@, from %lld samples" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@, aus %2$lld Beispielen"
+    "%@, from %lld samples": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, aus %2$lld Beispielen"
           }
         }
       }
     },
-    "%lld, %lld of them silent – %@" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$lld, davon %2$lld ohne Ton – %3$@"
+    "%lld, %lld of them silent – %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld, davon %2$lld ohne Ton – %3$@"
           }
         }
       }
     },
-    "Accessibility access" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zugriff für Bedienungshilfen"
+    "Accessibility access": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zugriff für Bedienungshilfen"
           }
         }
       }
     },
-    "Accuracy" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Genauigkeit"
+    "Accuracy": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Genauigkeit"
           }
         }
       }
     },
-    "Acknowledgements" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Danksagungen"
+    "Acknowledgements": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danksagungen"
           }
         }
       }
     },
-    "After %lld more samples" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nach %lld weiteren Beispielen"
+    "After %lld more samples": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach %lld weiteren Beispielen"
           }
         }
       }
     },
-    "Allow Accessibility…" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bedienungshilfen erlauben …"
+    "Allow Accessibility…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bedienungshilfen erlauben …"
           }
         }
       }
     },
-    "Allowed" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Erlaubt"
+    "Allowed": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlaubt"
           }
         }
       }
     },
-    "Allow…" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Erlauben …"
+    "Allow…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlauben …"
           }
         }
       }
     },
-    "Always, without sound" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Immer, ohne Ton"
+    "Always, without sound": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Immer, ohne Ton"
           }
         }
       }
     },
-    "Camera access" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kamerazugriff"
+    "Camera access": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamerazugriff"
           }
         }
       }
     },
-    "Check for Updates…" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nach Updates suchen …"
+    "Check for Updates…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach Updates suchen …"
           }
         }
       }
     },
-    "Clean up the transcript" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Transkript bereinigen"
+    "Clean up the transcript": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transkript bereinigen"
           }
         }
       }
     },
-    "Cleanup" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bereinigung"
+    "Cleanup": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereinigung"
           }
         }
       }
     },
-    "Click Start, then mouth the sentence without sound." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Klicke auf „Start“ und forme dann den Satz ohne Ton."
+    "Click Start, then mouth the sentence without sound.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klicke auf „Start“ und forme dann den Satz ohne Ton."
           }
         }
       }
     },
-    "Close" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Schließen"
+    "Close": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schließen"
           }
         }
       }
     },
-    "Copied — press ⌘V where you want the text." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kopiert – drücke ⌘V dort, wo der Text hin soll."
+    "Copied — press ⌘V where you want the text.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiert – drücke ⌘V dort, wo der Text hin soll."
           }
         }
       }
     },
-    "Copied — press ⌘V." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kopiert – drücke ⌘V."
+    "Copied — press ⌘V.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiert – drücke ⌘V."
           }
         }
       }
     },
-    "Copied — press ⌘V. Allow Accessibility to paste automatically." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kopiert – drücke ⌘V. Erlaube Bedienungshilfen, um automatisch einzufügen."
+    "Copied — press ⌘V. Allow Accessibility to paste automatically.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiert – drücke ⌘V. Erlaube Bedienungshilfen, um automatisch einzufügen."
           }
         }
       }
     },
-    "Delete All" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Alle löschen"
+    "Delete All": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle löschen"
           }
         }
       }
     },
-    "Delete all results?" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Alle Ergebnisse löschen?"
+    "Delete all results?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Ergebnisse löschen?"
           }
         }
       }
     },
-    "Delete All Results…" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Alle Ergebnisse löschen …"
+    "Delete All Results…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Ergebnisse löschen …"
           }
         }
       }
     },
-    "Delete all samples?" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Alle Beispiele löschen?"
+    "Delete all samples?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Beispiele löschen?"
           }
         }
       }
     },
-    "Delete Samples…" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Beispiele löschen …"
+    "Delete Samples…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beispiele löschen …"
           }
         }
       }
     },
-    "Dictating" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Diktieren"
+    "Dictating": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diktieren"
           }
         }
       }
     },
-    "Dictations wait to be pasted" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Diktate warten aufs Einfügen"
+    "Dictations wait to be pasted": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diktate warten aufs Einfügen"
           }
         }
       }
     },
-    "Done" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fertig"
+    "Done": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fertig"
           }
         }
       }
     },
-    "Each result keeps the transcript, the recording and the cleaned version. A shorter period also applies to results already kept." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zu jedem Ergebnis gehören das Transkript, die Aufnahme und die bereinigte Fassung. Ein kürzerer Zeitraum gilt auch für bereits behaltene Ergebnisse."
+    "Each result keeps the transcript, the recording and the cleaned version. A shorter period also applies to results already kept.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu jedem Ergebnis gehören das Transkript, die Aufnahme und die bereinigte Fassung. Ein kürzerer Zeitraum gilt auch für bereits behaltene Ergebnisse."
           }
         }
       }
     },
-    "English" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Englisch"
+    "English": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Englisch"
           }
         }
       }
     },
-    "Experimental" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Experimentell"
+    "Experimental": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Experimentell"
           }
         }
       }
     },
-    "General" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Allgemein"
+    "General": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allgemein"
           }
         }
       }
     },
-    "German" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deutsch"
+    "German": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deutsch"
           }
         }
       }
     },
-    "History" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Verlauf"
+    "History": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verlauf"
           }
         }
       }
     },
-    "History…" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Verlauf …"
+    "History…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verlauf …"
           }
         }
       }
     },
-    "Hold %@ anywhere, speak, and release. Outloud asks for the microphone once. To paste into the active text field automatically, it also needs Accessibility access; without it, the result is copied to the clipboard." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Halte überall %@ gedrückt, sprich und lass los. Outloud fragt einmal nach dem Mikrofon. Um automatisch ins aktive Textfeld einzufügen, braucht es außerdem Zugriff für Bedienungshilfen; ohne ihn landet das Ergebnis in der Zwischenablage."
+    "Hold %@ anywhere, speak, and release. Outloud asks for the microphone once. To paste into the active text field automatically, it also needs Accessibility access; without it, the result is copied to the clipboard.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halte überall %@ gedrückt, sprich und lass los. Outloud fragt einmal nach dem Mikrofon. Um automatisch ins aktive Textfeld einzufügen, braucht es außerdem Zugriff für Bedienungshilfen; ohne ihn landet das Ergebnis in der Zwischenablage."
           }
         }
       }
     },
-    "Hold %@ to dictate, release it to paste." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Halte %@ zum Diktieren, lass los zum Einfügen."
+    "Hold %@ to dictate, release it to paste.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halte %@ zum Diktieren, lass los zum Einfügen."
           }
         }
       }
     },
-    "Hold the shortcut while you speak; Outloud transcribes when you release it." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Halte das Kürzel, während du sprichst; Outloud transkribiert, wenn du loslässt."
+    "Hold the shortcut while you speak; Outloud transcribes when you release it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halte das Kürzel, während du sprichst; Outloud transkribiert, wenn du loslässt."
           }
         }
       }
     },
-    "Language" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sprache"
+    "Language": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprache"
           }
         }
       }
     },
-    "Last learned" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zuletzt gelernt"
+    "Last learned": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zuletzt gelernt"
           }
         }
       }
     },
-    "Learn from my dictations" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aus meinen Diktaten lernen"
+    "Learn from my dictations": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus meinen Diktaten lernen"
           }
         }
       }
     },
-    "Learn Now" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jetzt lernen"
+    "Learn Now": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jetzt lernen"
           }
         }
       }
     },
-    "Learned: words misread fell from %@ to %@." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gelernt: falsch gelesene Wörter sanken von %1$@ auf %2$@."
+    "Learned: words misread fell from %@ to %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelernt: falsch gelesene Wörter sanken von %1$@ auf %2$@."
           }
         }
       }
     },
-    "Learning failed." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Das Lernen ist fehlgeschlagen."
+    "Learning failed.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Lernen ist fehlgeschlagen."
           }
         }
       }
     },
-    "Learning from your samples…" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lernt aus deinen Beispielen …"
+    "Learning from your samples…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lernt aus deinen Beispielen …"
           }
         }
       }
     },
-    "Learning lip reading" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lernt Lippenlesen"
+    "Learning lip reading": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lernt Lippenlesen"
           }
         }
       }
     },
-    "Lip Reading" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lippenlesen"
+    "Lip Reading": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lippenlesen"
           }
         }
       }
     },
-    "Lip reading is experimental: it still misreads many words, and reads you better the more it learns from your dictations. It needs its model on this Mac." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lippenlesen ist experimentell: Es liest noch viele Wörter falsch und liest dich besser, je mehr es aus deinen Diktaten lernt. Es braucht sein Modell auf diesem Mac."
+    "Lip reading is experimental: it still misreads many words, and reads you better the more it learns from your dictations. It needs its model on this Mac.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lippenlesen ist experimentell: Es liest noch viele Wörter falsch und liest dich besser, je mehr es aus deinen Diktaten lernt. Es braucht sein Modell auf diesem Mac."
           }
         }
       }
     },
-    "Lip reading is ready" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lippenlesen ist bereit"
+    "Lip reading is ready": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lippenlesen ist bereit"
           }
         }
       }
     },
-    "macOS asks you to allow Outloud in Login Items." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "macOS bittet dich, Outloud in den Anmeldeobjekten zu erlauben."
+    "macOS asks you to allow Outloud in Login Items.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS bittet dich, Outloud in den Anmeldeobjekten zu erlauben."
           }
         }
       }
     },
-    "macOS did not allow it. Add Outloud in System Settings › General › Login Items." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "macOS hat es nicht erlaubt. Füge Outloud unter Systemeinstellungen › Allgemein › Anmeldeobjekte hinzu."
+    "macOS did not allow it. Add Outloud in System Settings › General › Login Items.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS hat es nicht erlaubt. Füge Outloud unter Systemeinstellungen › Allgemein › Anmeldeobjekte hinzu."
           }
         }
       }
     },
-    "Measured on %lld held-back sentences" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gemessen an %lld zurückgehaltenen Sätzen"
+    "Measured on %lld held-back sentences": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemessen an %lld zurückgehaltenen Sätzen"
           }
         }
       }
     },
-    "Model" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Modell"
+    "Model": {
+      "extractionState": "stale",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modell"
           }
         }
       }
     },
-    "Models" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Modelle"
+    "Models": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modelle"
           }
         }
       }
     },
-    "More samples are needed to learn from." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zum Lernen braucht es mehr Beispiele."
+    "More samples are needed to learn from.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zum Lernen braucht es mehr Beispiele."
           }
         }
       }
     },
-    "Mouth the sentence without sound, looking at the camera. Then click Done." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Forme den Satz ohne Ton und schau dabei in die Kamera. Klicke dann auf „Fertig“."
+    "Mouth the sentence without sound, looking at the camera. Then click Done.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forme den Satz ohne Ton und schau dabei in die Kamera. Klicke dann auf „Fertig“."
           }
         }
       }
     },
-    "Music or a video that plays pauses while you hold the shortcut and plays on afterwards. Outloud listens to the sound of other apps to tell, and needs Accessibility access." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Musik oder ein Video, das gerade läuft, pausiert, solange du das Kürzel hältst, und spielt danach weiter. Outloud hört dafür in den Ton anderer Apps hinein und braucht Zugriff für Bedienungshilfen."
+    "Music or a video that plays pauses while you hold the shortcut and plays on afterwards. Outloud listens to the sound of other apps to tell, and needs Accessibility access.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Musik oder ein Video, das gerade läuft, pausiert, solange du das Kürzel hältst, und spielt danach weiter. Outloud hört dafür in den Ton anderer Apps hinein und braucht Zugriff für Bedienungshilfen."
           }
         }
       }
     },
-    "Music or a video that plays pauses while you hold the shortcut. To play it on afterwards, Outloud needs to hear whether it paused: allow it to record system audio." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Musik oder ein Video, das gerade läuft, pausiert, solange du das Kürzel hältst. Damit es danach weiterspielt, muss Outloud hören, ob es pausiert hat: Erlaube Outloud, Systemaudio aufzunehmen."
+    "Music or a video that plays pauses while you hold the shortcut. To play it on afterwards, Outloud needs to hear whether it paused: allow it to record system audio.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Musik oder ein Video, das gerade läuft, pausiert, solange du das Kürzel hältst. Damit es danach weiterspielt, muss Outloud hören, ob es pausiert hat: Erlaube Outloud, Systemaudio aufzunehmen."
           }
         }
       }
     },
-    "Next learning" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nächstes Lernen"
+    "Next learning": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nächstes Lernen"
           }
         }
       }
     },
-    "No face was seen. Sit in front of the camera and try again." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Es war kein Gesicht zu sehen. Setz dich vor die Kamera und versuche es noch einmal."
+    "No face was seen. Sit in front of the camera and try again.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es war kein Gesicht zu sehen. Setz dich vor die Kamera und versuche es noch einmal."
           }
         }
       }
     },
-    "Not measured yet" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Noch nicht gemessen"
+    "Not measured yet": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch nicht gemessen"
           }
         }
       }
     },
-    "Not yet" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Noch nicht"
+    "Not yet": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch nicht"
           }
         }
       }
     },
-    "Nothing learned this time: %@ words misread, %@ before. The earlier state stays." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Diesmal nichts gelernt: %1$@ Wörter falsch gelesen, vorher %2$@. Der bisherige Stand bleibt."
+    "Nothing learned this time: %@ words misread, %@ before. The earlier state stays.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diesmal nichts gelernt: %1$@ Wörter falsch gelesen, vorher %2$@. Der bisherige Stand bleibt."
           }
         }
       }
     },
-    "Now" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jetzt"
+    "Now": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jetzt"
           }
         }
       }
     },
-    "Off" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aus"
+    "Off": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus"
           }
         }
       }
     },
-    "Open at login" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bei der Anmeldung öffnen"
+    "Open at login": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bei der Anmeldung öffnen"
           }
         }
       }
     },
-    "Open Login Items…" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Anmeldeobjekte öffnen …"
+    "Open Login Items…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anmeldeobjekte öffnen …"
           }
         }
       }
     },
-    "Open Outloud at login" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Outloud bei der Anmeldung öffnen"
+    "Open Outloud at login": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outloud bei der Anmeldung öffnen"
           }
         }
       }
     },
-    "Outloud needs its models before you can dictate." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Outloud braucht seine Modelle, bevor du diktieren kannst."
+    "Outloud needs its models before you can dictate.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outloud braucht seine Modelle, bevor du diktieren kannst."
           }
         }
       }
     },
-    "Outloud now reads your lips in %@ well enough to dictate without sound. Choose a mode in Settings › Lip Reading." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Outloud liest deine Lippen auf %@ jetzt gut genug, um ohne Ton zu diktieren. Wähle einen Modus unter Einstellungen › Lippenlesen."
+    "Outloud now reads your lips in %@ well enough to dictate without sound. Choose a mode in Settings › Lip Reading.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outloud liest deine Lippen auf %@ jetzt gut genug, um ohne Ton zu diktieren. Wähle einen Modus unter Einstellungen › Lippenlesen."
           }
         }
       }
     },
-    "Outloud waits in the menu bar, so the shortcut works right after you log in." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Outloud wartet in der Menüleiste, damit der Kurzbefehl direkt nach der Anmeldung funktioniert."
+    "Outloud waits in the menu bar, so the shortcut works right after you log in.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outloud wartet in der Menüleiste, damit der Kurzbefehl direkt nach der Anmeldung funktioniert."
           }
         }
       }
     },
-    "Paste into the active text field" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ins aktive Textfeld einfügen"
+    "Paste into the active text field": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ins aktive Textfeld einfügen"
           }
         }
       }
     },
-    "Pasted" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eingefügt"
+    "Pasted": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eingefügt"
           }
         }
       }
     },
-    "Pastes into %@ when you are back in the text field." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wird in %@ eingefügt, sobald du wieder im Textfeld bist."
+    "Pastes into %@ when you are back in the text field.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird in %@ eingefügt, sobald du wieder im Textfeld bist."
           }
         }
       }
     },
-    "Pause playback while dictating" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wiedergabe beim Diktieren pausieren"
+    "Pause playback while dictating": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiedergabe beim Diktieren pausieren"
           }
         }
       }
     },
-    "Practise Silently…" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ohne Ton üben …"
+    "Practise Silently…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne Ton üben …"
           }
         }
       }
     },
-    "Preparing sample %lld of %lld" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bereitet Beispiel %lld von %lld vor"
+    "Preparing sample %lld of %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereitet Beispiel %lld von %lld vor"
           }
         }
       }
     },
-    "Privacy" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Datenschutz"
+    "Privacy": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datenschutz"
           }
         }
       }
     },
-    "Push-to-talk shortcut" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Push-to-talk-Kürzel"
+    "Push-to-talk shortcut": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Push-to-talk-Kürzel"
           }
         }
       }
     },
-    "Quit Outloud" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Outloud beenden"
+    "Quit Outloud": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outloud beenden"
           }
         }
       }
     },
-    "Read the lips" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lippen lesen"
+    "Read the lips": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lippen lesen"
           }
         }
       }
     },
-    "Recording system audio" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Systemaudio aufnehmen"
+    "Recording system audio": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Systemaudio aufnehmen"
           }
         }
       }
     },
-    "Removes filler words, fixes punctuation and sets paragraphs, without changing what you said." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Entfernt Füllwörter, korrigiert die Zeichensetzung und setzt Absätze, ohne zu ändern, was du gesagt hast."
+    "Removes filler words, fixes punctuation and sets paragraphs, without changing what you said.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entfernt Füllwörter, korrigiert die Zeichensetzung und setzt Absätze, ohne zu ändern, was du gesagt hast."
           }
         }
       }
     },
-    "Round %lld of %lld" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Runde %lld von %lld"
+    "Round %lld of %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Runde %lld von %lld"
           }
         }
       }
     },
-    "Samples kept" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gespeicherte Beispiele"
+    "Samples kept": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gespeicherte Beispiele"
           }
         }
       }
     },
-    "Select a result" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wähle ein Ergebnis"
+    "Select a result": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle ein Ergebnis"
           }
         }
       }
     },
-    "Sentence %lld of %lld" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Satz %1$lld von %2$lld"
+    "Sentence %lld of %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satz %1$lld von %2$lld"
           }
         }
       }
     },
-    "Set Up Outloud" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Outloud einrichten"
+    "Set Up Outloud": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outloud einrichten"
           }
         }
       }
     },
-    "Set Up Outloud…" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Outloud einrichten …"
+    "Set Up Outloud…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outloud einrichten …"
           }
         }
       }
     },
-    "Settings" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Einstellungen"
+    "Settings": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einstellungen"
           }
         }
       }
     },
-    "Settings…" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Einstellungen …"
+    "Settings…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einstellungen …"
           }
         }
       }
     },
-    "Skip" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Überspringen"
+    "Skip": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Überspringen"
           }
         }
       }
     },
-    "Something is playing in the background" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Im Hintergrund läuft etwas"
+    "Something is playing in the background": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im Hintergrund läuft etwas"
           }
         }
       }
     },
-    "Start" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Start"
+    "Start": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start"
           }
         }
       }
     },
-    "The camera is starting…" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Kamera startet …"
+    "The camera is starting…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Kamera startet …"
           }
         }
       }
     },
-    "The language follows what you last dictated aloud. To mouth words in the other one, choose it here first." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Sprache folgt dem, was du zuletzt laut diktiert hast. Um Wörter in der anderen lautlos zu sprechen, wähle sie vorher hier aus."
+    "The language follows what you last dictated aloud. To mouth words in the other one, choose it here first.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Sprache folgt dem, was du zuletzt laut diktiert hast. Um Wörter in der anderen lautlos zu sprechen, wähle sie vorher hier aus."
           }
         }
       }
     },
-    "The pictures of your mouth and what Outloud learned from them are deleted from this Mac." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Bilder deines Mundes und was Outloud daraus gelernt hat, werden von diesem Mac gelöscht."
+    "The pictures of your mouth and what Outloud learned from them are deleted from this Mac.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Bilder deines Mundes und was Outloud daraus gelernt hat, werden von diesem Mac gelöscht."
           }
         }
       }
     },
-    "This shortcut is used by another app. Choose another one." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dieses Kürzel wird von einer anderen App verwendet. Wähle ein anderes."
+    "This shortcut is used by another app. Choose another one.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses Kürzel wird von einer anderen App verwendet. Wähle ein anderes."
           }
         }
       }
     },
-    "To paste automatically, Outloud needs Accessibility access." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zum automatischen Einfügen braucht Outloud Zugriff für Bedienungshilfen."
+    "To paste automatically, Outloud needs Accessibility access.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zum automatischen Einfügen braucht Outloud Zugriff für Bedienungshilfen."
           }
         }
       }
     },
-    "Transcription" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Transkription"
+    "Transcription": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transkription"
           }
         }
       }
     },
-    "Transcripts, recordings and cleaned versions are deleted from this Mac." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Transkripte, Aufnahmen und bereinigte Fassungen werden von diesem Mac gelöscht."
+    "Transcripts, recordings and cleaned versions are deleted from this Mac.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transkripte, Aufnahmen und bereinigte Fassungen werden von diesem Mac gelöscht."
           }
         }
       }
     },
-    "When the model is installed" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sobald das Modell installiert ist"
+    "When the model is installed": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sobald das Modell installiert ist"
           }
         }
       }
     },
-    "When there is no sound" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wenn kein Ton zu hören ist"
+    "When there is no sound": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn kein Ton zu hören ist"
           }
         }
       }
     },
-    "When this Mac is idle and plugged in" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wenn dieser Mac nicht benutzt wird und am Strom hängt"
+    "When this Mac is idle and plugged in": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn dieser Mac nicht benutzt wird und am Strom hängt"
           }
         }
       }
     },
-    "While you dictate aloud, the camera watches too — also with lip reading off — and Outloud keeps a small picture of your mouth with the transcript. It learns from them on this Mac while nobody uses it and it is plugged in, and tells you once it reads you well enough. Silent practice teaches it how your lips move without sound." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Während du laut diktierst, schaut die Kamera mit – auch wenn Lippenlesen aus ist –, und Outloud behält ein kleines Bild deines Mundes mit dem Transkript. Daraus lernt es auf diesem Mac, solange niemand ihn benutzt und er am Strom hängt, und sagt dir einmal Bescheid, sobald es dich gut genug liest. Stummes Üben bringt ihm bei, wie sich deine Lippen ohne Ton bewegen."
+    "While you dictate aloud, the camera watches too — also with lip reading off — and Outloud keeps a small picture of your mouth with the transcript. It learns from them on this Mac while nobody uses it and it is plugged in, and tells you once it reads you well enough. Silent practice teaches it how your lips move without sound.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Während du laut diktierst, schaut die Kamera mit – auch wenn Lippenlesen aus ist –, und Outloud behält ein kleines Bild deines Mundes mit dem Transkript. Daraus lernt es auf diesem Mac, solange niemand ihn benutzt und er am Strom hängt, und sagt dir einmal Bescheid, sobald es dich gut genug liest. Stummes Üben bringt ihm bei, wie sich deine Lippen ohne Ton bewegen."
           }
         }
       }
     },
-    "While you hold the shortcut, the camera watches your mouth. Mouth the words without sound, and Outloud reads them from your lips. The camera is on only while you hold the shortcut." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Während du das Kürzel hältst, beobachtet die Kamera deinen Mund. Forme die Wörter ohne Ton, und Outloud liest sie dir von den Lippen ab. Die Kamera ist nur an, solange du das Kürzel hältst."
+    "While you hold the shortcut, the camera watches your mouth. Mouth the words without sound, and Outloud reads them from your lips. The camera is on only while you hold the shortcut.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Während du das Kürzel hältst, beobachtet die Kamera deinen Mund. Forme die Wörter ohne Ton, und Outloud liest sie dir von den Lippen ab. Die Kamera ist nur an, solange du das Kürzel hältst."
           }
         }
       }
     },
-    "Without it, or when no text field is focused, the result stays on the clipboard for pasting with ⌘V." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ohne ihn, oder wenn kein Textfeld ausgewählt ist, bleibt das Ergebnis zum Einfügen mit ⌘V in der Zwischenablage."
+    "Without it, or when no text field is focused, the result stays on the clipboard for pasting with ⌘V.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne ihn, oder wenn kein Textfeld ausgewählt ist, bleibt das Ergebnis zum Einfügen mit ⌘V in der Zwischenablage."
           }
         }
       }
     },
-    "Send with Return" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mit Enter senden"
+    "Send with Return": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit Enter senden"
           }
         }
       }
     },
-    "No apps" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keine Apps"
+    "No apps": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Apps"
           }
         }
       }
     },
-    "Remove" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Entfernen"
+    "Remove": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entfernen"
           }
         }
       }
     },
-    "Add App…" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "App hinzufügen …"
+    "Add App…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App hinzufügen …"
           }
         }
       }
     },
-    "In these apps, Outloud presses Return after pasting a dictation, so a message is sent at once." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "In diesen Apps drückt Outloud nach dem Einfügen eines Diktats Enter, damit eine Nachricht sofort gesendet wird."
+    "In these apps, Outloud presses Return after pasting a dictation, so a message is sent at once.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In diesen Apps drückt Outloud nach dem Einfügen eines Diktats Enter, damit eine Nachricht sofort gesendet wird."
           }
         }
       }
     },
-    "Corrections" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Korrekturen"
+    "Corrections": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Korrekturen"
           }
         }
       }
     },
-    "Undo" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Widerrufen"
+    "Undo": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widerrufen"
           }
         }
       }
     },
-    "Learned: “%@” → “%@”" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gelernt: „%@“ → „%@“"
+    "Learned: “%@” → “%@”": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelernt: „%@“ → „%@“"
           }
         }
       }
     },
-    "Learned: “%@” → “%@”. Undo it in the menu bar." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gelernt: „%@“ → „%@“. Widerrufen in der Menüleiste."
+    "Learned: “%@” → “%@”. Undo it in the menu bar.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelernt: „%@“ → „%@“. Widerrufen in der Menüleiste."
+          }
+        }
+      }
+    },
+    "Context stays on this Mac. The speech model is released after one hour without dictation.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Kontext bleibt auf diesem Mac. Das Sprachmodell wird nach einer Stunde ohne Diktat aus dem Speicher entfernt."
+          }
+        }
+      }
+    },
+    "Each result keeps the transcript and the cleaned version. A shorter period also applies to results already kept.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jedes Ergebnis enthält das Transkript und die bereinigte Fassung. Eine kürzere Aufbewahrungszeit gilt auch für bereits gespeicherte Ergebnisse."
+          }
+        }
+      }
+    },
+    "Load More": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weitere laden"
+          }
+        }
+      }
+    },
+    "Raw transcript used. Cleanup was unavailable.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rohtranskript verwendet. Die Bereinigung war nicht verfügbar."
+          }
+        }
+      }
+    },
+    "Release speech model now": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprachmodell jetzt aus dem Speicher entfernen"
+          }
+        }
+      }
+    },
+    "Transcripts and cleaned versions are deleted from this Mac.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transkripte und bereinigte Fassungen werden von diesem Mac gelöscht."
+          }
+        }
+      }
+    },
+    "Use focused text as cleanup context": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fokussierten Text als Kontext für die Bereinigung verwenden"
+          }
+        }
+      }
+    },
+    "Run at startup": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beim Systemstart ausführen"
+          }
+        }
+      }
+    },
+    "Cleanup prompt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereinigungsanweisung"
+          }
+        }
+      }
+    },
+    "Instructions for Apple's on-device cleanup model. Leave blank to use the default. Changes apply to the next recording.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anweisungen für Apples lokales Bereinigungsmodell. Leer lassen, um die Standardanweisung zu verwenden. Änderungen gelten ab der nächsten Aufnahme."
+          }
+        }
+      }
+    },
+    "Restore Default": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standard wiederherstellen"
+          }
+        }
+      }
+    },
+    "Speech model": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprachmodell"
+          }
+        }
+      }
+    },
+    "Download the selected model before dictating. Only one speech model is kept in memory.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lade das ausgewählte Modell vor dem Diktieren herunter. Es bleibt nur ein Sprachmodell im Speicher."
+          }
+        }
+      }
+    },
+    "OpenAI Whisper · CoreML conversion by Argmax": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenAI Whisper · CoreML-Konvertierung von Argmax"
+          }
+        }
+      }
+    },
+    "Loading speech model…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprachmodell wird geladen…"
+          }
+        }
+      }
+    },
+    "Speech model could not load. Check Models in Settings.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Sprachmodell konnte nicht geladen werden. Prüfe Modelle in den Einstellungen."
+          }
+        }
+      }
+    },
+    "Transcript files": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transkriptdateien"
+          }
+        }
+      }
+    },
+    "No folder selected": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Ordner ausgewählt"
+          }
+        }
+      }
+    },
+    "Choose Folder…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordner auswählen…"
+          }
+        }
+      }
+    },
+    "Stop Saving Files": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speichern von Dateien beenden"
+          }
+        }
+      }
+    },
+    "File format": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateiformat"
+          }
+        }
+      }
+    },
+    "JSONL — append to a daily file": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JSONL — an eine tägliche Datei anhängen"
+          }
+        }
+      }
+    },
+    "Text — one file per result": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text — eine Datei pro Ergebnis"
+          }
+        }
+      }
+    },
+    "JSON — one file per result": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JSON — eine Datei pro Ergebnis"
+          }
+        }
+      }
+    },
+    "Saves new results to your chosen folder. History retention and deletion do not remove these files.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speichert neue Ergebnisse im gewählten Ordner. Aufbewahrung und Löschung des Verlaufs entfernen diese Dateien nicht."
+          }
+        }
+      }
+    },
+    "Transcripts and cleaned versions are deleted from this Mac. Exported files are kept.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transkripte und bereinigte Fassungen werden von diesem Mac gelöscht. Exportierte Dateien bleiben erhalten."
+          }
+        }
+      }
+    },
+    "File could not be saved. Check History in Settings.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Datei konnte nicht gespeichert werden. Prüfe den Verlauf in den Einstellungen."
           }
         }
       }
     }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }

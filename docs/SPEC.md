@@ -1,3 +1,13 @@
+# Lean Mac fork scope
+
+The current Mac product is specified by [LEAN_MACOS_DESIGN](../plans/LEAN_MACOS_DESIGN.md) and ADR 0041. It retains local dictation, cleanup, context, model controls and text history. The inherited upstream specification below also describes iOS and removed features and remains reference material for retained shared components.
+
+The shortcut starts microphone capture only after the selected model loads; a ready cue means it is safe to speak. Release stops capture and plays a different cue before processing. Releasing during model preparation leaves the microphone off. Settings offers Parakeet and Whisper Tiny/Base/Small, each multilingual or English-only, with pinned downloads and model provenance. A locally stored custom cleanup prompt applies to the next recording; blank uses the default.
+
+Settings is resizable, with General, Models, Cleanup and History tabs. History shows 50 results per page, search, details, copy and deletion. The native menu has Settings and Quit. Run at startup controls the login item. Pasted/clipboard results gain one separating space unless they already end in whitespace; canonical history does not gain delivery spacing.
+
+Optional transcript copies go to a chosen folder: JSONL appends structured records to UTC-dated daily files; text and JSON create individual files keyed by date and result ID. Export copies are independent of history retention and deletion; stopping exports does not delete files. Exports also work when history retention is Nothing. A write failure reports a warning and preserves the clipboard result and any saved history.
+
 # Specification
 
 This document owns what the product does: its features, rules, flows and

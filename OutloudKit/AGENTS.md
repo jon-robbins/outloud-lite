@@ -1,5 +1,10 @@
 # OutloudKit working rules (`OutloudKit/`)
 
+## Lean fork scope
+
+The user-approved `plans/LEAN_MACOS.md` and ADR 0041 govern this Mac fork. Its app uses a fresh text-only SQLite store, optional bounded context for local cleanup, active-field paste, persistent clipboard text and one-hour model release. It removes Mac camera/lip-training, media automation, automatic correction learning and Sparkle. These decisions supersede upstream clauses for those features and the upstream signing identity. Retained core compatibility types may remain in source, but MLX/lip-reading products are excluded from the build.
+
+
 These rules cover the shared Swift package: the model catalogue, the
 downloads, transcription, cleanup, the settings, the history and the audio
 capture (`OutloudKit`), the design system's components (`OutloudUI`), lip

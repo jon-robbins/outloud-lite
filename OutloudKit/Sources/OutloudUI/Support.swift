@@ -38,9 +38,11 @@ extension Int64 {
 
 extension ModelDescriptor {
     var languageSummary: String {
-        languages == ["multilingual"]
-            ? localized("Multilingual")
-            : localized("\(languages.count) languages, German and English among them")
+        languages == ["en"]
+            ? localized("English only")
+            : languages == ["multilingual"]
+                ? localized("Multilingual")
+                : localized("\(languages.count) languages, German and English among them")
     }
 }
 

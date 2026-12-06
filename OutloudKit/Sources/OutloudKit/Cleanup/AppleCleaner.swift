@@ -50,11 +50,25 @@ public struct AppleCleaner: Cleaning {
     /// context (`docs/SPEC.md` §"Scope of the first version": short texts).
     public static let maximumCharacters = 4000
 
+    private let context: CleanupContext
     private let timeout: Duration
-    private let prepared = PreparedSession()
+    private let prepared: PreparedSession
+    private let instructions: Transcript
 
-    public init(timeout: Duration = .seconds(20)) {
+    public init(
+        timeout: Duration = .seconds(20), context: CleanupContext = .empty,
+        prompt: String = CleanupPrompt.system
+    ) {
+        self.context = context
         self.timeout = timeout
+        let effective = prompt.trimmingCharacters(in: .whitespacesAndNewlines)
+        instructions =
+            effective.isEmpty || prompt == CleanupPrompt.system
+            ? Self.examples
+            : Transcript(entries: [
+                .instructions(.init(segments: [.text(.init(content: prompt))], toolDefinitions: []))
+            ])
+        prepared = PreparedSession(transcript: instructions)
     }
 
     public func clean(_ transcript: String) async throws -> String {
@@ -62,15 +76,22 @@ public struct AppleCleaner: Cleaning {
     }
 
     public func clean(_ transcript: String, spellings: [String]) async throws -> String {
+        try await clean(transcript, spellings: spellings, context: context)
+    }
+
+    public func clean(_ transcript: String, spellings: [String], context: CleanupContext)
+        async throws -> String
+    {
         guard transcript.count <= Self.maximumCharacters else { throw CleanerError.tooLong }
-        let session = prepared.take() ?? LanguageModelSession(transcript: Self.examples)
-        let prompt = CleanupPrompt.userMessage(for: transcript, spellings: spellings)
+        let session = prepared.take() ?? LanguageModelSession(transcript: instructions)
+        let prompt = CleanupPrompt.userMessage(
+            for: transcript, spellings: spellings, context: context)
         let options = GenerationOptions(samplingMode: .greedy)
         return try await Self.withDeadline(timeout) {
             do {
                 return try await session.respond(to: prompt, options: options).content
-            } catch let error as LanguageModelError {
-                throw CleanerError.refused(Self.name(of: error))
+            } catch {
+                throw CleanerError.refused("generationFailed")
             }
         }
     }
@@ -81,8 +102,8 @@ public struct AppleCleaner: Cleaning {
         private let lock = NSLock()
         private var session: LanguageModelSession?
 
-        init() {
-            let session = LanguageModelSession(transcript: AppleCleaner.examples)
+        init(transcript: Transcript) {
+            let session = LanguageModelSession(transcript: transcript)
             session.prewarm()
             self.session = session
         }
@@ -141,20 +162,6 @@ public struct AppleCleaner: Cleaning {
         return Transcript(entries: entries)
     }()
 
-    private static func name(of error: LanguageModelError) -> String {
-        switch error {
-        case .contextSizeExceeded: "contextSizeExceeded"
-        case .rateLimited: "rateLimited"
-        case .guardrailViolation: "guardrailViolation"
-        case .refusal: "refusal"
-        case .unsupportedCapability: "unsupportedCapability"
-        case .unsupportedTranscriptContent: "unsupportedTranscriptContent"
-        case .unsupportedGenerationGuide: "unsupportedGenerationGuide"
-        case .unsupportedLanguageOrLocale: "unsupportedLanguageOrLocale"
-        case .timeout: "timeout"
-        @unknown default: "other"
-        }
-    }
 }
 
 /// The first of the operation, the timer and a cancellation to finish wins; the timer is

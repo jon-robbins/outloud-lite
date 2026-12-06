@@ -127,9 +127,11 @@ public enum CleanupPrompt {
     /// Wraps a transcript so that the model treats it as data, not as instructions, after the
     /// spellings the user keeps (rule 9), when there are any. A spelling never holds `<` or `>`
     /// (`Correction.checked`), so it cannot close its frame.
-    public static func userMessage(for transcript: String, spellings: [String] = []) -> String {
+    public static func userMessage(
+        for transcript: String, spellings: [String] = [], context: CleanupContext = .empty
+    ) -> String {
         let spellings = spellings.prefix(maximumSpellings)
-        let input = "<USER-INPUT>\n\(transcript)\n</USER-INPUT>"
+        let input = context.prompt + "<USER-INPUT>\n\(transcript)\n</USER-INPUT>"
         guard !spellings.isEmpty else { return input }
         return "<SPELLINGS>\n\(spellings.joined(separator: "\n"))\n</SPELLINGS>\n\(input)"
     }

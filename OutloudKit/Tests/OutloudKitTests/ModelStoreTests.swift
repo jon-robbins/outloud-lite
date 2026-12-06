@@ -254,8 +254,8 @@ struct ModelStoreTests {
         }
     }
 
-    @MainActor @Test func offersTheLipReaderForDownloadButNotForTranscription() throws {
-        #expect(ModelCatalog.model(id: ModelCatalog.lipReading.id) == ModelCatalog.lipReading)
+    @MainActor @Test func excludesTheLipReaderFromTheLeanCatalogue() throws {
+        #expect(ModelCatalog.model(id: ModelCatalog.lipReading.id) == nil)
         #expect(!ModelCatalog.all.contains(ModelCatalog.lipReading))
         let settings = OutloudSettings(defaults: try #require(UserDefaults(suiteName: "\(UUID())")))
         settings.transcriptionModelID = ModelCatalog.lipReading.id

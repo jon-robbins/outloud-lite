@@ -6,8 +6,7 @@ import SwiftUI
 struct SetupView: View {
     let app: AppModel
     let finish: () -> Void
-    /// Preselected: a dictation app in the menu bar is meant to be ready after a restart.
-    @State private var openAtLogin = true
+    @State private var openAtLogin = false
 
     var body: some View {
         ScrollView {
@@ -28,7 +27,7 @@ struct SetupView: View {
                     .foregroundStyle(Tokens.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
                 }
-                Toggle("Open Outloud at login", isOn: $openAtLogin)
+                Toggle("Run at startup", isOn: $openAtLogin)
             }
             .padding(Tokens.Spacing.xl)
         }

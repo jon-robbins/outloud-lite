@@ -7,6 +7,12 @@ import Observation
 @MainActor
 @Observable
 public final class HistoryModel {
+    public private(set) var error: String?
+    public var query = ""
+    public var isVisible = false
+    public private(set) var hasMore = false
+    private var refreshGeneration = 0
+    private var loadingMore = false
     public private(set) var entries: [HistoryEntry] = []
     /// The entry whose audio is loaded in the player, playing or paused.
     public private(set) var current: HistoryEntry.ID?
@@ -34,10 +40,42 @@ public final class HistoryModel {
     }
 
     /// Removes what has expired and reloads the entries.
-    public func refresh() async {
-        try? await store.removeExpired(
-            now: Date(), period: settings.retentionPeriod, calendar: .current)
-        entries = await store.all()
+    public func refresh(now: Date = Date(), calendar: Calendar = .current) async {
+        refreshGeneration += 1
+        let generation = refreshGeneration
+        do {
+            try await store.removeExpired(
+                now: now, period: settings.retentionPeriod, calendar: calendar)
+            let page = try await store.search(query: query, limit: 50)
+            guard generation == refreshGeneration else { return }
+            entries = page
+            hasMore = page.count == 50
+            error = nil
+        } catch {
+            if generation == refreshGeneration { self.error = error.localizedDescription }
+        }
+    }
+
+    public func loadMore() async {
+        guard !loadingMore else { return }
+        loadingMore = true
+        defer { loadingMore = false }
+        let generation = refreshGeneration
+        do {
+            let page = try await store.search(query: query, limit: 50, offset: entries.count)
+            guard generation == refreshGeneration else { return }
+            entries += page
+            hasMore = page.count == 50
+            error = nil
+        } catch { self.error = error.localizedDescription }
+    }
+
+    public func close() {
+        isVisible = false
+        refreshGeneration += 1
+        stop()
+        entries = []
+        waveforms = [:]
     }
 
     /// Removes expired entries every few minutes while the app runs, so that a result does not
@@ -46,24 +84,37 @@ public final class HistoryModel {
         expiryTimer?.cancel()
         expiryTimer = Task { [weak self] in
             while !Task.isCancelled {
-                await self?.refresh()
+                guard let self else { return }
+                await self.expire(at: Date(), calendar: .current)
                 try? await Task.sleep(for: .seconds(300))
             }
         }
     }
 
+    public func expire(at now: Date, calendar: Calendar) async {
+        do {
+            try await store.removeExpired(
+                now: now, period: settings.retentionPeriod, calendar: calendar)
+            if isVisible { await refresh(now: now, calendar: calendar) }
+        } catch { self.error = error.localizedDescription }
+    }
+
     public func delete(_ entry: HistoryEntry) async {
         if current == entry.id { stop() }
-        try? await store.delete(entry.id)
-        waveforms[entry.id] = nil
-        entries = await store.all()
+        do {
+            try await store.delete(entry.id)
+            waveforms[entry.id] = nil
+            await refresh()
+        } catch { self.error = error.localizedDescription }
     }
 
     public func deleteAll() async {
         stop()
-        try? await store.deleteAll()
-        waveforms = [:]
-        entries = []
+        do {
+            try await store.deleteAll()
+            waveforms = [:]
+            await refresh()
+        } catch { self.error = error.localizedDescription }
     }
 
     /// Reads an entry's audio once and keeps its waveform.

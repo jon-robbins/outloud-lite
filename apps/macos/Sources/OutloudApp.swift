@@ -19,18 +19,34 @@ struct OutloudApp: App {
 final class AppDelegate: NSObject, NSApplicationDelegate {
     let app = AppModel()
     let windows = WindowManager()
-    let updater = Updater()
     private var statusItem: StatusItem?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        #if DEBUG
+            if let path = ProcessInfo.processInfo.environment["OUTLOUD_VERIFY_WAV"],
+                let report = ProcessInfo.processInfo.environment["OUTLOUD_VERIFY_REPORT"]
+            {
+                Task { await app.verifyFixture(path: path, report: report) }
+                return
+            }
+        #endif
         statusItem = StatusItem(
-            app: app, updater: updater, showSetup: { [weak self] in self?.showSetup() },
-            showHistory: { [weak self] in self?.showHistory() },
-            showSettings: { [weak self] in self?.showSettings() })
+            app: app, showSettings: { [weak self] in self?.showSettings() })
         Task {
             await app.start()
-            if app.needsSetup { showSetup() }
+            if app.needsSetup {
+                showSetup()
+            } else if !app.loginItem.isEnabled {
+                showSettings()
+            }
         }
+    }
+
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool)
+        -> Bool
+    {
+        if app.needsSetup { showSetup() } else { showSettings() }
+        return true
     }
 
     func showSetup() {
@@ -41,25 +57,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         ) {
             SetupView(app: app) { [weak self] in
                 self?.windows.close("setup")
-                Task { await self?.app.dictation.preloadModels() }
             }
         }
     }
 
     func showSettings() {
         windows.show(
-            "settings", title: String(localized: "Settings"), size: NSSize(width: 640, height: 440),
-            resizable: false
+            "settings", title: String(localized: "Settings"), size: NSSize(width: 840, height: 620),
+            resizable: true
         ) {
             SettingsView(app: app)
         }
     }
 
-    func showHistory() {
-        windows.show(
-            "history", title: String(localized: "History"), size: NSSize(width: 720, height: 480)
-        ) {
-            HistoryWindow(app: app)
-        }
-    }
 }
