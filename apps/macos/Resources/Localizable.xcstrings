@@ -1192,6 +1192,76 @@
           }
         }
       }
+    },
+    "Context stays on this Mac. The speech model is released after one hour without dictation." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Kontext bleibt auf diesem Mac. Das Sprachmodell wird nach einer Stunde ohne Diktat aus dem Speicher entfernt."
+          }
+        }
+      }
+    },
+    "Each result keeps the transcript and the cleaned version. A shorter period also applies to results already kept." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jedes Ergebnis enthält das Transkript und die bereinigte Fassung. Eine kürzere Aufbewahrungszeit gilt auch für bereits gespeicherte Ergebnisse."
+          }
+        }
+      }
+    },
+    "Load More" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weitere laden"
+          }
+        }
+      }
+    },
+    "Raw transcript used. Cleanup was unavailable." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rohtranskript verwendet. Die Bereinigung war nicht verfügbar."
+          }
+        }
+      }
+    },
+    "Release speech model now" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprachmodell jetzt aus dem Speicher entfernen"
+          }
+        }
+      }
+    },
+    "Transcripts and cleaned versions are deleted from this Mac." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transkripte und bereinigte Fassungen werden von diesem Mac gelöscht."
+          }
+        }
+      }
+    },
+    "Use focused text as cleanup context" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fokussierten Text als Kontext für die Bereinigung verwenden"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

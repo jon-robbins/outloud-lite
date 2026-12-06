@@ -1,3 +1,9 @@
+# Lean Mac fork architecture
+
+The Mac target links OutloudKit and OutloudUI with FluidAudio, Apple Foundation Models and system SQLite. It excludes MLX, OutloudLipreading, Sparkle, camera capture, media control and correction-learning observers. HistoryStore selects the SQLite implementation for the Mac app and retains its legacy format for inherited callers. Engines owns the one-hour residency timer. ContextReader runs a bounded one-shot Accessibility read off the main actor while microphone capture starts. Apple cleanup sessions run in the system-managed local model process.
+
+The inherited component reference follows. Removed products are not part of the Mac release.
+
 # Architecture
 
 This document owns the system's components, the communication paths between

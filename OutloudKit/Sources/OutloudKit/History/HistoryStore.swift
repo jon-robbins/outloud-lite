@@ -10,15 +10,20 @@ public struct HistoryEntry: Identifiable, Codable, Hashable, Sendable {
     public let cleaned: String?
     /// Whether the entry has the audio of its recording; system dictation has none.
     public let hasAudio: Bool
+    public let modelID: String?
+    public let cleanupStatus: String?
 
     public init(
-        id: UUID = UUID(), createdAt: Date, transcript: String, cleaned: String?, hasAudio: Bool
+        id: UUID = UUID(), createdAt: Date, transcript: String, cleaned: String?, hasAudio: Bool,
+        modelID: String? = nil, cleanupStatus: String? = nil
     ) {
         self.id = id
         self.createdAt = createdAt
         self.transcript = transcript
         self.cleaned = cleaned
         self.hasAudio = hasAudio
+        self.modelID = modelID
+        self.cleanupStatus = cleanupStatus
     }
 
     /// The text Outloud handed over.
@@ -31,7 +36,8 @@ extension DictationOutcome {
     public init(entry: HistoryEntry, cleanupFailed: Bool = false) {
         self.init(
             transcript: entry.transcript,
-            cleanup: entry.cleaned.map { .cleaned($0) } ?? (cleanupFailed ? .failed : .off))
+            cleanup: entry.cleaned.map { .cleaned($0) }
+                ?? ((cleanupFailed || entry.cleanupStatus == "failed") ? .failed : .off))
     }
 }
 
@@ -41,6 +47,8 @@ extension DictationOutcome {
 /// recordings and dictated texts are personal data; they stay on the device and are removed when
 /// their retention period ends.
 public actor HistoryStore {
+    public nonisolated let textOnly: Bool
+    private var database: HistoryDatabase?
     public nonisolated let folder: URL
     private var entries: [HistoryEntry]
     /// Set when an index exists but could not be read; the store then refuses to write, so that
@@ -53,8 +61,13 @@ public actor HistoryStore {
     static let fileProtection: Data.WritingOptions =
         .completeFileProtectionUntilFirstUserAuthentication
 
-    public init(folder: URL) {
+    public init(folder: URL, textOnly: Bool = false) {
+        self.textOnly = textOnly
         self.folder = folder
+        if textOnly {
+            entries = []
+            return
+        }
         let index = folder.appending(path: "index.json")
         do {
             let data = try Data(contentsOf: index)
@@ -78,16 +91,24 @@ public actor HistoryStore {
 
     /// The entries, newest first.
     public func all() -> [HistoryEntry] {
-        entries.sorted { $0.createdAt > $1.createdAt }
+        if textOnly { return (try? search()) ?? [] }
+        return entries.sorted { $0.createdAt > $1.createdAt }
     }
 
     /// Keeps a result, unless the period keeps nothing.
     @discardableResult
     public func add(
         transcript: String, cleaned: String?, audio: [Float]?, at date: Date,
-        period: RetentionPeriod
+        period: RetentionPeriod, modelID: String? = nil, cleanupStatus: String? = nil
     ) throws -> HistoryEntry? {
         guard period != .nothing else { return nil }
+        if textOnly {
+            let entry = HistoryEntry(
+                createdAt: date, transcript: transcript, cleaned: cleaned, hasAudio: false,
+                modelID: modelID, cleanupStatus: cleanupStatus)
+            try db().insert(entry)
+            return entry
+        }
         if let unreadableIndex { throw unreadableIndex }
         let entry = HistoryEntry(
             createdAt: date, transcript: transcript, cleaned: cleaned, hasAudio: audio != nil)
@@ -106,6 +127,10 @@ public actor HistoryStore {
     }
 
     public func delete(_ id: HistoryEntry.ID) throws {
+        if textOnly {
+            try db().delete(id)
+            return
+        }
         guard let entry = entries.first(where: { $0.id == id }) else { return }
         try removeAudio(of: entry)
         entries.removeAll { $0.id == id }
@@ -113,6 +138,10 @@ public actor HistoryStore {
     }
 
     public func deleteAll() throws {
+        if textOnly {
+            try db().deleteAll()
+            return
+        }
         for entry in entries { try removeAudio(of: entry) }
         entries.removeAll()
         try save()
@@ -121,6 +150,34 @@ public actor HistoryStore {
     /// Removes every entry whose period has ended by `now`. A shorter period applies to the
     /// entries already kept.
     public func removeExpired(now: Date, period: RetentionPeriod, calendar: Calendar) throws {
+        if textOnly {
+            if period == .nothing {
+                try db().deleteAll()
+                return
+            }
+            guard period != .unlimited else { return }
+            let components: DateComponents
+            switch period {
+            case .oneDay: components = DateComponents(day: -1)
+            case .threeDays: components = DateComponents(day: -3)
+            case .tenDays: components = DateComponents(day: -10)
+            case .thirtyDays: components = DateComponents(day: -30)
+            case .threeMonths:
+                guard let inverse = calendar.date(byAdding: .month, value: -3, to: now),
+                    let month = calendar.dateInterval(of: .month, for: inverse)
+                else { return }
+                let day = calendar.startOfDay(for: inverse)
+                try db().prune(before: day.addingTimeInterval(-0.001))
+                try db().pruneMonthlyCandidates(
+                    from: day, through: month.end, now: now, calendar: calendar)
+                return
+            case .nothing, .unlimited: return
+            }
+            if let cutoff = calendar.date(byAdding: components, to: now) {
+                try db().prune(before: cutoff)
+            }
+            return
+        }
         let expired = entries.filter { entry in
             guard let expiry = period.expiry(ofResultCreatedAt: entry.createdAt, in: calendar)
             else { return false }
@@ -131,6 +188,26 @@ public actor HistoryStore {
         let ids = Set(expired.map(\.id))
         entries.removeAll { ids.contains($0.id) }
         try save()
+    }
+
+    public func search(query: String = "", limit: Int = 50, offset: Int = 0) throws
+        -> [HistoryEntry]
+    {
+        if textOnly { return try db().page(query: query, limit: limit, offset: offset) }
+        return Array(
+            entries.sorted { $0.createdAt > $1.createdAt }
+                .filter {
+                    query.isEmpty || $0.transcript.localizedCaseInsensitiveContains(query)
+                        || ($0.cleaned?.localizedCaseInsensitiveContains(query) ?? false)
+                }
+                .dropFirst(max(0, offset)).prefix(max(1, min(200, limit))))
+    }
+
+    private func db() throws -> HistoryDatabase {
+        if let database { return database }
+        let opened = try HistoryDatabase(file: folder.appending(path: "history.sqlite"))
+        database = opened
+        return opened
     }
 
     private func removeAudio(of entry: HistoryEntry) throws {

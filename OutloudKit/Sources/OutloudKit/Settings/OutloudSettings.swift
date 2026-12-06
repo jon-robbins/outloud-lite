@@ -14,7 +14,7 @@ public final class OutloudSettings {
             ? true : defaults.bool(forKey: Key.cleanupEnabled)
         retentionPeriod =
             defaults.string(forKey: Key.retentionPeriod).flatMap(RetentionPeriod.init(rawValue:))
-            ?? .default
+            ?? .unlimited
         transcriptionModelID =
             defaults.string(forKey: Key.transcriptionModel) ?? ModelCatalog.parakeetV3.id
         hasCompletedSetup = defaults.bool(forKey: Key.hasCompletedSetup)

@@ -1394,6 +1394,16 @@
           }
         }
       }
+    },
+    "Text results are kept on this device for %@, then deleted." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Textergebnisse werden auf diesem Gerät für %@ aufbewahrt und anschließend gelöscht."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

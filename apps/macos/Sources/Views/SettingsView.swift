@@ -1,6 +1,5 @@
 import AppKit
 import OutloudKit
-import OutloudLipreading
 import OutloudUI
 import SwiftUI
 import UniformTypeIdentifiers
@@ -15,11 +14,6 @@ struct SettingsView: View {
                 .tabItem { Label("General", systemImage: "gearshape") }
             ModelSettings(app: app)
                 .tabItem { Label("Models", systemImage: "cpu") }
-            Form { CorrectionList(store: app.corrections) }
-                .formStyle(.grouped)
-                .tabItem { Label("Corrections", systemImage: "character.cursor.ibeam") }
-            LipReadingSettings(app: app)
-                .tabItem { Label("Lip Reading", systemImage: "mouth") }
             HistorySettings(app: app)
                 .tabItem { Label("History", systemImage: "clock") }
             PrivacySettings(app: app)
@@ -35,7 +29,6 @@ struct SettingsView: View {
 private struct GeneralSettings: View {
     @Bindable var app: AppModel
     @State private var cleanup = CleanupAvailability.current
-    @State private var systemAudioDenied = false
 
     var body: some View {
         Form {
@@ -112,33 +105,6 @@ private struct GeneralSettings: View {
             }
 
             Section {
-                Toggle(
-                    "Pause playback while dictating",
-                    isOn: Bindable(app.settings).pausesPlayback)
-                if app.settings.pausesPlayback, systemAudioDenied {
-                    LabeledContent("Recording system audio") {
-                        Button("Allow…") {
-                            NSWorkspace.shared.open(
-                                URL(
-                                    string:
-                                        "x-apple.systempreferences:com.apple.preference.security?Privacy_AudioCapture"
-                                )!)
-                        }
-                    }
-                }
-            } footer: {
-                if systemAudioDenied {
-                    Text(
-                        "Music or a video that plays pauses while you hold the shortcut. To play it on afterwards, Outloud needs to hear whether it paused: allow it to record system audio."
-                    )
-                } else {
-                    Text(
-                        "Music or a video that plays pauses while you hold the shortcut and plays on afterwards. Outloud listens to the sound of other apps to tell, and needs Accessibility access."
-                    )
-                }
-            }
-
-            Section {
                 Toggle("Paste into the active text field", isOn: $app.autoPasteEnabled)
                 if app.autoPasteEnabled {
                     LabeledContent("Accessibility access") {
@@ -156,65 +122,23 @@ private struct GeneralSettings: View {
                 )
             }
 
-            if app.autoPasteEnabled {
-                SendWithReturnSettings(settings: app.settings)
+            Section {
+                Toggle("Use focused text as cleanup context", isOn: $app.contextEnabled)
+                Button("Release speech model now") { app.engines.releaseWhenIdle() }
+                    .disabled(app.dictation.state.isBusy)
+            } footer: {
+                Text(
+                    "Context stays on this Mac. The speech model is released after one hour without dictation."
+                )
             }
+
         }
         .formStyle(.grouped)
         .trackingCleanupAvailability($cleanup)
         .onAppear {
-            systemAudioDenied = PlaybackPauser.systemAudioDenied
             app.refreshAccessibility()
             app.loginItem.refresh()
         }
-    }
-}
-
-/// The apps where a pasted dictation is sent with Return (ADR 0036).
-private struct SendWithReturnSettings: View {
-    @Bindable var settings: OutloudSettings
-    @State private var choosingApp = false
-
-    var body: some View {
-        Section {
-            if settings.submitAfterPasteApps.isEmpty {
-                Text("No apps").foregroundStyle(.secondary)
-            }
-            ForEach(settings.submitAfterPasteApps, id: \.self) { bundleID in
-                HStack {
-                    let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleID)
-                    if let url {
-                        Image(nsImage: NSWorkspace.shared.icon(forFile: url.path))
-                            .resizable()
-                            .frame(width: 20, height: 20)
-                            .accessibilityHidden(true)
-                    }
-                    Text(url.map { FileManager.default.displayName(atPath: $0.path) } ?? bundleID)
-                    Spacer()
-                    Button("Remove") {
-                        settings.submitAfterPasteApps.removeAll { $0 == bundleID }
-                    }
-                }
-            }
-            Button("Add App…") { choosingApp = true }
-        } header: {
-            Text("Send with Return")
-        } footer: {
-            Text(
-                "In these apps, Outloud presses Return after pasting a dictation, so a message is sent at once."
-            )
-        }
-        .fileImporter(
-            isPresented: $choosingApp, allowedContentTypes: [.application],
-            allowsMultipleSelection: false
-        ) { result in
-            guard let url = try? result.get().first,
-                let bundleID = Bundle(url: url)?.bundleIdentifier,
-                !settings.submitAfterPasteApps.contains(bundleID)
-            else { return }
-            settings.submitAfterPasteApps.append(bundleID)
-        }
-        .fileDialogDefaultDirectory(URL(filePath: "/Applications"))
     }
 }
 
@@ -244,12 +168,11 @@ private struct HistorySettings: View {
                 RetentionPicker(period: Bindable(app.settings).retentionPeriod)
             } footer: {
                 Text(
-                    "Each result keeps the transcript, the recording and the cleaned version. A shorter period also applies to results already kept."
+                    "Each result keeps the transcript and the cleaned version. A shorter period also applies to results already kept."
                 )
             }
             Section {
                 Button("Delete All Results…", role: .destructive) { confirmingDelete = true }
-                    .disabled(app.history.entries.isEmpty)
             }
         }
         .formStyle(.grouped)
@@ -258,7 +181,7 @@ private struct HistorySettings: View {
         .confirmationDialog("Delete all results?", isPresented: $confirmingDelete) {
             Button("Delete All", role: .destructive) { Task { await app.history.deleteAll() } }
         } message: {
-            Text("Transcripts, recordings and cleaned versions are deleted from this Mac.")
+            Text("Transcripts and cleaned versions are deleted from this Mac.")
         }
     }
 }
@@ -272,7 +195,7 @@ private struct PrivacySettings: View {
                 PrivacyNotice(period: app.settings.retentionPeriod)
                 Divider()
                 Text("Acknowledgements").font(Tokens.heading)
-                Acknowledgements(more: LipReadingFiles.acknowledgements)
+                Acknowledgements()
             }
             .padding(Tokens.Spacing.xl)
         }

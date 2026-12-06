@@ -40,6 +40,16 @@
           }
         }
       }
+    },
+    "The result could not be saved to history. It is still available on the clipboard.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Ergebnis konnte nicht im Verlauf gespeichert werden. Es ist weiterhin in der Zwischenablage verfügbar."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

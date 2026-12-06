@@ -7,4 +7,4 @@ xcodegen generate --quiet
 xcrun swift-format lint --strict --recursive Sources
 xcodebuild -project Outloud.xcodeproj -scheme Outloud -configuration Debug \
     -destination 'platform=macOS' -derivedDataPath .build/DerivedData -jobs 4 -quiet \
-    build
+    CODE_SIGNING_ALLOWED=NO build

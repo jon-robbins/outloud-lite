@@ -93,6 +93,8 @@ public struct HistoryEntryDetail: View {
                 )
                 .font(Tokens.caption)
                 .foregroundStyle(Tokens.textSecondary)
+                if let model = entry.modelID { Text(model).font(Tokens.caption) }
+                if let status = entry.cleanupStatus { Text(status).font(Tokens.caption) }
                 if entry.hasAudio {
                     AudioPlayer(entry: entry, history: history)
                 }

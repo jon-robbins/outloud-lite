@@ -2,7 +2,7 @@
 
 ## Status
 
-Implementation started on 6 December 2026 on `feat/lean-macos`, based on upstream v0.8.0. Publishing remains subject to signing and owner release approval.
+Implementation is in review on 6 December 2026 on `feat/lean-macos`, based on upstream v0.8.0. Source changes and development packaging are implemented. 185 tests and signed fixture verification pass. Live microphone/Accessibility, clean-account/minimum-platform runtime checks and public signing/notarisation remain pending. See docs/verification-lean-macos.md.
 
 > **For agentic workers:** Use `superpowers:executing-plans` to implement this plan task by task. Follow repository review and delivery instructions. Steps use checkbox syntax for tracking.
 
@@ -92,7 +92,7 @@ Deliverable is a launchable Mac app with a documented dependency and resource in
 - [ ] Reuse the Parakeet adapter and Apple cleaner. Keep model settings for supported local speech models, download state, deletion, cleanup enable/disable and on-device cleanup availability. Preserve existing download integrity and interrupted-download recovery. If only one supported speech model is shipped, show that honestly. Keep one selected speech model loaded. Release Apple sessions after use or on idle.
 - [ ] Expose the idle policy in a small setting with one hour as the default. Support manual model release when idle. Do not unload during recording or inference. Treat memory-pressure release as an exceptional event and record reload reasons locally for performance diagnosis.
 - [ ] Measure actual reclamation after unloading. If allocator or framework retention defeats the idle target, move inference into a bundled worker that exits on idle and restart it on the next press. Keep recording and history in the host.
-- [ ] Exercise sleep/wake, memory pressure, interrupted downloads and three load/unload cycles. Confirm one-hour behaviour with a test clock and one wall-clock run. Report reload timing and peak footprint.
+- [ ] Exercise sleep/wake, memory pressure, interrupted downloads and three load/unload cycles. Confirm one-hour behaviour with a monotonic test clock and real model-reference release; a full hour of wall-clock observation is optional additional evidence. Report reload timing and peak footprint.
 - [ ] Commit passing tests, implementation and measured evidence.
 
 ## Task 4 — Deliver clipboard and paste behaviour

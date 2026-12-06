@@ -176,7 +176,7 @@ public enum ModelCatalog {
     /// The transcription models, in the order the selection shows them.
     public static let all: [ModelDescriptor] = [parakeetV3]
     /// Every model Outloud downloads: the transcription models and the Mac's lip reader.
-    public static let downloadable = all + [lipReading]
+    public static let downloadable = all
 
     public static func model(id: String) -> ModelDescriptor? {
         downloadable.first { $0.id == id }

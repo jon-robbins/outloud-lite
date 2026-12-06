@@ -1,67 +1,60 @@
-#!/bin/sh
-# Builds the GitHub download of the macOS app: archive, Developer ID signature, notarisation,
-# stapling, the Sparkle-signed zip and the appcast (docs/RELEASE.md, ADR 0016).
-#
-# Signs with automatic signing of team 95ZC649QPM and notarises: with an App Store Connect API key
-# when ASC_KEY_ID and ASC_ISSUER_ID are set — an Admin key may use the cloud-managed Developer ID
-# certificate, so none is needed in the keychain; the key is found by
-# ../shared/scripts/asc-key.sh —, otherwise with the account signed in to Xcode and the
-# notarytool profile "outloud-notary". The appcast is signed with Sparkle's EdDSA key in the
-# keychain, account "outloud". Uploading is left to the person releasing.
-set -eu
+#!/bin/bash
+# Build locally with --build-only. The default prepares a signed, notarised artifact.
+set -euo pipefail
 cd "$(dirname "$0")/.."
-
-version=$(sed -n 's/^ *MARKETING_VERSION: *"\(.*\)"/\1/p' project.yml)
-. ../shared/scripts/asc-key.sh
-set --
-if [ -n "$key" ]; then
-    set -- -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
-        -authenticationKeyPath "$key"
+mode="${1:---notarize}"
+if [[ "$mode" != --build-only && "$mode" != --notarize ]]; then
+    echo 'Usage: scripts/release [--build-only|--notarize]' >&2
+    exit 2
 fi
-out=.build/release
-rm -rf "$out"
-mkdir -p "$out/updates"
-
+if [[ "$mode" == --notarize ]]; then
+    : "${OUTLOUD_SIGN_IDENTITY:?Set your Developer ID Application certificate name}"
+    : "${OUTLOUD_NOTARY_PROFILE:?Set your notarytool Keychain profile name}"
+    case "$OUTLOUD_SIGN_IDENTITY" in
+        'Developer ID Application:'*) ;;
+        *) echo 'A Developer ID Application identity is required for public distribution.' >&2; exit 2 ;;
+    esac
+fi
+out=".build/release-$(date -u +%Y%m%dT%H%M%SZ)-$$"
+mkdir -p "$out"
 xcodegen generate --quiet
 xcodebuild -project Outloud.xcodeproj -scheme Outloud -configuration Release \
-    -destination 'generic/platform=macOS' -derivedDataPath .build/DerivedData -jobs 4 -quiet \
-    -archivePath "$out/Outloud.xcarchive" \
-    archive
-
-cat > "$out/ExportOptions.plist" <<EOF
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-  <key>method</key><string>developer-id</string>
-  <key>teamID</key><string>95ZC649QPM</string>
-  <key>signingStyle</key><string>automatic</string>
-  <key>signingCertificate</key><string>Developer ID Application</string>
-</dict>
-</plist>
-EOF
-xcodebuild -exportArchive -archivePath "$out/Outloud.xcarchive" \
-    -exportOptionsPlist "$out/ExportOptions.plist" -exportPath "$out/export" \
-    -allowProvisioningUpdates "$@" -quiet
-
-app="$out/export/Outloud.app"
-zip="$out/updates/Outloud-$version.zip"
-ditto -c -k --keepParent "$app" "$zip"
-if [ -n "$key" ]; then
-    xcrun notarytool submit "$zip" --key "$key" --key-id "$ASC_KEY_ID" --issuer "$ASC_ISSUER_ID" \
-        --wait
+    -destination 'generic/platform=macOS' -derivedDataPath .build/DerivedData -jobs 4 \
+    CODE_SIGNING_ALLOWED=NO -quiet build
+app="$out/Outloud Lite.app"
+ditto .build/DerivedData/Build/Products/Release/Outloud.app "$app"
+notices="$app/Contents/Resources/ThirdParty"
+mkdir -p "$notices"
+cp ../../LICENSE "$notices/OutLoud-LICENSE.txt"
+cp ../../docs/THIRD_PARTY_NOTICES.md "$notices/NOTICES.md"
+fluid_license=.build/DerivedData/SourcePackages/checkouts/FluidAudio/LICENSE
+if [[ -f "$fluid_license" ]]; then cp "$fluid_license" "$notices/FluidAudio-LICENSE.txt"; fi
+if [[ "$mode" == --notarize ]]; then
+    # Sign embedded Mach-O code before the outer bundle. No --deep signing shortcut.
+    while IFS= read -r -d '' binary; do
+        if [[ "$binary" != "$app/Contents/MacOS/Outloud" ]] && file -b "$binary" | grep -q 'Mach-O'; then
+            codesign --force --options runtime --timestamp --sign "$OUTLOUD_SIGN_IDENTITY" "$binary"
+        fi
+    done < <(find "$app/Contents" -type f -perm -111 -print0)
+    codesign --force --options runtime --timestamp --entitlements Generated/Outloud.entitlements \
+        --sign "$OUTLOUD_SIGN_IDENTITY" "$app"
+    codesign --verify --deep --strict --verbose=2 "$app"
+    ditto -c -k --keepParent "$app" "$out/notary-upload.zip"
+    xcrun notarytool submit "$out/notary-upload.zip" --keychain-profile "$OUTLOUD_NOTARY_PROFILE" \
+        --wait --timeout 20m --output-format json > "$out/notarization.json"
+    /usr/bin/python3 - "$out/notarization.json" <<'PY'
+import json, sys
+result = json.load(open(sys.argv[1]))
+if result.get('status') != 'Accepted':
+    raise SystemExit('Notarisation was not accepted. Inspect the result and fetch its notarytool log.')
+PY
+    xcrun stapler staple "$app"
+    xcrun stapler validate "$app"
+    spctl --assess --type execute --verbose=4 "$app"
+    archive="$out/Outloud-Lite.zip"
 else
-    xcrun notarytool submit "$zip" --keychain-profile outloud-notary --wait
+    archive="$out/Outloud-Lite-unsigned.zip"
 fi
-xcrun stapler staple "$app"
-rm "$zip"
-ditto -c -k --keepParent "$app" "$zip"
-
-# Sparkle's tools come with its package; generate_appcast signs the zip with the EdDSA key
-# from the keychain and writes the appcast next to it.
-tools=$(find .build/DerivedData/SourcePackages/artifacts -type d -path '*Sparkle/bin' | head -1)
-"$tools/generate_appcast" --account outloud \
-    --download-url-prefix "https://github.com/maxnowack/OutLoud/releases/download/v$version/" \
-    "$out/updates"
-
-echo "Upload $zip and $out/updates/appcast.xml to the GitHub release v$version."
+ditto -c -k --keepParent "$app" "$archive"
+shasum -a 256 "$archive" > "$archive.sha256"
+printf 'Prepared %s\n' "$archive"

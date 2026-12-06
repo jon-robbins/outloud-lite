@@ -41,3 +41,7 @@ service stays single-instance by design and the manifest says so).
 
 | Service | What | What goes wrong at two nodes | What coordinating it would take |
 | --- | --- | --- | --- |
+
+## Lean Mac fork
+
+One application instance owns global shortcut capture and the residency timer. HistoryStore serialises its connection in an actor; SQLite WAL and a busy timeout coordinate accidental second connections, while the app uses a distinct fork path. Starting multiple interactive instances still risks duplicate shortcut handling, so verification runs one interactive instance. The DEBUG fixture does not register a hotkey and uses a separate temporary history.

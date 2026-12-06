@@ -39,6 +39,8 @@ public enum DictationState: Equatable, Sendable {
 @MainActor
 @Observable
 public final class DictationController {
+    public var cleanupContext: CleanupContext = .empty
+    public private(set) var historyError: String?
     public private(set) var state: DictationState = .idle
     /// The shape of the voice while recording: `VoiceShape.pointCount` points from -1 to 1,
     /// scaled by the input level, so that they lie at 0 in silence; empty otherwise.
@@ -467,6 +469,7 @@ public final class DictationController {
         transcript: String, audio: [Float]?, showsProgress: Bool, prepared: (any Cleaning)? = nil,
         publishes: @escaping @MainActor () -> Bool = { true }
     ) async -> DictationOutcome {
+        historyError = nil
         let corrections = corrections?.corrections ?? []
         let corrected = Correction.apply(corrections, to: transcript)
         var outcome = DictationOutcome(transcript: corrected.text, usedCorrections: corrected.used)
@@ -482,18 +485,30 @@ public final class DictationController {
                 work: {
                     (try? await DictationPipeline(
                         transcriber: Passthrough(text: transcript), cleaner: cleaner,
-                        corrections: corrections
+                        corrections: corrections, context: cleanupContext
                     ).run(text: transcript)) ?? uncleaned
                 })
+        }
+        let cleanupStatus: String
+        switch outcome.cleanup {
+        case .cleaned: cleanupStatus = "cleaned"
+        case .failed: cleanupStatus = "failed"
+        case .off: cleanupStatus = settings.cleanupEnabled ? "unavailable" : "off"
         }
         self.corrections?.recordUses(outcome.usedCorrections)
         do {
             let entry = try await history.add(
-                transcript: outcome.transcript, cleaned: outcome.cleaned, audio: audio, at: now(),
-                period: settings.retentionPeriod)
+                transcript: outcome.transcript, cleaned: outcome.cleaned,
+                audio: history.textOnly ? nil : audio, at: now(),
+                period: settings.retentionPeriod,
+                modelID: settings.transcriptionModelID,
+                cleanupStatus: cleanupStatus)
             if entry != nil { onHistoryChange?() }
         } catch {
-            // A result that could not be kept is still handed over.
+            historyError = String(
+                localized:
+                    "The result could not be saved to history. It is still available on the clipboard.",
+                bundle: .module)
         }
         if publishes() { state = .finished(outcome) }
         return outcome

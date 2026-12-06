@@ -1,3 +1,9 @@
+# Lean Mac fork screens
+
+The Mac fork reuses the native upstream tokens, components and recording capsule. Its screen set is setup, the menu bar, General/Models/History/Privacy settings and searchable history detail. It removes lip-reading/practice, corrections, media playback, pending-paste queues and update controls. The popup displays raw-transcript fallback when cleanup cannot be used. Context and model-release controls use existing grouped-form components.
+
+The inherited component reference follows. Removed screens are outside the Mac release.
+
 # Design
 
 This document owns the visual appearance of the product: the tokens, the

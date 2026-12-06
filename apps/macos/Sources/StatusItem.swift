@@ -12,17 +12,15 @@ final class StatusItem: NSObject {
     private let popover = NSPopover()
     private let panel: NSHostingController<MenuBarPanel>
     private let app: AppModel
-    private let updater: Updater
     private let showSettings: () -> Void
     /// The app that was active when the panel opened, which gets the activation back.
     private var previousApp: NSRunningApplication?
 
     init(
-        app: AppModel, updater: Updater, showSetup: @escaping () -> Void,
+        app: AppModel, showSetup: @escaping () -> Void,
         showHistory: @escaping () -> Void, showSettings: @escaping () -> Void
     ) {
         self.app = app
-        self.updater = updater
         self.showSettings = showSettings
         var close: () -> Void = {}
         panel = NSHostingController(
@@ -77,12 +75,6 @@ final class StatusItem: NSObject {
             withTitle: String(localized: "Settings…"), action: #selector(openSettings),
             keyEquivalent: ","
         ).target = self
-        if updater.isAvailable {
-            menu.addItem(
-                withTitle: String(localized: "Check for Updates…"),
-                action: #selector(checkForUpdates), keyEquivalent: ""
-            ).target = self
-        }
         menu.addItem(.separator())
         menu.addItem(
             withTitle: String(localized: "Quit Outloud"), action: #selector(NSApp.terminate(_:)),
@@ -94,33 +86,29 @@ final class StatusItem: NSObject {
     }
 
     @objc private func openSettings() { showSettings() }
-    @objc private func checkForUpdates() { updater.checkForUpdates() }
 
     /// Shows the dictation state, whether dictations wait to be pasted, and whether the lip
     /// reader learns, in the icon, and follows them.
     private func followState() {
-        let (state, waiting, learning) = withObservationTracking {
-            (app.dictation.state, !app.pendingPastes.isEmpty, app.lipCoach.training == .running)
+        let state = withObservationTracking {
+            app.dictation.state
         } onChange: { [weak self] in
             Task { @MainActor in self?.followState() }
         }
         let image = NSImage(
-            systemSymbolName: Self.symbol(for: state, waiting: waiting, learning: learning),
+            systemSymbolName: Self.symbol(for: state),
             accessibilityDescription: nil)
         image?.isTemplate = true
         item.button?.image = image
-        item.button?.setAccessibilityValue(
-            waiting
-                ? String(localized: "Dictations wait to be pasted")
-                : learning ? String(localized: "Learning lip reading") : nil)
+        item.button?.setAccessibilityValue(nil)
     }
 
-    private static func symbol(for state: DictationState, waiting: Bool, learning: Bool) -> String {
+    private static func symbol(for state: DictationState) -> String {
         switch state {
         case .recording: "record.circle"
         case .transcribing, .cleaning: "ellipsis.circle"
         case .failed: "exclamationmark.circle"
-        default: waiting ? "clock" : learning ? "brain" : "waveform"
+        default: "waveform"
         }
     }
 }

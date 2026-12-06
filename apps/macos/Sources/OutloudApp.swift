@@ -19,12 +19,19 @@ struct OutloudApp: App {
 final class AppDelegate: NSObject, NSApplicationDelegate {
     let app = AppModel()
     let windows = WindowManager()
-    let updater = Updater()
     private var statusItem: StatusItem?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        #if DEBUG
+            if let path = ProcessInfo.processInfo.environment["OUTLOUD_VERIFY_WAV"],
+                let report = ProcessInfo.processInfo.environment["OUTLOUD_VERIFY_REPORT"]
+            {
+                Task { await app.verifyFixture(path: path, report: report) }
+                return
+            }
+        #endif
         statusItem = StatusItem(
-            app: app, updater: updater, showSetup: { [weak self] in self?.showSetup() },
+            app: app, showSetup: { [weak self] in self?.showSetup() },
             showHistory: { [weak self] in self?.showHistory() },
             showSettings: { [weak self] in self?.showSettings() })
         Task {
@@ -41,7 +48,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         ) {
             SetupView(app: app) { [weak self] in
                 self?.windows.close("setup")
-                Task { await self?.app.dictation.preloadModels() }
             }
         }
     }

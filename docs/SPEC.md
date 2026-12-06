@@ -1,3 +1,7 @@
+# Lean Mac fork scope
+
+The current Mac product is specified by [LEAN_MACOS_DESIGN](../plans/LEAN_MACOS_DESIGN.md) and ADR 0041. It retains local dictation, cleanup, context, model controls and text history. The inherited upstream specification below also describes iOS and removed features and remains reference material for retained shared components.
+
 # Specification
 
 This document owns what the product does: its features, rules, flows and
