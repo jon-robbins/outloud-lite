@@ -15,7 +15,7 @@ The Mac build keeps the shortcut, recording popup, local model settings, optiona
 
 ## Development status
 
-The implementation is under review on `feat/lean-macos`. It is not a public release. The current development certificate cannot provide a notarised public download. Real microphone, Accessibility insertion, offline network-isolation checks and a clean second-Mac install remain release gates. See [verification](docs/verification-lean-macos.md) and [publishing](docs/distribution.md).
+The implementation is under review in [draft PR #1](https://github.com/jon-robbins/outloud-lite/pull/1) on `feat/lean-macos`. It is not a public release. The current development certificate cannot provide a notarised public download. Real microphone, Accessibility insertion, offline network-isolation checks and a clean second-Mac install remain release gates. See [verification](docs/verification-lean-macos.md) and [publishing](docs/distribution.md).
 
 History starts fresh under `~/Library/Application Support/OutloudLite/History`. It keeps raw and cleaned text, model identity and cleanup outcome in SQLite, with 50-row pages. Retention is unlimited by default and can be changed in Settings. Deletion controls operate on this app's history.
 

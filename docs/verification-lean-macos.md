@@ -28,4 +28,4 @@ The native UI bridge timed out for the custom app and TextEdit. The user authori
 
 ## Delivery state
 
-The GitHub fork exists. Implementation is on the isolated local branch `feat/lean-macos`. It is not merged or marked done. The development app is installed under `~/Applications/Outloud Lite.app`. Public submission, pricing and release upload remain owner-controlled operations.
+The GitHub fork and [draft PR #1](https://github.com/jon-robbins/outloud-lite/pull/1) exist. Implementation is on `feat/lean-macos`. It is not merged or marked done. The owner confirmed the corrected launch presents Settings. The development app is installed under `~/Applications/Outloud Lite.app`. Public submission, pricing and release upload remain owner-controlled operations.

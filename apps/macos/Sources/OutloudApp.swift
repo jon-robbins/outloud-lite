@@ -36,8 +36,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             showSettings: { [weak self] in self?.showSettings() })
         Task {
             await app.start()
-            if app.needsSetup { showSetup() }
+            if app.needsSetup {
+                showSetup()
+            } else if !app.loginItem.isEnabled {
+                showSettings()
+            }
         }
+    }
+
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool)
+        -> Bool
+    {
+        if app.needsSetup { showSetup() } else { showSettings() }
+        return true
     }
 
     func showSetup() {

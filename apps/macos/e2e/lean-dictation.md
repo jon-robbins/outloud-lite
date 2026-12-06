@@ -11,7 +11,7 @@ Install Outloud Lite under the user's Applications folder. Use a fresh fork hist
 ## Steps
 
 1. Open Outloud Lite. Confirm setup describes local processing, shows Parakeet download state and leaves Open at login unselected.
-2. Finish model setup. Open General settings and select Command + Option. Confirm cleanup availability is reported and context can be disabled.
+2. Finish model setup. Reopen Outloud Lite from Finder or with `open "$HOME/Applications/Outloud Lite.app"` and confirm Settings comes forward. Open General settings and select Command + Option. Confirm cleanup availability is reported and context can be disabled.
 3. Focus the empty TextEdit document. Hold Command + Option, speak a short sentence with a filler word, then release. Confirm the popup shows recording, transcribing and cleanup, then delivery. Recording must stop on release.
 4. Confirm the completed text is inserted exactly once into the focused field. Paste into a second empty line manually and confirm the same final text remains on the clipboard.
 5. Repeat in a Firefox editable field and Terminal. Confirm the popup never becomes the key window and the active field receives the result.
