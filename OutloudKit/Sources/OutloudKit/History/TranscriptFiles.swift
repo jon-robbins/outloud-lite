@@ -25,19 +25,33 @@ enum TranscriptFiles {
         let day = String(ISO8601DateFormatter().string(from: entry.createdAt).prefix(10))
         switch configuration.format {
         case .jsonl:
-            let url = configuration.folder.appendingPathComponent("transcripts-\(day).jsonl")
+            let url = configuration.folder.appendingPathComponent("transcripts.jsonl")
             var record = try encoder.encode(entry)
             record.append(0x0A)
             try append(record, to: url)
-        case .text, .json:
-            let suffix = configuration.format == .text ? "txt" : "json"
+        case .text:
+            let url = configuration.folder.appendingPathComponent("transcripts-\(day).txt")
+            try appendText(Data((entry.result + "\n\n").utf8), to: url)
+        case .json:
             let url = configuration.folder.appendingPathComponent(
-                "\(day)-\(entry.id.uuidString).\(suffix)")
-            let data =
-                configuration.format == .text
-                ? Data((entry.result + "\n").utf8) : try encoder.encode(entry)
-            try data.write(to: url, options: .atomic)
+                "\(day)-\(entry.id.uuidString).json")
+            try encoder.encode(entry).write(to: url, options: .atomic)
         }
+    }
+
+    /// One text file per day: entries are appended under an exclusive lock.
+    private static func appendText(_ data: Data, to url: URL) throws {
+        let descriptor = open(
+            url.path, O_WRONLY | O_APPEND | O_CREAT | O_NOFOLLOW, S_IRUSR | S_IWUSR)
+        guard descriptor >= 0 else { throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO) }
+        let handle = FileHandle(fileDescriptor: descriptor, closeOnDealloc: true)
+        defer { try? handle.close() }
+        guard flock(descriptor, LOCK_EX | LOCK_NB) == 0 else {
+            throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO)
+        }
+        defer { _ = flock(descriptor, LOCK_UN) }
+        try handle.write(contentsOf: data)
+        try handle.synchronize()
     }
 
     private static func append(_ record: Data, to url: URL) throws {

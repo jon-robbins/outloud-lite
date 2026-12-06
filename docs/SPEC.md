@@ -6,7 +6,7 @@ The shortcut starts microphone capture only after the selected model loads; a re
 
 Settings is resizable, with General, Models, Cleanup and History tabs. History shows 50 results per page, search, details, copy and deletion. The native menu has Settings and Quit. Run at startup controls the login item. Pasted/clipboard results gain one separating space unless they already end in whitespace; canonical history does not gain delivery spacing.
 
-Optional transcript copies go to a chosen folder: JSONL appends structured records to UTC-dated daily files; text and JSON create individual files keyed by date and result ID. Export copies are independent of history retention and deletion; stopping exports does not delete files. Exports also work when history retention is Nothing. A write failure reports a warning and preserves the clipboard result and any saved history.
+Optional transcript copies go to a chosen folder: JSONL appends structured records to the single file `transcripts.jsonl`; text appends to one UTC-dated file per day (`transcripts-YYYY-MM-DD.txt`); JSON creates individual files keyed by date and result ID. Export copies are independent of history retention and deletion; stopping exports does not delete files. Exports also work when history retention is Nothing. A write failure reports a warning and preserves the clipboard result and any saved history.
 
 # Specification
 

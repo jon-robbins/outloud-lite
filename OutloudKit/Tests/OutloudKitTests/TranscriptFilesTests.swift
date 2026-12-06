@@ -67,7 +67,7 @@ struct TranscriptFilesTests {
         #expect(try String(contentsOf: url, encoding: .utf8).split(separator: "\n").count == 2)
     }
 
-    @Test func textAndJSONAreIndividualFilesAndIndependentOfHistory() async throws {
+    @Test func textIsOneFilePerDayJSONIsPerResultAndBothIndependentOfHistory() async throws {
         let folder = try folder()
         defer { try? FileManager.default.removeItem(at: folder) }
         let store = HistoryStore(folder: folder.appendingPathComponent("history"), textOnly: true)
@@ -76,12 +76,13 @@ struct TranscriptFilesTests {
                 transcript: "Raw.", cleaned: "Cleaned.", audio: nil,
                 at: Date(timeIntervalSince1970: 1_700_000_000), period: .unlimited))
         try await store.export(saved, to: .init(folder: folder, format: .text))
+        try await store.export(saved, to: .init(folder: folder, format: .text))
         try await store.export(saved, to: .init(folder: folder, format: .json))
         try await store.deleteAll()
         let files = try FileManager.default.contentsOfDirectory(
             at: folder, includingPropertiesForKeys: nil)
         let text = try #require(files.first { $0.pathExtension == "txt" })
-        #expect(try String(contentsOf: text, encoding: .utf8) == "Cleaned.\n")
+        #expect(try String(contentsOf: text, encoding: .utf8) == "Cleaned.\n\nCleaned.\n\n")
         let json = try #require(files.first { $0.pathExtension == "json" })
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
