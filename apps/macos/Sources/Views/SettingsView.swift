@@ -14,12 +14,12 @@ struct SettingsView: View {
                 .tabItem { Label("General", systemImage: "gearshape") }
             ModelSettings(app: app)
                 .tabItem { Label("Models", systemImage: "cpu") }
+            CleanupSettings(app: app)
+                .tabItem { Label("Cleanup", systemImage: "text.badge.checkmark") }
             HistorySettings(app: app)
                 .tabItem { Label("History", systemImage: "clock") }
-            PrivacySettings(app: app)
-                .tabItem { Label("Privacy", systemImage: "hand.raised") }
         }
-        .frame(width: 640, height: 440)
+        .frame(minWidth: 680, minHeight: 480)
         // Push buttons, as the HIG asks: inside a grouped form, the automatic style draws
         // text only (`docs/DESIGN.md` §"Buttons").
         .buttonStyle(.bordered)
@@ -62,7 +62,7 @@ private struct GeneralSettings: View {
 
             Section {
                 Toggle(
-                    "Open at login",
+                    "Run at startup",
                     isOn: Binding(
                         get: { app.loginItem.isEnabled },
                         set: { app.loginItem.setEnabled($0) }))
@@ -125,7 +125,7 @@ private struct GeneralSettings: View {
             Section {
                 Toggle("Use focused text as cleanup context", isOn: $app.contextEnabled)
                 Button("Release speech model now") { app.engines.releaseWhenIdle() }
-                    .disabled(app.dictation.state.isBusy)
+                    .disabled(app.dictation.state.isBusy || app.preparingModel)
             } footer: {
                 Text(
                     "Context stays on this Mac. The speech model is released after one hour without dictation."
@@ -148,56 +148,110 @@ private struct ModelSettings: View {
     var body: some View {
         Form {
             Section("Transcription") {
+                Picker("Speech model", selection: Bindable(app.settings).transcriptionModelID) {
+                    ForEach(ModelCatalog.all) { model in
+                        Text(model.displayName).tag(model.id)
+                    }
+                }
+                .disabled(app.dictation.state.isBusy || app.preparingModel)
+                Text(
+                    "Download the selected model before dictating. Only one speech model is kept in memory."
+                )
+                .font(.caption).foregroundStyle(.secondary)
                 ForEach(ModelCatalog.all) { model in
                     ModelRow(model: model, library: app.library, network: app.network)
+                        .disabled(app.dictation.state.isBusy || app.preparingModel)
+                    if model.id.hasPrefix("openai_whisper-") {
+                        Text("OpenAI Whisper · CoreML conversion by Argmax")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
                 }
             }
         }
         .formStyle(.grouped)
         .task { await app.library.refresh() }
+        .onChange(of: app.settings.transcriptionModelID) { app.engines.releaseWhenIdle() }
     }
 }
 
 private struct HistorySettings: View {
-    let app: AppModel
+    @Bindable var app: AppModel
     @State private var confirmingDelete = false
+    @State private var choosingFolder = false
 
     var body: some View {
-        Form {
-            Section {
+        VStack(spacing: 0) {
+            HStack {
                 RetentionPicker(period: Bindable(app.settings).retentionPeriod)
-            } footer: {
-                Text(
-                    "Each result keeps the transcript and the cleaned version. A shorter period also applies to results already kept."
-                )
-            }
-            Section {
+                Spacer()
                 Button("Delete All Results…", role: .destructive) { confirmingDelete = true }
             }
+            .padding()
+            DisclosureGroup("Transcript files") {
+                VStack(alignment: .leading, spacing: 8) {
+                    HStack {
+                        Text(
+                            app.settings.transcriptFolderPath
+                                ?? String(localized: "No folder selected")
+                        )
+                        .lineLimit(1).truncationMode(.middle).textSelection(.enabled)
+                        Spacer()
+                        Button("Choose Folder…") { choosingFolder = true }
+                        if app.settings.transcriptFolderPath != nil {
+                            Button("Stop Saving Files") { app.settings.transcriptFolderPath = nil }
+                        }
+                    }
+                    Picker("File format", selection: Bindable(app.settings).transcriptFileFormat) {
+                        Text("JSONL — append to a daily file").tag(TranscriptFileFormat.jsonl)
+                        Text("Text — one file per result").tag(TranscriptFileFormat.text)
+                        Text("JSON — one file per result").tag(TranscriptFileFormat.json)
+                    }
+                    Text(
+                        "Saves new results to your chosen folder. History retention and deletion do not remove these files."
+                    )
+                    .font(.caption).foregroundStyle(.secondary)
+                }
+                .padding(.top, 8)
+            }
+            .padding(.horizontal).padding(.bottom)
+            if let error = app.dictation.historyError {
+                Text(error).foregroundStyle(Tokens.warning).padding(.horizontal)
+            }
+            Divider()
+            HistoryWindow(app: app)
         }
-        .formStyle(.grouped)
+        .fileImporter(isPresented: $choosingFolder, allowedContentTypes: [.folder]) { result in
+            if case .success(let folder) = result {
+                app.settings.transcriptFolderPath = folder.path
+            }
+        }
         .onChange(of: app.settings.retentionPeriod) { Task { await app.history.refresh() } }
-        .task { await app.history.refresh() }
         .confirmationDialog("Delete all results?", isPresented: $confirmingDelete) {
             Button("Delete All", role: .destructive) { Task { await app.history.deleteAll() } }
         } message: {
-            Text("Transcripts and cleaned versions are deleted from this Mac.")
+            Text(
+                "Transcripts and cleaned versions are deleted from this Mac. Exported files are kept."
+            )
         }
     }
 }
 
-private struct PrivacySettings: View {
-    let app: AppModel
+private struct CleanupSettings: View {
+    @Bindable var app: AppModel
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: Tokens.Spacing.xl) {
-                PrivacyNotice(period: app.settings.retentionPeriod)
-                Divider()
-                Text("Acknowledgements").font(Tokens.heading)
-                Acknowledgements()
-            }
-            .padding(Tokens.Spacing.xl)
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Cleanup prompt").font(.headline)
+            Text(
+                "Instructions for Apple's on-device cleanup model. Leave blank to use the default. Changes apply to the next recording."
+            )
+            .foregroundStyle(.secondary)
+            TextEditor(text: Bindable(app.settings).cleanupPrompt)
+                .font(.body.monospaced())
+                .border(.secondary.opacity(0.3))
+                .accessibilityLabel("Cleanup prompt")
+            Button("Restore Default") { app.settings.cleanupPrompt = CleanupPrompt.system }
         }
+        .padding()
     }
 }

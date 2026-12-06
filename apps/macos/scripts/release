@@ -29,6 +29,9 @@ cp ../../LICENSE "$notices/OutLoud-LICENSE.txt"
 cp ../../docs/THIRD_PARTY_NOTICES.md "$notices/NOTICES.md"
 fluid_license=.build/DerivedData/SourcePackages/checkouts/FluidAudio/LICENSE
 if [[ -f "$fluid_license" ]]; then cp "$fluid_license" "$notices/FluidAudio-LICENSE.txt"; fi
+argmax_checkout=.build/DerivedData/SourcePackages/checkouts/argmax-oss-swift
+cp "$argmax_checkout/LICENSE" "$notices/Argmax-LICENSE.txt"
+cp "$argmax_checkout/NOTICES" "$notices/Argmax-NOTICES.txt"
 if [[ "$mode" == --notarize ]]; then
     # Sign embedded Mach-O code before the outer bundle. No --deep signing shortcut.
     while IFS= read -r -d '' binary; do

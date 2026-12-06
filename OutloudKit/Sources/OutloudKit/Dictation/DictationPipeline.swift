@@ -61,6 +61,12 @@ public struct DictationOutcome: Equatable, Sendable {
 
     /// The text Outloud hands over.
     public var result: String { cleaned ?? transcript }
+
+    /// Separate successive pasted dictations without altering canonical history text.
+    public var pasteText: String {
+        guard let last = result.last, !last.isWhitespace else { return result }
+        return result + " "
+    }
 }
 
 public enum DictationError: Error, Equatable, Sendable {

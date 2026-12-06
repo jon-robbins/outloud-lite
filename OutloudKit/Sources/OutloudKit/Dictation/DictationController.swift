@@ -58,7 +58,7 @@ public final class DictationController {
     @ObservationIgnored private let history: HistoryStore
     @ObservationIgnored private let recorder = AudioRecorder()
     @ObservationIgnored private let now: () -> Date
-    @ObservationIgnored private let cleaner: @MainActor () -> (any Cleaning)?
+    @ObservationIgnored private let cleaner: (@MainActor () -> (any Cleaning)?)?
     /// Where the durations of the transcription and the cleanup are learned.
     @ObservationIgnored private let estimates: UserDefaults
     /// The cleaner made when the recording started, so that it prepares while the user speaks.
@@ -86,7 +86,7 @@ public final class DictationController {
     public init(
         settings: OutloudSettings, library: ModelLibrary, engines: Engines, history: HistoryStore,
         now: @escaping () -> Date = Date.init,
-        cleaner: @escaping @MainActor () -> (any Cleaning)? = DictationController.appleCleaner,
+        cleaner: (@MainActor () -> (any Cleaning)?)? = nil,
         estimates: UserDefaults = .standard
     ) {
         self.settings = settings
@@ -107,6 +107,15 @@ public final class DictationController {
         return CleanupAvailability.current == .available ? AppleCleaner() : nil
     }
 
+    private func makeCleaner() -> (any Cleaning)? {
+        if let cleaner { return cleaner() }
+        #if DEBUG
+            if let text = StandInCleaner.text { return StandInCleaner(text: text) }
+        #endif
+        return CleanupAvailability.current == .available
+            ? AppleCleaner(prompt: settings.cleanupPrompt) : nil
+    }
+
     /// Whether the transcription model is installed; the cleanup needs no download (ADR 0019).
     public var hasRequiredModels: Bool {
         library.state(of: settings.transcriptionModel).isInstalled
@@ -123,7 +132,9 @@ public final class DictationController {
     /// - Parameter mixable: Opens a session that mixes with other audio, as iOS requires in the
     ///   background; with `pausesPlayback` it still turns others down (`AudioRecorder.OtherAudio`).
     @discardableResult
-    public func startRecording(mixable: Bool = false) async -> Bool {
+    public func startRecording(mixable: Bool = false, mayRecord: @MainActor () -> Bool = { true })
+        async -> Bool
+    {
         guard !state.isBusy else { return false }
         guard hasRequiredModels else {
             state = .failed(.modelsMissing)
@@ -137,6 +148,7 @@ public final class DictationController {
             // Another start may have run while the user answered the dialog.
             guard !state.isBusy else { return false }
         }
+        guard mayRecord() else { return false }
         do {
             let otherAudio: AudioRecorder.OtherAudio =
                 settings.pausesPlayback ? (mixable ? .quiet : .interrupt) : .mix
@@ -162,7 +174,7 @@ public final class DictationController {
                         self.voice, towards: shape.map { $0 * self.level })
                 }
             }
-            preparedCleaner = settings.cleanupEnabled ? cleaner() : nil
+            preparedCleaner = settings.cleanupEnabled ? makeCleaner() : nil
             return true
         } catch {
             state = .failed(.recordingFailed(error.localizedDescription))
@@ -473,7 +485,7 @@ public final class DictationController {
         let corrections = corrections?.corrections ?? []
         let corrected = Correction.apply(corrections, to: transcript)
         var outcome = DictationOutcome(transcript: corrected.text, usedCorrections: corrected.used)
-        if settings.cleanupEnabled, let cleaner = prepared ?? cleaner() {
+        if settings.cleanupEnabled, let cleaner = prepared ?? makeCleaner() {
             let uncleaned = outcome
             outcome = await run(
                 .cleaning, estimate: showsProgress ? .cleanup(defaults: estimates) : nil,
@@ -496,6 +508,7 @@ public final class DictationController {
         case .off: cleanupStatus = settings.cleanupEnabled ? "unavailable" : "off"
         }
         self.corrections?.recordUses(outcome.usedCorrections)
+        let export = settings.transcriptExport
         do {
             let entry = try await history.add(
                 transcript: outcome.transcript, cleaned: outcome.cleaned,
@@ -504,6 +517,20 @@ public final class DictationController {
                 modelID: settings.transcriptionModelID,
                 cleanupStatus: cleanupStatus)
             if entry != nil { onHistoryChange?() }
+            if let export {
+                let copy =
+                    entry
+                    ?? HistoryEntry(
+                        createdAt: now(), transcript: outcome.transcript, cleaned: outcome.cleaned,
+                        hasAudio: false, modelID: settings.transcriptionModelID,
+                        cleanupStatus: cleanupStatus)
+                do { try await history.export(copy, to: export) } catch {
+                    historyError = String(
+                        localized:
+                            "The transcript file could not be saved. Check the selected folder. The result is still available on the clipboard.",
+                        bundle: .module)
+                }
+            }
         } catch {
             historyError = String(
                 localized:

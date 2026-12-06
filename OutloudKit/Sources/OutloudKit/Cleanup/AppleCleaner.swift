@@ -52,11 +52,23 @@ public struct AppleCleaner: Cleaning {
 
     private let context: CleanupContext
     private let timeout: Duration
-    private let prepared = PreparedSession()
+    private let prepared: PreparedSession
+    private let instructions: Transcript
 
-    public init(timeout: Duration = .seconds(20), context: CleanupContext = .empty) {
+    public init(
+        timeout: Duration = .seconds(20), context: CleanupContext = .empty,
+        prompt: String = CleanupPrompt.system
+    ) {
         self.context = context
         self.timeout = timeout
+        let effective = prompt.trimmingCharacters(in: .whitespacesAndNewlines)
+        instructions =
+            effective.isEmpty || prompt == CleanupPrompt.system
+            ? Self.examples
+            : Transcript(entries: [
+                .instructions(.init(segments: [.text(.init(content: prompt))], toolDefinitions: []))
+            ])
+        prepared = PreparedSession(transcript: instructions)
     }
 
     public func clean(_ transcript: String) async throws -> String {
@@ -71,7 +83,7 @@ public struct AppleCleaner: Cleaning {
         async throws -> String
     {
         guard transcript.count <= Self.maximumCharacters else { throw CleanerError.tooLong }
-        let session = prepared.take() ?? LanguageModelSession(transcript: Self.examples)
+        let session = prepared.take() ?? LanguageModelSession(transcript: instructions)
         let prompt = CleanupPrompt.userMessage(
             for: transcript, spellings: spellings, context: context)
         let options = GenerationOptions(samplingMode: .greedy)
@@ -90,8 +102,8 @@ public struct AppleCleaner: Cleaning {
         private let lock = NSLock()
         private var session: LanguageModelSession?
 
-        init() {
-            let session = LanguageModelSession(transcript: AppleCleaner.examples)
+        init(transcript: Transcript) {
+            let session = LanguageModelSession(transcript: transcript)
             session.prewarm()
             self.session = session
         }

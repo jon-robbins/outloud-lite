@@ -16,6 +16,13 @@ public struct ModelFile: Hashable, Sendable {
         }
     }
 
+    public struct Source: Hashable, Sendable, Decodable {
+        public let repository: String
+        public let revision: String
+        public let path: String
+    }
+
+    public var source: Source? = nil
     public let path: String
     public let size: Int64
     public let hash: Hash
@@ -174,7 +181,7 @@ public enum ModelCatalog {
     )
 
     /// The transcription models, in the order the selection shows them.
-    public static let all: [ModelDescriptor] = [parakeetV3]
+    public static let all: [ModelDescriptor] = [parakeetV3] + WhisperCatalog.models
     /// Every model Outloud downloads: the transcription models and the Mac's lip reader.
     public static let downloadable = all
 

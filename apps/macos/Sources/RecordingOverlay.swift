@@ -38,7 +38,15 @@ final class RecordingOverlay {
 
     func show() {
         model.delivery = nil
+        model.message = nil
         present()
+    }
+
+    func showMessage(_ text: String, briefly: Bool = false) {
+        model.delivery = nil
+        model.message = text
+        present()
+        if briefly { hide(after: .seconds(4)) }
     }
 
     /// Shows the current state — a failure, say — for a moment.
@@ -48,6 +56,7 @@ final class RecordingOverlay {
     }
 
     func showDelivery(_ delivery: AutoPaster.Delivery, cleanupFallback: Bool = false) {
+        model.message = nil
         model.cleanupFallback = cleanupFallback
         model.delivery = delivery
         present()
@@ -90,6 +99,7 @@ final class RecordingOverlay {
 @Observable
 final class OverlayModel {
     var dictation: DictationController?
+    var message: String?
     var cleanupFallback = false
     var delivery: AutoPaster.Delivery?
     var isVisible = false
@@ -97,6 +107,7 @@ final class OverlayModel {
 
 /// What the pill shows: a state of the dictation, or how its result was delivered.
 private enum PillContent: Equatable {
+    case message(String)
     case status(DictationState)
     case delivery(AutoPaster.Delivery)
 }
@@ -136,6 +147,7 @@ private struct OverlayView: View {
 
     /// The content the model asks for.
     private var target: PillContent? {
+        if let message = model.message { return .message(message) }
         if let delivery = model.delivery { return .delivery(delivery) }
         return model.dictation.map { .status($0.state) }
     }
@@ -238,14 +250,20 @@ private struct OverlayView: View {
     private func content(of content: PillContent?) -> some View {
         HStack(spacing: Tokens.Spacing.m) {
             switch content {
+            case .message(let text):
+                Text(text)
             case .delivery(let delivery):
                 let succeeded = delivery == .pasted
                 Image(systemName: Self.symbol(for: delivery))
                     .foregroundStyle(succeeded ? Tokens.success : Tokens.accent)
                 Text(
-                    model.cleanupFallback
-                        ? String(localized: "Raw transcript used. Cleanup was unavailable.") + " "
-                            + Self.message(for: delivery) : Self.message(for: delivery)
+                    model.dictation?.historyError != nil
+                        ? String(localized: "File could not be saved. Check History in Settings.")
+                            + " " + Self.message(for: delivery)
+                        : model.cleanupFallback
+                            ? String(localized: "Raw transcript used. Cleanup was unavailable.")
+                                + " "
+                                + Self.message(for: delivery) : Self.message(for: delivery)
                 )
                 .font(Tokens.detail)
                 .lineLimit(2)

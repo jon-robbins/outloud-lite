@@ -27,7 +27,7 @@ struct SetupView: View {
                     .foregroundStyle(Tokens.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
                 }
-                Toggle("Open Outloud at login", isOn: $openAtLogin)
+                Toggle("Run at startup", isOn: $openAtLogin)
             }
             .padding(Tokens.Spacing.xl)
         }

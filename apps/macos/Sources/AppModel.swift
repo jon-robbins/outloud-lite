@@ -34,7 +34,10 @@ final class AppModel {
     var needsSetup: Bool { !settings.hasCompletedSetup || !dictation.hasRequiredModels }
     @ObservationIgnored private var hotkeyMonitor: HotkeyMonitor?
     @ObservationIgnored private var contextTask: Task<Void, Never>?
-    @ObservationIgnored private var starting = false
+    private(set) var preparingModel = false
+    @ObservationIgnored private var cueActive = false
+    @ObservationIgnored private let startSound = NSSound(named: "Tink")
+    @ObservationIgnored private let stopSound = NSSound(named: "Pop")
     @ObservationIgnored private var held = false
     @ObservationIgnored private var session = 0
     @ObservationIgnored private var startedAt: ContinuousClock.Instant?
@@ -76,6 +79,12 @@ final class AppModel {
         dictation.onHistoryChange = { [history] in
             Task { if history.isVisible { await history.refresh() } }
         }
+        dictation.onRecordingEnded = { [weak self] in
+            guard let self, self.cueActive else { return }
+            self.cueActive = false
+            self.startSound?.stop()
+            self.stopSound?.play()
+        }
         overlay.bind(to: dictation)
     }
 
@@ -95,13 +104,30 @@ final class AppModel {
     }
 
     func hotkeyPressed() async {
-        guard !held, !starting, !dictation.state.isBusy else { return }
-        starting = true
-        defer { starting = false }
+        guard !held, !dictation.state.isBusy else { return }
         held = true
+        // A re-press during model preparation adopts the same pending load.
+        guard !preparingModel else { return }
+        preparingModel = true
+        defer { preparingModel = false }
+        let model = settings.transcriptionModel
+        engines.beginUse(model)
+        overlay.showMessage(String(localized: "Loading speech model…"))
+        do { _ = try await engines.transcriber(for: model) } catch {
+            held = false
+            engines.endUse()
+            overlay.showMessage(
+                String(localized: "Speech model could not load. Check Models in Settings."),
+                briefly: true)
+            return
+        }
+        guard held else {
+            engines.endUse()
+            overlay.hide()
+            return
+        }
         session += 1
         let current = session
-        startedAt = .now
         dictation.cleanupContext = .empty
         contextTask?.cancel()
         if contextEnabled, let foreground = NSWorkspace.shared.frontmostApplication {
@@ -117,13 +143,19 @@ final class AppModel {
                 self.dictation.cleanupContext = context
             }
         }
-        engines.beginUse(settings.transcriptionModel)
         overlay.show()
-        let started = await dictation.startRecording()
+        let started = await dictation.startRecording { [weak self] in
+            self?.held == true
+        }
         guard current == session, held else {
             if started { dictation.cancelRecording() }
             engines.endUse()
             return
+        }
+        if started {
+            startedAt = .now
+            cueActive = true
+            startSound?.play()
         }
         if !started {
             held = false
@@ -151,7 +183,7 @@ final class AppModel {
         }
         lastOutcome = outcome
         overlay.showDelivery(
-            AutoPaster.deliver(outcome.result, autoPaste: autoPasteEnabled),
+            AutoPaster.deliver(outcome.pasteText, autoPaste: autoPasteEnabled),
             cleanupFallback: settings.cleanupEnabled && outcome.cleaned == nil)
     }
 
@@ -159,6 +191,10 @@ final class AppModel {
         held = false
         contextTask?.cancel()
         dictation.cleanupContext = .empty
+        if preparingModel {
+            overlay.hide()
+            return
+        }
         session += 1
         dictation.cancelRecording()
         engines.endUse()
@@ -199,19 +235,18 @@ final class AppModel {
             do {
                 await library.refresh()
                 dictation.cleanupContext = .empty
-                engines.beginUse(settings.transcriptionModel)
                 overlay.show()
                 let samples = try AudioFile.samples(of: URL(filePath: path))
                 guard let outcome = await dictation.process(samples: samples) else {
                     throw DictationError.nothingRecognised
                 }
-                let delivery = AutoPaster.deliver(outcome.result, autoPaste: false)
+                let delivery = AutoPaster.deliver(outcome.pasteText, autoPaste: false)
                 overlay.showDelivery(delivery)
                 let entries = try await history.store.search()
                 let cleanupProbe = await dictation.process(
                     text: "um the meeting is at three tomorrow")
                 result = [
-                    "success": pasteboard.string(forType: .string) == outcome.result
+                    "success": pasteboard.string(forType: .string) == outcome.pasteText
                         && entries.first?.result == outcome.result,
                     "history_count": entries.count, "has_audio": entries.first?.hasAudio ?? true,
                     "cleanup_available": CleanupAvailability.current == .available,

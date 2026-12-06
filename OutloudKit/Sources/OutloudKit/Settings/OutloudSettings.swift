@@ -17,6 +17,11 @@ public final class OutloudSettings {
             ?? .unlimited
         transcriptionModelID =
             defaults.string(forKey: Key.transcriptionModel) ?? ModelCatalog.parakeetV3.id
+        cleanupPrompt = defaults.string(forKey: "customCleanupPrompt") ?? CleanupPrompt.system
+        transcriptFolderPath = defaults.string(forKey: "transcriptFolderPath")
+        transcriptFileFormat =
+            defaults.string(forKey: "transcriptFileFormat")
+            .flatMap(TranscriptFileFormat.init(rawValue:)) ?? .jsonl
         hasCompletedSetup = defaults.bool(forKey: Key.hasCompletedSetup)
         submitAfterPasteApps = defaults.stringArray(forKey: Key.submitsAfterPaste) ?? []
         pausesPlayback =
@@ -34,6 +39,26 @@ public final class OutloudSettings {
     /// Whether the transcript is cleaned up; needs Apple's on-device model (ADR 0019).
     public var cleanupEnabled: Bool {
         didSet { defaults.set(cleanupEnabled, forKey: Key.cleanupEnabled) }
+    }
+
+    public var cleanupPrompt: String {
+        didSet { defaults.set(cleanupPrompt, forKey: "customCleanupPrompt") }
+    }
+
+    /// Optional copies in a user-selected folder, independent of history retention.
+    public var transcriptFolderPath: String? {
+        didSet { defaults.set(transcriptFolderPath, forKey: "transcriptFolderPath") }
+    }
+
+    public var transcriptFileFormat: TranscriptFileFormat {
+        didSet { defaults.set(transcriptFileFormat.rawValue, forKey: "transcriptFileFormat") }
+    }
+
+    public var transcriptExport: TranscriptExportConfiguration? {
+        guard let transcriptFolderPath else { return nil }
+        return TranscriptExportConfiguration(
+            folder: URL(fileURLWithPath: transcriptFolderPath, isDirectory: true),
+            format: transcriptFileFormat)
     }
 
     /// How long results are kept (`docs/SPEC.md` §"History").

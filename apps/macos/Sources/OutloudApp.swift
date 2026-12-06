@@ -31,9 +31,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             }
         #endif
         statusItem = StatusItem(
-            app: app, showSetup: { [weak self] in self?.showSetup() },
-            showHistory: { [weak self] in self?.showHistory() },
-            showSettings: { [weak self] in self?.showSettings() })
+            app: app, showSettings: { [weak self] in self?.showSettings() })
         Task {
             await app.start()
             if app.needsSetup {
@@ -65,18 +63,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func showSettings() {
         windows.show(
-            "settings", title: String(localized: "Settings"), size: NSSize(width: 640, height: 440),
-            resizable: false
+            "settings", title: String(localized: "Settings"), size: NSSize(width: 840, height: 620),
+            resizable: true
         ) {
             SettingsView(app: app)
         }
     }
 
-    func showHistory() {
-        windows.show(
-            "history", title: String(localized: "History"), size: NSSize(width: 720, height: 480)
-        ) {
-            HistoryWindow(app: app)
-        }
-    }
 }

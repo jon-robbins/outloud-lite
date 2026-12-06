@@ -83,3 +83,5 @@ mitigates it.>
 ```
 
 - [Lean macOS fork](LEAN_MACOS.md) — implementation in progress. Design in [LEAN_MACOS_DESIGN.md](LEAN_MACOS_DESIGN.md).
+
+- [Dictation controls and files](DICTATION_CONTROLS.md) — implementation in progress.

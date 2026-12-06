@@ -17,6 +17,10 @@ public final class Engines {
     public init(store: ModelStore) {
         loader = { model in
             let folder = try await store.verifiedFolder(of: model)
+            if model.id.hasPrefix("openai_whisper-") {
+                return try await WhisperTranscriber.load(
+                    from: folder.appendingPathComponent(model.id))
+            }
             return try await ParakeetTranscriber.load(from: folder)
         }
     }
@@ -73,6 +77,7 @@ public final class Engines {
 
     private func load(_ model: ModelDescriptor) async throws {
         if let task = loading[model.id] { return try await task.value }
+        transcriber = nil
         let current = generation
         let task = Task { @MainActor in
             let engine = try await loader(model)

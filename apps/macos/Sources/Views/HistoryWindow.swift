@@ -2,7 +2,7 @@ import OutloudKit
 import OutloudUI
 import SwiftUI
 
-/// The history window (`docs/DESIGN.md` §"Screens": macOS history window).
+/// The paginated history browser embedded in Settings.
 struct HistoryWindow: View {
     let app: AppModel
     @State private var query = ""

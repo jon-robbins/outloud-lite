@@ -1,6 +1,11 @@
 # Lean Mac fork architecture
 
-The Mac target links OutloudKit and OutloudUI with FluidAudio, Apple Foundation Models and system SQLite. It excludes MLX, OutloudLipreading, Sparkle, camera capture, media control and correction-learning observers. HistoryStore selects the SQLite implementation for the Mac app and retains its legacy format for inherited callers. Engines owns the one-hour residency timer. ContextReader runs a bounded one-shot Accessibility read off the main actor while microphone capture starts. Apple cleanup sessions run in the system-managed local model process.
+The Mac target links OutloudKit and OutloudUI with FluidAudio, WhisperKit, Apple Foundation Models and system SQLite. It excludes MLX, OutloudLipreading, Sparkle, camera capture, media control and correction-learning observers. HistoryStore selects the SQLite implementation for the Mac app and retains its legacy format for inherited callers. Engines owns the one-hour residency timer. ContextReader runs a bounded one-shot Accessibility read off the main actor while microphone capture starts. Apple cleanup sessions run in the system-managed local model process.
+
+WhisperKit 1.1.1 supplies only the WhisperKit product, excluding its speech synthesis and speaker-analysis products. The bundled manifest pins compiled model files from Argmax and tokenizer files from the original OpenAI repositories. Per-file source metadata controls the download URL; all files retain the normal content-hashed cache layout and model-specific snapshot paths. Tokenizer parsing is checked locally before invoking the SDK. Engines releases a previously selected engine before loading its replacement. AppModel gates microphone startup on engine readiness, and DictationController notifies the stop cue immediately after capture ends.
+
+HistoryStore also owns optional transcript-file writes, serialised off the UI actor. JSONL appends use nonblocking process locks, bounded tail reads and rollback on write failure; valid final records without a newline are preserved. Export failure is separate from history failure and does not undo a saved entry. Files selected outside the app's managed history are independent copies. OutloudSettings persists customCleanupPrompt (separate from the duration-estimate fingerprint), transcriptFolderPath and transcriptFileFormat.
+
 
 The inherited component reference follows. Removed products are not part of the Mac release.
 

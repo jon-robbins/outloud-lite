@@ -20,7 +20,8 @@ struct Benchmark {
         let support = FileManager.default.temporaryDirectory.appending(path: "OutloudLiteBenchmark")
         let store = ModelStore(
             cache: .shared(), recordURL: support.appending(path: "verification.json"))
-        let model = ModelCatalog.parakeetV3
+        let selected = ProcessInfo.processInfo.environment["OUTLOUD_BENCHMARK_MODEL"]
+        let model = ModelCatalog.all.first { $0.id == selected } ?? ModelCatalog.parakeetV3
         if arguments.dropFirst().first == "download" {
             try await store.download(model)
             print("Model download and verification completed.")
@@ -32,19 +33,33 @@ struct Benchmark {
             return
         }
         let samples = try AudioFile.samples(of: URL(filePath: arguments[1]))
-        let folder = try await store.verifiedFolder(of: model)
+        let verified = try await store.verifiedFolder(of: model)
+        // A temporary mirror allows integration tests to seed conflicting SDK cache files
+        // without changing the user's verified cache.
+        let folder =
+            ProcessInfo.processInfo.environment["OUTLOUD_BENCHMARK_SNAPSHOT"]
+            .map { URL(fileURLWithPath: $0) } ?? verified
         report("before_load")
         try await cycle(
-            folder: folder, samples: samples, iterations: Int(arguments.last ?? "") ?? 1)
+            folder: folder, model: model, samples: samples,
+            iterations: Int(arguments.last ?? "") ?? 1)
         try await Task.sleep(for: .seconds(3))
         report("after_release")
     }
 
     @inline(never)
-    static func cycle(folder: URL, samples: [Float], iterations: Int) async throws {
+    static func cycle(folder: URL, model: ModelDescriptor, samples: [Float], iterations: Int)
+        async throws
+    {
         let clock = ContinuousClock()
         let start = clock.now
-        let transcriber = try await ParakeetTranscriber.load(from: folder)
+        let transcriber: any Transcribing
+        if model.id.hasPrefix("openai_whisper-") {
+            transcriber = try await WhisperTranscriber.load(
+                from: folder.appendingPathComponent(model.id))
+        } else {
+            transcriber = try await ParakeetTranscriber.load(from: folder)
+        }
         print("load_seconds=\(seconds(clock.now - start))")
         report("loaded")
         var durations: [Double] = []

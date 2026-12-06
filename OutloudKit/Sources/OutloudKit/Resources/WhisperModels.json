@@ -1,0 +1,738 @@
+{
+  "repository": "argmaxinc/whisperkit-coreml",
+  "revision": "0f63a7800b00dd0226abd051b906c246e1907482",
+  "models": [
+    {
+      "id": "openai_whisper-tiny",
+      "name": "Whisper Tiny \u00b7 Multilingual",
+      "englishOnly": false,
+      "files": [
+        {
+          "path": "openai_whisper-tiny/AudioEncoder.mlmodelc/analytics/coremldata.bin",
+          "size": 243,
+          "sha256": "0b25820e5b2ab0b0686b4bea147fb217d1d1bface45170ff4ffde01fa6864ae2"
+        },
+        {
+          "path": "openai_whisper-tiny/AudioEncoder.mlmodelc/coremldata.bin",
+          "size": 347,
+          "sha256": "142c33ade402fe41952059f175eb855093dfe09b5d2b84624a31e3a9952ed47d"
+        },
+        {
+          "path": "openai_whisper-tiny/AudioEncoder.mlmodelc/metadata.json",
+          "size": 1859,
+          "gitBlob": "7d12ec69b6863471619779e0eebb88ef7e712fde"
+        },
+        {
+          "path": "openai_whisper-tiny/AudioEncoder.mlmodelc/model.mil",
+          "size": 307978,
+          "gitBlob": "dc9e1781fbb97a55017e33b13dc3b7d71d7e03cd"
+        },
+        {
+          "path": "openai_whisper-tiny/AudioEncoder.mlmodelc/model.mlmodel",
+          "size": 54965,
+          "sha256": "030d64a3ddd296d6f709691a66a870aab7ee9f19e5fe07e8086245fb85302802"
+        },
+        {
+          "path": "openai_whisper-tiny/AudioEncoder.mlmodelc/weights/weight.bin",
+          "size": 16422784,
+          "sha256": "bcd0879f6d1c61832765c7ec05d883d0dcbf1504057b13095fd315484196fc5e"
+        },
+        {
+          "path": "openai_whisper-tiny/MelSpectrogram.mlmodelc/analytics/coremldata.bin",
+          "size": 243,
+          "sha256": "7f77e6457285248f99cd7aa3fd4cc2efbb17733e63e7023ac53abe1f95785d07"
+        },
+        {
+          "path": "openai_whisper-tiny/MelSpectrogram.mlmodelc/coremldata.bin",
+          "size": 328,
+          "sha256": "dabdc5aa69f6ef4d97dc9499f5c30514e00e96b53b750b33a5a6471363c71662"
+        },
+        {
+          "path": "openai_whisper-tiny/MelSpectrogram.mlmodelc/metadata.json",
+          "size": 1848,
+          "gitBlob": "2d1d4a4a0390fd84f87e4780bd5c76c066220991"
+        },
+        {
+          "path": "openai_whisper-tiny/MelSpectrogram.mlmodelc/model.mil",
+          "size": 10176,
+          "gitBlob": "a63d7fa99d6d86db1b76a1f53640cb4aa25e0210"
+        },
+        {
+          "path": "openai_whisper-tiny/MelSpectrogram.mlmodelc/weights/weight.bin",
+          "size": 354080,
+          "sha256": "5b65b76f4e1dab57239e3946f6ab1314a7d1fdfa114485683dd04476ca62adb6"
+        },
+        {
+          "path": "openai_whisper-tiny/TextDecoder.mlmodelc/analytics/coremldata.bin",
+          "size": 243,
+          "sha256": "bfbe102ae5fb9368974a077f780441dd222fdfb0c7778c1df227ef6a73cbaada"
+        },
+        {
+          "path": "openai_whisper-tiny/TextDecoder.mlmodelc/coremldata.bin",
+          "size": 633,
+          "sha256": "292f96416a33f9a80aaa62ead3dd5206aee6c5e6b3ac6cc02c059d38cbf04c6a"
+        },
+        {
+          "path": "openai_whisper-tiny/TextDecoder.mlmodelc/metadata.json",
+          "size": 4752,
+          "gitBlob": "3ac3ea39478a97e35d648f7d835a10f461cc4a20"
+        },
+        {
+          "path": "openai_whisper-tiny/TextDecoder.mlmodelc/model.mil",
+          "size": 141140,
+          "gitBlob": "0803b55bff70f043787edb3e629f5ef27c806b44"
+        },
+        {
+          "path": "openai_whisper-tiny/TextDecoder.mlmodelc/model.mlmodel",
+          "size": 113134,
+          "sha256": "1afdfc3a8f3e8d6afc46e1ecc5fb216eadccbf82d9c568e7dbd3955143a1cd0e"
+        },
+        {
+          "path": "openai_whisper-tiny/TextDecoder.mlmodelc/weights/weight.bin",
+          "size": 59216434,
+          "sha256": "d0313e1a4ffa88538c141cc3c73e6eb0e3dc54db9d574b21c7c034de688e4951"
+        },
+        {
+          "path": "openai_whisper-tiny/config.json",
+          "size": 1464,
+          "gitBlob": "543fc73de943d608a1370ac9ae7916bdda2e76bc"
+        },
+        {
+          "path": "openai_whisper-tiny/generation_config.json",
+          "size": 2746,
+          "gitBlob": "1d347402dfedd5e005cfab2688cb1b92fc971c7f"
+        },
+        {
+          "path": "openai_whisper-tiny/tokenizer.json",
+          "size": 2480466,
+          "gitBlob": "1e95340ff836fad1b5932e800fb7b8c5e6d78a74",
+          "source": {
+            "repository": "openai/whisper-tiny",
+            "revision": "169d4a4341b33bc18d8881c4b69c2e104e1cc0af",
+            "path": "tokenizer.json"
+          }
+        },
+        {
+          "path": "openai_whisper-tiny/tokenizer_config.json",
+          "size": 282683,
+          "gitBlob": "d13b786c04765fb1a06492b53587752cd67665ea",
+          "source": {
+            "repository": "openai/whisper-tiny",
+            "revision": "169d4a4341b33bc18d8881c4b69c2e104e1cc0af",
+            "path": "tokenizer_config.json"
+          }
+        }
+      ]
+    },
+    {
+      "id": "openai_whisper-tiny.en",
+      "name": "Whisper Tiny \u00b7 English only",
+      "englishOnly": true,
+      "files": [
+        {
+          "path": "openai_whisper-tiny.en/AudioEncoder.mlmodelc/analytics/coremldata.bin",
+          "size": 243,
+          "sha256": "eaaaa6671a96a359a0bbd5e97885246dcc17f7435b6ffad8d871bb940964500b"
+        },
+        {
+          "path": "openai_whisper-tiny.en/AudioEncoder.mlmodelc/coremldata.bin",
+          "size": 347,
+          "sha256": "325b182d0a4266730a81795ae6b7a787b5111dd091500fc0c04dedf610015d46"
+        },
+        {
+          "path": "openai_whisper-tiny.en/AudioEncoder.mlmodelc/metadata.json",
+          "size": 1807,
+          "gitBlob": "a3e5dfdd923730a266e009edfa610abfa701d090"
+        },
+        {
+          "path": "openai_whisper-tiny.en/AudioEncoder.mlmodelc/model.mil",
+          "size": 308780,
+          "gitBlob": "bb0db645154497f5df1961a01d0d4dab3af34f8a"
+        },
+        {
+          "path": "openai_whisper-tiny.en/AudioEncoder.mlmodelc/model.mlmodel",
+          "size": 54965,
+          "sha256": "030d64a3ddd296d6f709691a66a870aab7ee9f19e5fe07e8086245fb85302802"
+        },
+        {
+          "path": "openai_whisper-tiny.en/AudioEncoder.mlmodelc/weights/weight.bin",
+          "size": 16422784,
+          "sha256": "f3706dac8d9d4bec269d3cee10fa4eda39b4240a46091c8323c1731a8c6d59c2"
+        },
+        {
+          "path": "openai_whisper-tiny.en/MelSpectrogram.mlmodelc/analytics/coremldata.bin",
+          "size": 243,
+          "sha256": "160d9737169d22dc01a899e1c6a0a9c44d0637d41f0dedb2a0b7c1422c4035d2"
+        },
+        {
+          "path": "openai_whisper-tiny.en/MelSpectrogram.mlmodelc/coremldata.bin",
+          "size": 328,
+          "sha256": "cb3b3f51b080f58b12a6888a5e8ad57419be9e4c6843b96a7577f171b300e660"
+        },
+        {
+          "path": "openai_whisper-tiny.en/MelSpectrogram.mlmodelc/metadata.json",
+          "size": 1848,
+          "gitBlob": "516efcd4cb4956ffa007fde604b3d600aecc028b"
+        },
+        {
+          "path": "openai_whisper-tiny.en/MelSpectrogram.mlmodelc/model.mil",
+          "size": 10132,
+          "gitBlob": "ec8c32be0159fb2faeef6da3346717706dc89a0e"
+        },
+        {
+          "path": "openai_whisper-tiny.en/MelSpectrogram.mlmodelc/weights/weight.bin",
+          "size": 354080,
+          "sha256": "801024dbc7a89c677be1f8b285de3409e35f7d1786c9c8d9d0d6842ac57a1c83"
+        },
+        {
+          "path": "openai_whisper-tiny.en/TextDecoder.mlmodelc/analytics/coremldata.bin",
+          "size": 243,
+          "sha256": "edb99a30ccee8e157fbec80dc3dce49349ba0982391b327d753e10ccab0a01c3"
+        },
+        {
+          "path": "openai_whisper-tiny.en/TextDecoder.mlmodelc/coremldata.bin",
+          "size": 633,
+          "sha256": "65c043a081845d190918b4c7d244f94a55df1a15fae796abedc1f414995542c6"
+        },
+        {
+          "path": "openai_whisper-tiny.en/TextDecoder.mlmodelc/metadata.json",
+          "size": 4754,
+          "gitBlob": "088dd60f18d80afc4d31446ec103c8bf5e487bc2"
+        },
+        {
+          "path": "openai_whisper-tiny.en/TextDecoder.mlmodelc/model.mil",
+          "size": 135272,
+          "gitBlob": "3dcee715f722e39d062e3f9e0de70135c5b95bbc"
+        },
+        {
+          "path": "openai_whisper-tiny.en/TextDecoder.mlmodelc/model.mlmodel",
+          "size": 108558,
+          "sha256": "5c3e91bc036014426708e2ceb0e35cb1bbbf34e8121d2070d2b174a7957581d0"
+        },
+        {
+          "path": "openai_whisper-tiny.en/TextDecoder.mlmodelc/weights/weight.bin",
+          "size": 59215664,
+          "sha256": "763f915f0126093fc2c506572b3ab0fad134c04cfc2221333ccc7d73552c9252"
+        },
+        {
+          "path": "openai_whisper-tiny.en/config.json",
+          "size": 1454,
+          "gitBlob": "ecb97268374da7ff2954d163efecb1a45edf993a"
+        },
+        {
+          "path": "openai_whisper-tiny.en/generation_config.json",
+          "size": 1006,
+          "gitBlob": "08b7d03d8fcb3637053486e7149491feeb613e2d"
+        },
+        {
+          "path": "openai_whisper-tiny.en/tokenizer.json",
+          "size": 2405679,
+          "gitBlob": "b5bd266de2f9b9a68efe13fb48ac6830ca71c0bb",
+          "source": {
+            "repository": "openai/whisper-tiny.en",
+            "revision": "87c7102498dcde7456f24cfd30239ca606ed9063",
+            "path": "tokenizer.json"
+          }
+        },
+        {
+          "path": "openai_whisper-tiny.en/tokenizer_config.json",
+          "size": 805,
+          "gitBlob": "6b53d4f2b480c9267ffc419c7628159d25f3072a",
+          "source": {
+            "repository": "openai/whisper-tiny.en",
+            "revision": "87c7102498dcde7456f24cfd30239ca606ed9063",
+            "path": "tokenizer_config.json"
+          }
+        }
+      ]
+    },
+    {
+      "id": "openai_whisper-base",
+      "name": "Whisper Base \u00b7 Multilingual",
+      "englishOnly": false,
+      "files": [
+        {
+          "path": "openai_whisper-base/AudioEncoder.mlmodelc/analytics/coremldata.bin",
+          "size": 243,
+          "sha256": "c4e096b2abd561f00b9b698401df3fbe1a0d0c8d2476ff19cb4e1995680e827e"
+        },
+        {
+          "path": "openai_whisper-base/AudioEncoder.mlmodelc/coremldata.bin",
+          "size": 347,
+          "sha256": "e316980638e2099e83cb1a93b903717dc12b3c2168d0ab69113764c3767696ba"
+        },
+        {
+          "path": "openai_whisper-base/AudioEncoder.mlmodelc/metadata.json",
+          "size": 1863,
+          "gitBlob": "1b82ac5a57544279ce9f5c82c78f6fa5891520cc"
+        },
+        {
+          "path": "openai_whisper-base/AudioEncoder.mlmodelc/model.mil",
+          "size": 579125,
+          "gitBlob": "31b155b9b8384df140e6f7080248842f9aea1c90"
+        },
+        {
+          "path": "openai_whisper-base/AudioEncoder.mlmodelc/model.mlmodel",
+          "size": 79853,
+          "sha256": "1d42038f84b508da5ce9b953302387ffedc097c346d36a56b765109002b6080e"
+        },
+        {
+          "path": "openai_whisper-base/AudioEncoder.mlmodelc/weights/weight.bin",
+          "size": 41189632,
+          "sha256": "061ff4d74e5de3937b31288465d6c6f2697f92d121c80b23f51dd26bbdfe642b"
+        },
+        {
+          "path": "openai_whisper-base/MelSpectrogram.mlmodelc/analytics/coremldata.bin",
+          "size": 243,
+          "sha256": "7f77e6457285248f99cd7aa3fd4cc2efbb17733e63e7023ac53abe1f95785d07"
+        },
+        {
+          "path": "openai_whisper-base/MelSpectrogram.mlmodelc/coremldata.bin",
+          "size": 328,
+          "sha256": "dabdc5aa69f6ef4d97dc9499f5c30514e00e96b53b750b33a5a6471363c71662"
+        },
+        {
+          "path": "openai_whisper-base/MelSpectrogram.mlmodelc/metadata.json",
+          "size": 1848,
+          "gitBlob": "2d1d4a4a0390fd84f87e4780bd5c76c066220991"
+        },
+        {
+          "path": "openai_whisper-base/MelSpectrogram.mlmodelc/model.mil",
+          "size": 10176,
+          "gitBlob": "a63d7fa99d6d86db1b76a1f53640cb4aa25e0210"
+        },
+        {
+          "path": "openai_whisper-base/MelSpectrogram.mlmodelc/weights/weight.bin",
+          "size": 354080,
+          "sha256": "35d74417ef9c765e70f4ef85fe7405015a7086e9af05e3b63a5c2c7c748b2efc"
+        },
+        {
+          "path": "openai_whisper-base/TextDecoder.mlmodelc/analytics/coremldata.bin",
+          "size": 243,
+          "sha256": "6ac1227740ecc2fd7a03df50ac6e2a7f7946acfa77069cf2c486ae0255356b95"
+        },
+        {
+          "path": "openai_whisper-base/TextDecoder.mlmodelc/coremldata.bin",
+          "size": 633,
+          "sha256": "9f1f6fe409486e2797d3f0c65d9a6d5af596771760548cd86f41939c54cdbe7c"
+        },
+        {
+          "path": "openai_whisper-base/TextDecoder.mlmodelc/metadata.json",
+          "size": 4753,
+          "gitBlob": "e9546ab1be12f588ceb4b521e85e6f5c406aa743"
+        },
+        {
+          "path": "openai_whisper-base/TextDecoder.mlmodelc/model.mil",
+          "size": 205217,
+          "gitBlob": "bdf5741552d15c82459d7e398927f7972a4fe195"
+        },
+        {
+          "path": "openai_whisper-base/TextDecoder.mlmodelc/model.mlmodel",
+          "size": 164481,
+          "sha256": "ae260ff7b95d0c957c3c1f4df4dbeaa0ae6c76bacc55eb86caca8f6820d346f0"
+        },
+        {
+          "path": "openai_whisper-base/TextDecoder.mlmodelc/weights/weight.bin",
+          "size": 104122162,
+          "sha256": "72325d42a4a4ccc8a6fa974ede6cdf2e0770685a5c4f9da94f41495b94d8d174"
+        },
+        {
+          "path": "openai_whisper-base/config.json",
+          "size": 1464,
+          "gitBlob": "61e1ae6f9129c8c6fda294e069baf047f7366e1b"
+        },
+        {
+          "path": "openai_whisper-base/generation_config.json",
+          "size": 2762,
+          "gitBlob": "ce587327c4acabdbbb31865d28a3d79696608181"
+        },
+        {
+          "path": "openai_whisper-base/tokenizer.json",
+          "size": 2480466,
+          "gitBlob": "1e95340ff836fad1b5932e800fb7b8c5e6d78a74",
+          "source": {
+            "repository": "openai/whisper-base",
+            "revision": "e37978b90ca9030d5170a5c07aadb050351a65bb",
+            "path": "tokenizer.json"
+          }
+        },
+        {
+          "path": "openai_whisper-base/tokenizer_config.json",
+          "size": 282683,
+          "gitBlob": "d13b786c04765fb1a06492b53587752cd67665ea",
+          "source": {
+            "repository": "openai/whisper-base",
+            "revision": "e37978b90ca9030d5170a5c07aadb050351a65bb",
+            "path": "tokenizer_config.json"
+          }
+        }
+      ]
+    },
+    {
+      "id": "openai_whisper-base.en",
+      "name": "Whisper Base \u00b7 English only",
+      "englishOnly": true,
+      "files": [
+        {
+          "path": "openai_whisper-base.en/AudioEncoder.mlmodelc/analytics/coremldata.bin",
+          "size": 243,
+          "sha256": "c4e096b2abd561f00b9b698401df3fbe1a0d0c8d2476ff19cb4e1995680e827e"
+        },
+        {
+          "path": "openai_whisper-base.en/AudioEncoder.mlmodelc/coremldata.bin",
+          "size": 347,
+          "sha256": "e316980638e2099e83cb1a93b903717dc12b3c2168d0ab69113764c3767696ba"
+        },
+        {
+          "path": "openai_whisper-base.en/AudioEncoder.mlmodelc/metadata.json",
+          "size": 1863,
+          "gitBlob": "1b82ac5a57544279ce9f5c82c78f6fa5891520cc"
+        },
+        {
+          "path": "openai_whisper-base.en/AudioEncoder.mlmodelc/model.mil",
+          "size": 579125,
+          "gitBlob": "31b155b9b8384df140e6f7080248842f9aea1c90"
+        },
+        {
+          "path": "openai_whisper-base.en/AudioEncoder.mlmodelc/model.mlmodel",
+          "size": 79853,
+          "sha256": "1d42038f84b508da5ce9b953302387ffedc097c346d36a56b765109002b6080e"
+        },
+        {
+          "path": "openai_whisper-base.en/AudioEncoder.mlmodelc/weights/weight.bin",
+          "size": 41189632,
+          "sha256": "74f15e6d2f7694af54e90227cbf22fd6c04082638f163b78a909967b16edc1c7"
+        },
+        {
+          "path": "openai_whisper-base.en/MelSpectrogram.mlmodelc/analytics/coremldata.bin",
+          "size": 243,
+          "sha256": "7f77e6457285248f99cd7aa3fd4cc2efbb17733e63e7023ac53abe1f95785d07"
+        },
+        {
+          "path": "openai_whisper-base.en/MelSpectrogram.mlmodelc/coremldata.bin",
+          "size": 328,
+          "sha256": "dabdc5aa69f6ef4d97dc9499f5c30514e00e96b53b750b33a5a6471363c71662"
+        },
+        {
+          "path": "openai_whisper-base.en/MelSpectrogram.mlmodelc/metadata.json",
+          "size": 1848,
+          "gitBlob": "022c382ec7041de63c59dd98893c3134d01b23aa"
+        },
+        {
+          "path": "openai_whisper-base.en/MelSpectrogram.mlmodelc/model.mil",
+          "size": 10176,
+          "gitBlob": "a63d7fa99d6d86db1b76a1f53640cb4aa25e0210"
+        },
+        {
+          "path": "openai_whisper-base.en/MelSpectrogram.mlmodelc/weights/weight.bin",
+          "size": 354080,
+          "sha256": "ee77f9b67765f7abc33f16374081b2389cf1d3a89536187b241950c5a2e5d6c1"
+        },
+        {
+          "path": "openai_whisper-base.en/TextDecoder.mlmodelc/analytics/coremldata.bin",
+          "size": 243,
+          "sha256": "e870aac5de88676c1ad93cb3939f257e6de30e5235c3f9d7686398ebecafdb8d"
+        },
+        {
+          "path": "openai_whisper-base.en/TextDecoder.mlmodelc/coremldata.bin",
+          "size": 633,
+          "sha256": "4b23ff9d9fe376f2b86f9cf55af3218560a4e4d692041360510fbad490c0db43"
+        },
+        {
+          "path": "openai_whisper-base.en/TextDecoder.mlmodelc/metadata.json",
+          "size": 4753,
+          "gitBlob": "3da2721e50228dc78a6b79cd010041f5f9c6855d"
+        },
+        {
+          "path": "openai_whisper-base.en/TextDecoder.mlmodelc/model.mil",
+          "size": 200444,
+          "gitBlob": "ea1a8b7ddbb9a4104ef627712ef0ceb6fa1d8da2"
+        },
+        {
+          "path": "openai_whisper-base.en/TextDecoder.mlmodelc/model.mlmodel",
+          "size": 160348,
+          "sha256": "72f1214f7c8b26e467dd8233572eaa5cbe200f30a36b918d4c289f9fc8c4f401"
+        },
+        {
+          "path": "openai_whisper-base.en/TextDecoder.mlmodelc/weights/weight.bin",
+          "size": 104121136,
+          "sha256": "4649599bd2d97f87ffc716e6da2f61a06c06ac5a9424dd23edc3d4bf66fb6221"
+        },
+        {
+          "path": "openai_whisper-base.en/config.json",
+          "size": 1454,
+          "gitBlob": "7af931c5fd7052d3211621654d93a2a3e33dd307"
+        },
+        {
+          "path": "openai_whisper-base.en/generation_config.json",
+          "size": 982,
+          "gitBlob": "cc2edd4b48ab2b8389169e32f930abd8dd8b209d"
+        },
+        {
+          "path": "openai_whisper-base.en/tokenizer.json",
+          "size": 2405679,
+          "gitBlob": "b5bd266de2f9b9a68efe13fb48ac6830ca71c0bb",
+          "source": {
+            "repository": "openai/whisper-base.en",
+            "revision": "911407f4214e0e1d82085af863093ec0b66f9cd6",
+            "path": "tokenizer.json"
+          }
+        },
+        {
+          "path": "openai_whisper-base.en/tokenizer_config.json",
+          "size": 805,
+          "gitBlob": "6b53d4f2b480c9267ffc419c7628159d25f3072a",
+          "source": {
+            "repository": "openai/whisper-base.en",
+            "revision": "911407f4214e0e1d82085af863093ec0b66f9cd6",
+            "path": "tokenizer_config.json"
+          }
+        }
+      ]
+    },
+    {
+      "id": "openai_whisper-small",
+      "name": "Whisper Small \u00b7 Multilingual",
+      "englishOnly": false,
+      "files": [
+        {
+          "path": "openai_whisper-small/AudioEncoder.mlmodelc/analytics/coremldata.bin",
+          "size": 243,
+          "sha256": "211457b92a0ced67bb8625efe39799a0030c4fc71eb87d7284ea81043caccde7"
+        },
+        {
+          "path": "openai_whisper-small/AudioEncoder.mlmodelc/coremldata.bin",
+          "size": 347,
+          "sha256": "d68f152b6573ac55203a3dc8383730e6ecde685c7d2a88815b89820c88e35371"
+        },
+        {
+          "path": "openai_whisper-small/AudioEncoder.mlmodelc/metadata.json",
+          "size": 1868,
+          "gitBlob": "9f06d3ae86653eca79c3b7b8fbde3379d72185ee"
+        },
+        {
+          "path": "openai_whisper-small/AudioEncoder.mlmodelc/model.mil",
+          "size": 1636668,
+          "gitBlob": "0dd59f0859f9a655599067124f0583a5263a0be5"
+        },
+        {
+          "path": "openai_whisper-small/AudioEncoder.mlmodelc/model.mlmodel",
+          "size": 155271,
+          "sha256": "68ca04660b8b050c68ca54c27d97c47e4133bc591422cb7009de8922d56fb8c9"
+        },
+        {
+          "path": "openai_whisper-small/AudioEncoder.mlmodelc/weights/weight.bin",
+          "size": 176323456,
+          "sha256": "fe35cef2c9406993a635639b16f373f6debb0215ac115b7bf93fa03c8e10310b"
+        },
+        {
+          "path": "openai_whisper-small/MelSpectrogram.mlmodelc/analytics/coremldata.bin",
+          "size": 243,
+          "sha256": "7f77e6457285248f99cd7aa3fd4cc2efbb17733e63e7023ac53abe1f95785d07"
+        },
+        {
+          "path": "openai_whisper-small/MelSpectrogram.mlmodelc/coremldata.bin",
+          "size": 328,
+          "sha256": "dabdc5aa69f6ef4d97dc9499f5c30514e00e96b53b750b33a5a6471363c71662"
+        },
+        {
+          "path": "openai_whisper-small/MelSpectrogram.mlmodelc/metadata.json",
+          "size": 1848,
+          "gitBlob": "022c382ec7041de63c59dd98893c3134d01b23aa"
+        },
+        {
+          "path": "openai_whisper-small/MelSpectrogram.mlmodelc/model.mil",
+          "size": 10176,
+          "gitBlob": "a63d7fa99d6d86db1b76a1f53640cb4aa25e0210"
+        },
+        {
+          "path": "openai_whisper-small/MelSpectrogram.mlmodelc/weights/weight.bin",
+          "size": 354080,
+          "sha256": "267017e533b5f542d195fd9a775f2ba649075128283ce8e86c63a2ec20de5b07"
+        },
+        {
+          "path": "openai_whisper-small/TextDecoder.mlmodelc/analytics/coremldata.bin",
+          "size": 243,
+          "sha256": "39c0d6d55353bc61ef8071081bb958dd1ab7b0b7f2a3338a797f1a64211e084c"
+        },
+        {
+          "path": "openai_whisper-small/TextDecoder.mlmodelc/coremldata.bin",
+          "size": 633,
+          "sha256": "b2ccd0b8920701386ab9554f7db47b43e55ee07863280ee5d829d5272839adc2"
+        },
+        {
+          "path": "openai_whisper-small/TextDecoder.mlmodelc/metadata.json",
+          "size": 4757,
+          "gitBlob": "6cdc64a42b740095de45e0b4e49e261bea73558a"
+        },
+        {
+          "path": "openai_whisper-small/TextDecoder.mlmodelc/model.mil",
+          "size": 392094,
+          "gitBlob": "dca5e408299638f61530c44b7ed4442b8e3b646b"
+        },
+        {
+          "path": "openai_whisper-small/TextDecoder.mlmodelc/model.mlmodel",
+          "size": 313629,
+          "sha256": "7ea861c6dfdd866ed0f2e7fe0c3df7459daa44481cb25236e03698dd6d259391"
+        },
+        {
+          "path": "openai_whisper-small/TextDecoder.mlmodelc/weights/weight.bin",
+          "size": 307287346,
+          "sha256": "bfea8044a8f38e8d33f56585b1e75ce023d3845e2a945e20480bd7e16558016e"
+        },
+        {
+          "path": "openai_whisper-small/config.json",
+          "size": 1456,
+          "gitBlob": "9dee569cf0c20925208ec84fecbb95e873f8bf24"
+        },
+        {
+          "path": "openai_whisper-small/generation_config.json",
+          "size": 2779,
+          "gitBlob": "cdd26273f9cd1ab8ecda49f5b8c033134c61cb4a"
+        },
+        {
+          "path": "openai_whisper-small/tokenizer.json",
+          "size": 2480466,
+          "gitBlob": "1e95340ff836fad1b5932e800fb7b8c5e6d78a74",
+          "source": {
+            "repository": "openai/whisper-small",
+            "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+            "path": "tokenizer.json"
+          }
+        },
+        {
+          "path": "openai_whisper-small/tokenizer_config.json",
+          "size": 282683,
+          "gitBlob": "d13b786c04765fb1a06492b53587752cd67665ea",
+          "source": {
+            "repository": "openai/whisper-small",
+            "revision": "973afd24965f72e36ca33b3055d56a652f456b4d",
+            "path": "tokenizer_config.json"
+          }
+        }
+      ]
+    },
+    {
+      "id": "openai_whisper-small.en",
+      "name": "Whisper Small \u00b7 English only",
+      "englishOnly": true,
+      "files": [
+        {
+          "path": "openai_whisper-small.en/AudioEncoder.mlmodelc/analytics/coremldata.bin",
+          "size": 243,
+          "sha256": "211457b92a0ced67bb8625efe39799a0030c4fc71eb87d7284ea81043caccde7"
+        },
+        {
+          "path": "openai_whisper-small.en/AudioEncoder.mlmodelc/coremldata.bin",
+          "size": 347,
+          "sha256": "d8be820f6e3406891bdd25effc0e3b4cac712064c8bcf74053d8abec7e97c585"
+        },
+        {
+          "path": "openai_whisper-small.en/AudioEncoder.mlmodelc/metadata.json",
+          "size": 1868,
+          "gitBlob": "9f06d3ae86653eca79c3b7b8fbde3379d72185ee"
+        },
+        {
+          "path": "openai_whisper-small.en/AudioEncoder.mlmodelc/model.mil",
+          "size": 1636668,
+          "gitBlob": "0dd59f0859f9a655599067124f0583a5263a0be5"
+        },
+        {
+          "path": "openai_whisper-small.en/AudioEncoder.mlmodelc/model.mlmodel",
+          "size": 155271,
+          "sha256": "68ca04660b8b050c68ca54c27d97c47e4133bc591422cb7009de8922d56fb8c9"
+        },
+        {
+          "path": "openai_whisper-small.en/AudioEncoder.mlmodelc/weights/weight.bin",
+          "size": 176323456,
+          "sha256": "f92860042703b3679071e7eeb03c861e52bf0e1da38943cf7c37eb5fecfb3abe"
+        },
+        {
+          "path": "openai_whisper-small.en/MelSpectrogram.mlmodelc/analytics/coremldata.bin",
+          "size": 243,
+          "sha256": "7f77e6457285248f99cd7aa3fd4cc2efbb17733e63e7023ac53abe1f95785d07"
+        },
+        {
+          "path": "openai_whisper-small.en/MelSpectrogram.mlmodelc/coremldata.bin",
+          "size": 328,
+          "sha256": "dabdc5aa69f6ef4d97dc9499f5c30514e00e96b53b750b33a5a6471363c71662"
+        },
+        {
+          "path": "openai_whisper-small.en/MelSpectrogram.mlmodelc/metadata.json",
+          "size": 1848,
+          "gitBlob": "022c382ec7041de63c59dd98893c3134d01b23aa"
+        },
+        {
+          "path": "openai_whisper-small.en/MelSpectrogram.mlmodelc/model.mil",
+          "size": 10176,
+          "gitBlob": "a63d7fa99d6d86db1b76a1f53640cb4aa25e0210"
+        },
+        {
+          "path": "openai_whisper-small.en/MelSpectrogram.mlmodelc/weights/weight.bin",
+          "size": 354080,
+          "sha256": "50b463279c2f0089cd82a82f6c091675c6d499515562067c47c706f59051e4a0"
+        },
+        {
+          "path": "openai_whisper-small.en/TextDecoder.mlmodelc/analytics/coremldata.bin",
+          "size": 243,
+          "sha256": "63c717108d44630649d42e255ac94739c725937bf8e16ae6787e04c3a4f0ec6a"
+        },
+        {
+          "path": "openai_whisper-small.en/TextDecoder.mlmodelc/coremldata.bin",
+          "size": 633,
+          "sha256": "f596a022005761b7f18e448b6c34be2b6f6a2797d11371145e4544eb25fa411d"
+        },
+        {
+          "path": "openai_whisper-small.en/TextDecoder.mlmodelc/metadata.json",
+          "size": 4757,
+          "gitBlob": "5e007d172fe95cc09cda8ec733ba05285924628b"
+        },
+        {
+          "path": "openai_whisper-small.en/TextDecoder.mlmodelc/model.mil",
+          "size": 406425,
+          "gitBlob": "8dcba81a96f6b056bd6f509fab423fbc62991592"
+        },
+        {
+          "path": "openai_whisper-small.en/TextDecoder.mlmodelc/model.mlmodel",
+          "size": 326032,
+          "sha256": "702d2df1b6a37b49a4e21f8024c230148e3b0f7c6c4e9001deb5501b496971f2"
+        },
+        {
+          "path": "openai_whisper-small.en/TextDecoder.mlmodelc/weights/weight.bin",
+          "size": 307285808,
+          "sha256": "a71a58c723a8c379fbc0ba666d6a3d3dd85d84d34ee8665697d2edab52f2f6b1"
+        },
+        {
+          "path": "openai_whisper-small.en/config.json",
+          "size": 1460,
+          "gitBlob": "4b37ac79e4370895417e0c9a1b125c39f3943a09"
+        },
+        {
+          "path": "openai_whisper-small.en/generation_config.json",
+          "size": 1076,
+          "gitBlob": "0470982bb604cea5a3c6d011d9876e5899859b0b"
+        },
+        {
+          "path": "openai_whisper-small.en/tokenizer.json",
+          "size": 2405679,
+          "gitBlob": "b5bd266de2f9b9a68efe13fb48ac6830ca71c0bb",
+          "source": {
+            "repository": "openai/whisper-small.en",
+            "revision": "e8727524f962ee844a7319d92be39ac1bd25655a",
+            "path": "tokenizer.json"
+          }
+        },
+        {
+          "path": "openai_whisper-small.en/tokenizer_config.json",
+          "size": 805,
+          "gitBlob": "6b53d4f2b480c9267ffc419c7628159d25f3072a",
+          "source": {
+            "repository": "openai/whisper-small.en",
+            "revision": "e8727524f962ee844a7319d92be39ac1bd25655a",
+            "path": "tokenizer_config.json"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,8 @@
 # Lean Mac fork screens
 
-The Mac fork reuses the native upstream tokens, components and recording capsule. Its screen set is setup, the menu bar, General/Models/History/Privacy settings and searchable history detail. It removes lip-reading/practice, corrections, media playback, pending-paste queues and update controls. The popup displays raw-transcript fallback when cleanup cannot be used. Context and model-release controls use existing grouped-form components.
+The Mac fork reuses the native upstream tokens, components and recording capsule. Its screen set is setup, the menu bar, General/Models/Cleanup/History settings and searchable history detail. It removes lip-reading/practice, corrections, media playback, pending-paste queues and update controls. The popup displays raw-transcript fallback when cleanup cannot be used. Context and model-release controls use existing grouped-form components.
+
+The menu uses the compact native Settings/Quit menu on either click. Settings opens at 840 × 620 points, can resize above 680 × 480, and restores its frame. History embeds the existing searchable split view, with retention/deletion above and optional file controls in a disclosure group. Cleanup has an editable instruction field and Restore Default. Models has a selected-model picker and download/delete rows, disabled during capture, processing or preparation. The recording capsule shows Loading speech model while preparing, then recording/processing and delivery, including file-save warnings. Start and stop use the system Tink and Pop sounds.
 
 The inherited component reference follows. Removed screens are outside the Mac release.
 

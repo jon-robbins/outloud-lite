@@ -121,6 +121,13 @@ public actor HistoryStore {
         return entry
     }
 
+    /// Writes a separate copy. A failure leaves canonical history untouched.
+    public func export(_ entry: HistoryEntry, to configuration: TranscriptExportConfiguration)
+        throws
+    {
+        try TranscriptFiles.write(entry, to: configuration)
+    }
+
     /// The audio of an entry, if it has one.
     public func audioURL(of entry: HistoryEntry) -> URL {
         folder.appending(path: "\(entry.id.uuidString).wav")
