@@ -142,35 +142,223 @@ private struct GeneralSettings: View {
     }
 }
 
+/// Models are grouped by language coverage, so the picker grows by one line per model while the
+/// page grows only with the models that are on this Mac.
+private enum LanguageGroup: Int, CaseIterable {
+    case english, european, any
+
+    init(_ model: ModelDescriptor) {
+        switch model.languages {
+        case ["en"]: self = .english
+        case ["multilingual"]: self = .any
+        default: self = .european
+        }
+    }
+
+    var title: String {
+        switch self {
+        case .english: "English only"
+        case .european: "European languages"
+        case .any: "Any language"
+        }
+    }
+}
+
 private struct ModelSettings: View {
     let app: AppModel
+    /// A model chosen but still downloading; the current one stays in use until it is ready.
+    @State private var pendingID: String?
+    @State private var confirmingCellular: ModelDescriptor?
+    @State private var deleting: ModelDescriptor?
+    @State private var deleteError: String?
+
+    private var library: ModelLibrary { app.library }
+    private var busy: Bool { app.dictation.state.isBusy || app.preparingModel }
+    private var inUse: ModelDescriptor? {
+        ModelCatalog.all.first { $0.id == app.settings.transcriptionModelID }
+    }
+    private var installed: [ModelDescriptor] {
+        ModelCatalog.all.filter { library.state(of: $0).isInstalled }
+    }
+    private var pending: ModelDescriptor? {
+        ModelCatalog.all.first { $0.id == pendingID }
+    }
 
     var body: some View {
         Form {
-            Section("Transcription") {
-                Picker("Speech model", selection: Bindable(app.settings).transcriptionModelID) {
-                    ForEach(ModelCatalog.all) { model in
-                        Text(model.displayName).tag(model.id)
+            Section("Speech model") {
+                Picker("Model", selection: choice) {
+                    ForEach(LanguageGroup.allCases, id: \.self) { group in
+                        let models = ModelCatalog.all.filter { LanguageGroup($0) == group }
+                        if !models.isEmpty {
+                            Section(group.title) {
+                                ForEach(models) { model in
+                                    Text(label(model)).tag(model.id)
+                                }
+                            }
+                        }
                     }
                 }
-                .disabled(app.dictation.state.isBusy || app.preparingModel)
+                .disabled(busy)
+                if let inUse, !library.state(of: inUse).isInstalled, pending == nil {
+                    Label(
+                        "The selected model is not downloaded. Choose it again to download it.",
+                        systemImage: "exclamationmark.triangle.fill"
+                    )
+                    .font(.callout)
+                }
+                if let pending {
+                    pendingRow(pending)
+                }
+                if busy {
+                    Text("Model changes are unavailable while dictating.")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+            }
+            Section(
+                "On this Mac — \(installed.count) \(installed.count == 1 ? "model" : "models"), \(installed.reduce(0) { $0 + $1.totalSize }.formattedBytes)"
+            ) {
+                ForEach(installed) { model in
+                    installedRow(model)
+                }
+                if let deleteError {
+                    Text(deleteError).font(.caption).foregroundStyle(.red)
+                }
                 Text(
-                    "Download the selected model before dictating. Only one speech model is kept in memory."
+                    "Only one speech model is kept in memory, and it is released after an hour without use."
                 )
                 .font(.caption).foregroundStyle(.secondary)
-                ForEach(ModelCatalog.all) { model in
-                    ModelRow(model: model, library: app.library, network: app.network)
-                        .disabled(app.dictation.state.isBusy || app.preparingModel)
-                    if model.id.hasPrefix("openai_whisper-") {
-                        Text("OpenAI Whisper · CoreML conversion by Argmax")
-                            .font(.caption).foregroundStyle(.secondary)
-                    }
+            }
+            Section("Sources") {
+                ForEach(Array(Set(ModelCatalog.all.map(\.attribution))).sorted(), id: \.self) {
+                    Text($0).font(.caption).foregroundStyle(.secondary)
                 }
             }
         }
         .formStyle(.grouped)
         .task { await app.library.refresh() }
         .onChange(of: app.settings.transcriptionModelID) { app.engines.releaseWhenIdle() }
+        .onChange(of: library.states) { applyPendingChoice() }
+        .confirmationDialog(
+            "Download over cellular data?",
+            isPresented: .init(
+                get: { confirmingCellular != nil }, set: { if !$0 { confirmingCellular = nil } }),
+            titleVisibility: .visible
+        ) {
+            if let model = confirmingCellular {
+                Button("Download \(model.totalSize.formattedBytes)") {
+                    pendingID = model.id
+                    library.download(model, overCellular: true)
+                }
+            }
+        } message: {
+            Text("The connection is metered. The model is large.")
+        }
+        .confirmationDialog(
+            "Delete \(deleting?.displayName ?? "")?",
+            isPresented: .init(
+                get: { deleting != nil }, set: { if !$0 { deleting = nil } }),
+            titleVisibility: .visible
+        ) {
+            if let model = deleting {
+                Button("Delete", role: .destructive) {
+                    Task {
+                        do {
+                            try await library.delete(model)
+                            deleteError = nil
+                        } catch {
+                            deleteError = error.localizedDescription
+                        }
+                    }
+                }
+            }
+        } message: {
+            Text(
+                "The model lies in the shared Hugging Face cache. It will have to be downloaded again before you use it."
+            )
+        }
+    }
+
+    private var choice: Binding<String> {
+        Binding(
+            get: { app.settings.transcriptionModelID },
+            set: { id in
+                guard let model = ModelCatalog.all.first(where: { $0.id == id }) else { return }
+                if library.state(of: model).isInstalled {
+                    pendingID = nil
+                    app.settings.transcriptionModelID = id
+                } else if app.network.isExpensive {
+                    confirmingCellular = model
+                } else {
+                    pendingID = id
+                    library.download(model)
+                }
+            })
+    }
+
+    private func label(_ model: ModelDescriptor) -> String {
+        let state = library.state(of: model)
+        return "\(model.displayName) — \(model.totalSize.formattedBytes)"
+            + (state.isInstalled ? " ✓" : "")
+    }
+
+    @ViewBuilder private func pendingRow(_ model: ModelDescriptor) -> some View {
+        let state = library.state(of: model)
+        HStack {
+            VStack(alignment: .leading) {
+                Text("Downloading \(model.displayName)")
+                if case .failed(let message) = state {
+                    Text(message).font(.caption).foregroundStyle(.red)
+                } else {
+                    Text("It becomes the speech model when the download finishes.")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+            }
+            Spacer()
+            if state.isDownloading {
+                Button("Stop") { library.cancelDownload(model) }
+            } else {
+                Button("Dismiss") { pendingID = nil }
+            }
+        }
+        if let fraction = state.fraction {
+            ProgressView(value: fraction)
+        }
+    }
+
+    private func installedRow(_ model: ModelDescriptor) -> some View {
+        let isInUse = model.id == app.settings.transcriptionModelID
+        return HStack {
+            VStack(alignment: .leading) {
+                Text(model.displayName)
+                Text("\(LanguageGroup(model).title) · \(model.totalSize.formattedBytes)")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            Spacer()
+            if isInUse {
+                Text("In use").foregroundStyle(.secondary)
+            } else {
+                Button("Use") { app.settings.transcriptionModelID = model.id }
+                    .disabled(busy)
+            }
+            Button("Delete…", role: .destructive) { deleting = model }
+                .disabled(isInUse || busy)
+                .help(isInUse ? "In use. Choose another model first." : "")
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    /// Switches to a chosen model once its download has finished; drops the choice if it failed.
+    private func applyPendingChoice() {
+        guard let pending else { return }
+        switch library.state(of: pending) {
+        case .installed:
+            app.settings.transcriptionModelID = pending.id
+            pendingID = nil
+        case .notInstalled:
+            pendingID = nil
+        case .downloading, .failed: break
+        }
     }
 }
 
@@ -253,5 +441,11 @@ private struct CleanupSettings: View {
             Button("Restore Default") { app.settings.cleanupPrompt = CleanupPrompt.system }
         }
         .padding()
+    }
+}
+
+extension Int64 {
+    fileprivate var formattedBytes: String {
+        ByteCountFormatter.string(fromByteCount: self, countStyle: .file)
     }
 }
