@@ -22,6 +22,7 @@ change; the authoritative status description always lives in the plan's own
 | `PANEL_QUEUE_AND_RESULTS.md` | The macOS menu bar panel lists what waits to be pasted, and steps through the results | Built (ADR 0028); the run with the user open |
 | `IOS_SHORTCUT_START.md` | The iOS shortcut starts a recording every time; a cleanup that times out does not get Outloud ended | In progress: the fixes and a log of the starts on the device built; reading out the log after some days of use open |
 | `LIP_READING.md` | Dictating without sound on the Mac by reading the lips, in German and English, trained on the Mac from the user's own dictations | In progress: built and trained on recorded video; silent measurements and the live camera test need the user |
+| `LOCAL_CLEANUP_MODELS.md` | Choosing the cleanup model on the Mac: Apple Intelligence or Qwen3 0.6B/1.7B/4B on MLX, default 1.7B (ADR 0043) | Planned; nothing built yet |
 | `RETURN_AFTER_PASTE.md` | Pressing Return after a paste in the apps the user chose, on macOS (ADR 0036) | In progress: built; the run in Claude open |
 | `CORRECTIONS.md` | A list of corrections applied to every result on both platforms, learned on the Mac from the user's edits after a paste | In progress: phases 1 and 2 built (ADR 0039, ADR 0040), e2e runs descoped; phase 3 after two weeks of use |
 
