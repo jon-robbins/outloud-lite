@@ -5,6 +5,8 @@ cd "$(dirname "$0")/.."
 
 xcodegen generate --quiet
 xcrun swift-format lint --strict --recursive Sources
+# mlx-swift-lm ships a macro; -skipMacroValidation trusts it without Xcode's interactive prompt
+# (ADR 0043).
 xcodebuild -project Outloud.xcodeproj -scheme Outloud -configuration Debug \
     -destination 'platform=macOS' -derivedDataPath .build/DerivedData -jobs 4 -quiet \
-    CODE_SIGNING_ALLOWED=NO build
+    -skipMacroValidation CODE_SIGNING_ALLOWED=NO build

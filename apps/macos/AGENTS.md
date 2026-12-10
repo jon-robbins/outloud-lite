@@ -22,6 +22,10 @@ describe this area — read them before making changes here.
 - **(MUST)** Build into `.build/DerivedData` (`-derivedDataPath`), as
   `./scripts/precommit` does. The shared DerivedData folder is used by
   the user's Xcode and by other sessions.
+- **(MUST)** Pass `-skipMacroValidation` to every `xcodebuild` that builds the app. The
+  local cleanup models link `mlx-swift-lm`, whose `MLXHuggingFaceMacros` macro Xcode asks to
+  trust, and a command line cannot answer. The package is pinned exactly (ADR 0043); without the
+  flag the build stops with "Macro … must be enabled before it can be used".
 - The app runs outside the App Sandbox (ADR 0009). Debug builds are
   signed with "Apple Development" of team 95ZC649QPM, so the microphone
   and Accessibility permissions survive rebuilds; `./scripts/release`

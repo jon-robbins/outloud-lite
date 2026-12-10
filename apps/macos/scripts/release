@@ -18,9 +18,11 @@ fi
 out=".build/release-$(date -u +%Y%m%dT%H%M%SZ)-$$"
 mkdir -p "$out"
 xcodegen generate --quiet
+# mlx-swift-lm ships a macro; -skipMacroValidation trusts it without Xcode's interactive prompt
+# (ADR 0043).
 xcodebuild -project Outloud.xcodeproj -scheme Outloud -configuration Release \
     -destination 'generic/platform=macOS' -derivedDataPath .build/DerivedData -jobs 4 \
-    CODE_SIGNING_ALLOWED=NO -quiet build
+    -skipMacroValidation CODE_SIGNING_ALLOWED=NO -quiet build
 app="$out/Outloud Lite.app"
 ditto .build/DerivedData/Build/Products/Release/Outloud.app "$app"
 notices="$app/Contents/Resources/ThirdParty"
