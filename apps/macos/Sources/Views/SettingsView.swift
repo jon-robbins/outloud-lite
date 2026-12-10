@@ -30,6 +30,11 @@ private struct GeneralSettings: View {
     @Bindable var app: AppModel
     @State private var cleanup = CleanupAvailability.current
 
+    /// A local model needs no Apple Intelligence; Apple's model does.
+    private var cleanupUsable: Bool {
+        app.settings.localCleanupModel != nil || cleanup == .available
+    }
+
     var body: some View {
         Form {
             Section {
@@ -88,19 +93,29 @@ private struct GeneralSettings: View {
             }
 
             Section {
+                CleanupModelPicker(settings: app.settings)
                 Toggle(
                     "Clean up the transcript",
                     isOn: Binding(
-                        get: { app.settings.cleanupEnabled && cleanup == .available },
+                        get: { app.settings.cleanupEnabled && cleanupUsable },
                         set: { app.settings.cleanupEnabled = $0 })
                 )
-                .disabled(cleanup != .available)
+                .disabled(!cleanupUsable)
+                if let model = app.settings.localCleanupModel {
+                    ModelRow(model: model, library: app.library, network: app.network)
+                }
             } footer: {
                 VStack(alignment: .leading, spacing: Tokens.Spacing.s) {
                     Text(
                         "Removes filler words, fixes punctuation and sets paragraphs, without changing what you said."
                     )
-                    CleanupAvailabilityNote(availability: cleanup)
+                    if app.settings.localCleanupModel == nil {
+                        CleanupAvailabilityNote(availability: cleanup)
+                    } else {
+                        Text(
+                            "Runs on this Mac and needs about as much memory as its download while loaded. It is released after one hour without dictation. Without the download, you get the transcript."
+                        )
+                    }
                 }
             }
 
@@ -124,8 +139,11 @@ private struct GeneralSettings: View {
 
             Section {
                 Toggle("Use focused text as cleanup context", isOn: $app.contextEnabled)
-                Button("Release speech model now") { app.engines.releaseWhenIdle() }
-                    .disabled(app.dictation.state.isBusy || app.preparingModel)
+                Button("Release models now") {
+                    app.engines.releaseWhenIdle()
+                    app.localCleaners.unload()
+                }
+                .disabled(app.dictation.state.isBusy || app.preparingModel)
             } footer: {
                 Text(
                     "Context stays on this Mac. The speech model is released after one hour without dictation."

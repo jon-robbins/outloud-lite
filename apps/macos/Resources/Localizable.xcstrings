@@ -1232,16 +1232,6 @@
         }
       }
     },
-    "Release speech model now": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sprachmodell jetzt aus dem Speicher entfernen"
-          }
-        }
-      }
-    },
     "Transcripts and cleaned versions are deleted from this Mac.": {
       "localizations": {
         "de": {
@@ -1458,6 +1448,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Die Datei konnte nicht gespeichert werden. Prüfe den Verlauf in den Einstellungen."
+          }
+        }
+      }
+    },
+    "Release models now": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modelle jetzt aus dem Speicher entfernen"
+          }
+        }
+      }
+    },
+    "Runs on this Mac and needs about as much memory as its download while loaded. It is released after one hour without dictation. Without the download, you get the transcript.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Läuft auf diesem Mac und braucht, solange es geladen ist, ungefähr so viel Speicher wie sein Download. Nach einer Stunde ohne Diktat wird es aus dem Speicher entfernt. Ohne den Download bekommst du das Transkript."
           }
         }
       }

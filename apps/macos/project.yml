@@ -34,6 +34,8 @@ targets:
         product: OutloudKit
       - package: OutloudKit
         product: OutloudUI
+      - package: OutloudKit
+        product: OutloudMLX
     info:
       path: Generated/Info.plist
       properties:

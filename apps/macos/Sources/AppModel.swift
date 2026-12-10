@@ -1,6 +1,7 @@
 import AppKit
 import Observation
 import OutloudKit
+import OutloudMLX
 
 @MainActor
 @Observable
@@ -11,6 +12,7 @@ final class AppModel {
     let history: HistoryModel
     let dictation: DictationController
     let engines: Engines
+    let localCleaners: LocalCleaners
     let loginItem = LoginItem()
     let overlay = RecordingOverlay()
     private(set) var lastOutcome: DictationOutcome?
@@ -60,8 +62,24 @@ final class AppModel {
         engines = Engines(store: store)
         let historyStore = HistoryStore(folder: support.appending(path: "History"), textOnly: true)
         history = HistoryModel(store: historyStore, settings: settings)
+        let localCleaners = LocalCleaners { model in
+            try await MLXTextGenerator.load(from: store.verifiedFolder(of: model))
+        }
+        self.localCleaners = localCleaners
+        let settings = self.settings
+        let library = self.library
         dictation = DictationController(
-            settings: settings, library: library, engines: engines, history: historyStore)
+            settings: settings, library: library, engines: engines, history: historyStore,
+            cleaner: {
+                guard let model = settings.localCleanupModel else {
+                    localCleaners.unload()
+                    return CleanupAvailability.current == .available
+                        ? AppleCleaner(prompt: settings.cleanupPrompt) : nil
+                }
+                // Not downloaded: the transcript is the result, and the pill says so.
+                guard library.state(of: model).isInstalled else { return nil }
+                return localCleaners.cleaner(for: model, prompt: settings.cleanupPrompt)
+            })
         hotkey =
             UserDefaults.standard.string(forKey: "hotkey").flatMap(HotkeyPreset.init(rawValue:))
             ?? .default
@@ -75,7 +93,10 @@ final class AppModel {
         settings.lipReading = .off
         settings.learnsFromDictations = false
         settings.submitAfterPasteApps = []
-        library.onDelete = { [engines] model in engines.unload(model) }
+        library.onDelete = { [engines, localCleaners] model in
+            engines.unload(model)
+            localCleaners.unload(model)
+        }
         dictation.onHistoryChange = { [history] in
             Task { if history.isVisible { await history.refresh() } }
         }
