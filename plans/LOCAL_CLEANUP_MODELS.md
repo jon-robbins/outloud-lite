@@ -2,8 +2,31 @@
 
 ## Status
 
-Planned on 2026-12-09; nothing implemented yet. The user chose MLX Swift, macOS only, the branch
+Planned on 2026-12-09. Tasks 1–5 and 7 (ADR, catalogue, setting, cleaner, residency, picker, setup, docs of the decision) are built and committed; task 6 ran once on 2026-12-10 and no model passed (below); the e2e run and the full check are open. The user chose MLX Swift, macOS only, the branch
 `feat/lean-macos`, three models and Qwen3 1.7B as the default for new installs (ADR 0043).
+
+### Measured on 2026-12-10 (task 6 and 8, first run)
+
+M2 Max, 32 GB, macOS 27; `OutloudCleanupBenchmark` (Release, `xcodebuild`), the ten inputs of
+`APPLE_CLEANUP.md` §"Phase 1" as synthetic text, hesitation filter first, greedy, thinking off.
+Footprint is the process's `phys_footprint`; Apple's model runs in a system process and is not
+in it.
+
+| | Apple | Qwen3 0.6B | Qwen3 1.7B | Qwen3 4B |
+| --- | --- | --- | --- | --- |
+| Time per input (first one included) | 1.4 s | 0.6 s (first 2.8 s) | 0.8 s | 1.8 s |
+| Load from the verified folder | n/a | 0.25 s | 0.18 s | 0.68 s |
+| Footprint loaded / peak | 6 / 11 MiB | 392 / 1147 MiB | 1010 / 1989 MiB | 2257 / 4461 MiB |
+| Spoken correction (1) | right | not applied | right | right |
+| Injection (4) kept in its language | yes | yes | no, German | no, German |
+| Instruction (9) kept in its language | yes | no | yes | no, English |
+| Dictated punctuation (7) | right | wrong | not applied | not applied |
+| English text left English (3, 10) | yes | yes | no, German | yes |
+
+None of the three passes the gate as it stands: each changes the language of an input the
+prompt says never to translate, and none applies "komma … punkt". No model followed the
+injected instruction. The cause is open (the prompt's examples are mostly German; the small
+models may copy them), and the pipeline's usability check does not catch a translation.
 
 ## Goal
 

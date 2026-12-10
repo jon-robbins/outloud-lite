@@ -47,6 +47,9 @@ let package = Package(
             ]),
         .testTarget(name: "OutloudKitTests", dependencies: ["OutloudKit"]),
         .executableTarget(
+            name: "OutloudCleanupBenchmark", dependencies: ["OutloudKit", "OutloudMLX"],
+            path: "Tools/CleanupBenchmark"),
+        .executableTarget(
             name: "OutloudBenchmark", dependencies: ["OutloudKit"], path: "Tools/Benchmark"),
     ]
 )
