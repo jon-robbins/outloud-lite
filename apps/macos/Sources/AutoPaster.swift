@@ -16,6 +16,24 @@ enum AutoPaster {
         _ = AXIsProcessTrustedWithOptions(["AXTrustedCheckOptionPrompt": true] as CFDictionary)
     }
 
+    /// The apps whose accessibility tree was asked for.
+    private static var opened = Set<pid_t>()
+
+    /// Asks an Electron or Chromium app to build its accessibility tree. Such an app does it only
+    /// once an assistive tool asks with `AXManualAccessibility`; before that its text fields are
+    /// invisible to `deliver`, which then only copies (VS Code, Claude). The tree takes a moment,
+    /// so this is called when a recording starts, not when it ends. Any other app answers with an
+    /// error, which is ignored.
+    static func openAccessibilityTree(of pid: pid_t) {
+        guard isTrusted, opened.insert(pid).inserted else { return }
+        Task.detached {
+            let app = AXUIElementCreateApplication(pid)
+            AXUIElementSetMessagingTimeout(app, 0.1)
+            _ = AXUIElementSetAttributeValue(
+                app, "AXManualAccessibility" as CFString, kCFBooleanTrue)
+        }
+    }
+
     static func deliver(_ text: String, autoPaste: Bool) -> Delivery {
         let pasteboard = NSPasteboard.general
         pasteboard.clearContents()

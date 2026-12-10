@@ -110,6 +110,9 @@ final class AppModel {
         guard !preparingModel else { return }
         preparingModel = true
         defer { preparingModel = false }
+        if let foreground = NSWorkspace.shared.frontmostApplication {
+            AutoPaster.openAccessibilityTree(of: foreground.processIdentifier)
+        }
         let model = settings.transcriptionModel
         engines.beginUse(model)
         overlay.showMessage(String(localized: "Loading speech model…"))
