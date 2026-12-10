@@ -51,7 +51,7 @@ struct ModelStoreTests {
                 .lfs("Encoder.mlmodelc/weights/weight.bin", size: 4096, sha256: sha256(weights)),
                 .git("config.json", size: Int64(config.count), blob: gitBlob(config)),
             ],
-            languages: ["de", "en"], attribution: "")
+            languages: ["en"], attribution: "")
     }
 
     private func store(

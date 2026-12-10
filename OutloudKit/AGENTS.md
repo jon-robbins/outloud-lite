@@ -35,9 +35,9 @@ this area — read them before making changes here.
 - `swift run outloud models | download | delete <id> | dictate <file>`
   works on the shared cache — the same one the macOS app uses. `dictate`
   cleans up with Apple's on-device model, which needs Apple Intelligence
-  on the Mac, and takes `--no-cleanup` to skip it. `Samples/` holds German
-  and English recordings for it (made with macOS `say`; `inj.wav` is a
-  dictated instruction).
+  on the Mac, and takes `--no-cleanup` to skip it. `Samples/` holds English
+  recordings for it (made with macOS `say`; `inj.wav` is a dictated
+  instruction).
 
 ## Verifying a change
 
@@ -99,12 +99,10 @@ this area — read them before making changes here.
 ## Localisation
 
 - **(MUST)** Every user-visible string in `OutloudUI` goes through
-  `L(...)`, and in `OutloudKit` through `String(localized:bundle: .module)`;
-  each gets its German translation in the target's
-  `Resources/Localizable.xcstrings` in the same change set. `swift build`
-  does not add new keys to a catalog, unlike Xcode, so a missing key ships
-  in English without any warning. The keys a build used are in the
-  `*.stringsdata` files under the apps' `.build/DerivedData`.
+  `L(...)`, and in `OutloudKit` through `String(localized:bundle: .module)`.
+  The product is English only (ADR 0044), so a string has no translation;
+  the keys stay so that a language can be added later. The keys a build
+  used are in the `*.stringsdata` files under the apps' `.build/DerivedData`.
 
 ## Logging
 

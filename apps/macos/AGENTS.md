@@ -68,10 +68,8 @@ describe this area — read them before making changes here.
 
 ## Localisation
 
-- **(MUST)** Every user-visible string of the app gets its German
-  translation in `Resources/Localizable.xcstrings` (and
-  `InfoPlist.xcstrings` for `Info.plist` texts) in the same change set;
-  see `OutloudKit/AGENTS.md` §"Localisation" for finding the keys.
+- The app is English only (ADR 0044): user-visible strings are written in English and have no
+  translations. A German translation is not added.
 
 ## Security
 

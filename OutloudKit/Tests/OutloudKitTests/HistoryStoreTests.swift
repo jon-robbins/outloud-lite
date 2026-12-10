@@ -14,10 +14,10 @@ struct HistoryStoreTests {
         let samples: [Float] = [0, 0.5, -0.5, 1, -1]
         let entry = try #require(
             try await store.add(
-                transcript: "äh hallo", cleaned: "Hallo.", audio: samples, at: created,
+                transcript: "uh hello", cleaned: "Hello.", audio: samples, at: created,
                 period: .oneDay))
 
-        #expect(entry.result == "Hallo.")
+        #expect(entry.result == "Hello.")
         #expect(await store.all() == [entry])
         let (read, rate) = try WAVFile.read(await store.audioURL(of: entry))
         #expect(rate == 16_000)
@@ -114,16 +114,16 @@ struct HistoryStoreTests {
 
     @Test func anEntryShowsAsTheOutcomeItWasKeptFrom() {
         let cleaned = HistoryEntry(
-            createdAt: created, transcript: "äh hallo", cleaned: "Hallo.", hasAudio: false)
+            createdAt: created, transcript: "uh hello", cleaned: "Hello.", hasAudio: false)
         let plain = HistoryEntry(
-            createdAt: created, transcript: "hallo", cleaned: nil, hasAudio: false)
+            createdAt: created, transcript: "hello", cleaned: nil, hasAudio: false)
         #expect(
             DictationOutcome(entry: cleaned)
-                == DictationOutcome(transcript: "äh hallo", cleanup: .cleaned("Hallo.")))
-        #expect(DictationOutcome(entry: plain) == DictationOutcome(transcript: "hallo"))
+                == DictationOutcome(transcript: "uh hello", cleanup: .cleaned("Hello.")))
+        #expect(DictationOutcome(entry: plain) == DictationOutcome(transcript: "hello"))
         #expect(
             DictationOutcome(entry: plain, cleanupFailed: true)
-                == DictationOutcome(transcript: "hallo", cleanup: .failed))
+                == DictationOutcome(transcript: "hello", cleanup: .failed))
     }
 }
 

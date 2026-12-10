@@ -42,7 +42,7 @@ extension ModelDescriptor {
             ? localized("English only")
             : languages == ["multilingual"]
                 ? localized("Multilingual")
-                : localized("\(languages.count) languages, German and English among them")
+                : localized("\(languages.count) languages, English among them")
     }
 }
 
