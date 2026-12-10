@@ -50,6 +50,16 @@ core package, its tests and the iOS app do not link it.
 - MLX's Metal shaders are not compiled by SwiftPM, so the target is built with `xcodebuild`
   (`OutloudKit/AGENTS.md` §"Toolchain"); unit tests use a stand-in and never run the GPU.
 - Qwen3 4B needs about 16 GB of RAM to be comfortable; the row says so.
+- `mlx-swift-lm` ships a build-time macro (`MLXHuggingFaceMacros`) that writes the glue between
+  its tokenizer protocol and `swift-transformers`. `xcodebuild` asks for trust in it, so Xcode
+  builds that include `OutloudMLX` need `-skipMacroValidation`, as they did while LLM.swift's
+  macro was in the package (upstream commits 3c4a5f9 and b90811c). The package is pinned
+  exactly. A hand-written tokenizer adapter would remove the prompt, but not change the shipped
+  app, its notarisation or any user-visible behaviour; it was rejected on 2026-12-10.
+- Distribution stays a notarised Developer ID download outside the sandbox (ADR 0009,
+  ADR 0041). The user considered a sandboxed Mac App Store build on 2026-12-10 and kept this:
+  the sandbox would remove auto-paste and the focused-text context and move the models out of
+  the shared cache.
 - Partly supersedes ADR 0019 for macOS; ADR 0019 stays accepted for iOS.
 - No cleanup text leaves the device: the only network use is the model download, and
   `docs/SPEC.md` §"Transparency and privacy" says so.
