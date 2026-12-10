@@ -143,12 +143,11 @@ struct DictationPipelineTests {
     @Test func listsFillersAndCorrectionsInThePrompt() {
         #expect(
             CleanupPrompt.system.contains(
-                #"German: "streich das", "vergiss das", "nein, warte", "Korrektur", "ich fang nochmal an"."#
+                #"corrected version: "scratch that", "never mind", "no wait", "let me start over"."#
             ))
         #expect(
             CleanupPrompt.system.contains(
-                "German: äh, ähm, öhm, hm, halt, ne, gell, and \"also\" at the start of a sentence.\n2."
-            ))
+                "meaning: um, uh, er, like, you know, basically, literally."))
     }
 
     @Test func keepsARepetitionThatWasSaid() async throws {
@@ -165,11 +164,11 @@ struct DictationPipelineTests {
     @Test func keepsACleanupThatRemovesFillersAndACorrection() async throws {
         let pipeline = DictationPipeline(
             transcriber: FixedTranscriber(
-                text: "Also ähm das Paket kommt halt am Montag, nein, streich das, am Dienstag"),
-            cleaner: FixedCleaner(output: .success("Das Paket kommt am Dienstag.")))
+                text: "So um the package arrives like on Monday, no wait, scratch that, on Tuesday"),
+            cleaner: FixedCleaner(output: .success("So the package arrives on Tuesday.")))
         #expect(
             try await pipeline.run(samples: speech).cleanup
-                == .cleaned("Das Paket kommt am Dienstag."))
+                == .cleaned("So the package arrives on Tuesday."))
     }
 
     @Test func measuresTheCleanupAgainstTheTextWithoutHesitations() async throws {

@@ -174,13 +174,9 @@ public struct DictationPipeline: Sendable {
             .filter { !$0.isEmpty }
     }
 
-    /// The words of the fillers the prompt deletes, and "also" at the start of a sentence.
-    private static let fillerWords = Set(
-        (CleanupPrompt.englishFillers + CleanupPrompt.germanFillers + ["also"])
-            .flatMap(comparableWords))
-    private static let correctionPhrases =
-        (CleanupPrompt.englishCorrections
-        + CleanupPrompt.germanCorrections).map(comparableWords)
+    /// The words of the fillers the prompt deletes.
+    private static let fillerWords = Set(CleanupPrompt.englishFillers.flatMap(comparableWords))
+    private static let correctionPhrases = CleanupPrompt.englishCorrections.map(comparableWords)
 
     /// Whether `cleaned` lacks four words in a row of `transcript`, not counting fillers, that
     /// no correction phrase in or right after them explains. The words are paired in order as

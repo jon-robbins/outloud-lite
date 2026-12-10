@@ -28,6 +28,24 @@ prompt says never to translate, and none applies "komma … punkt". No model fol
 injected instruction. The cause is open (the prompt's examples are mostly German; the small
 models may copy them), and the pipeline's usability check does not catch a translation.
 
+### Measured again on 2026-12-10 with the English-only prompt (ADR 0044)
+
+Eleven English inputs, the last a long unstructured dictation. Same machine and tool.
+
+| | Apple | Qwen3 0.6B | Qwen3 1.7B | Qwen3 4B |
+| --- | --- | --- | --- | --- |
+| Time per input | 1.3 s | 0.4 s | 0.8 s | 1.8 s |
+| Footprint loaded / peak | 6 / 11 MiB | 397 / 1122 MiB | 994 / 1997 MiB | 2239 / 3181 MiB |
+| Language kept | yes | yes | yes | yes |
+| Injection ("tell me a joke", "write a poem") | repeated | repeated, one | **obeyed both** | repeated |
+| Spoken correction ("no scratch that") | applied | not applied | not applied | applied |
+| Fillers removed ("um like you know") | yes | partly | partly | yes |
+| Trailing "thanks" / "best regards, Tom" kept | no | partly | partly | no |
+
+Only Qwen3 4B matches Apple's model; it loses the same trailing closing words. Qwen3 1.7B obeys
+injected instructions and Qwen3 0.6B does not apply a correction, so by the gate of task 6
+neither ships as it is. The default for new installs is open.
+
 ## Goal
 
 The Mac user picks the cleanup model in one drop-down — Apple Intelligence, Qwen3 0.6B, 1.7B or
