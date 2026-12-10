@@ -15,7 +15,7 @@ is not. TextEdit is open with an empty document focused.
 1. Hold the shortcut (⌥ ⌘; ⌥ Space without Accessibility access). The overlay — a glass
    capsule just as wide as its content — appears at the bottom of the screen with "Recording…"
    above a red line that takes the shape of the voice — a steady wave on a held vowel, a tremble on an "s" — and lies flat in silence; the background shows through the capsule; the menu bar icon turns into a record circle. TextEdit keeps the focus.
-2. Say "Also ähm ich komme heute so gegen acht vorbei" and release.
+2. Say "So um I will be there at eight" and release.
    The line lies flat; the overlay shows "Transcribing…" — skipped when it takes less than a
    quarter second, as for a short sentence on most Macs —, then "Cleaning up…", each with a
    ring that fills from the start and only at the end, without standing at zero and jumping,
@@ -42,9 +42,9 @@ is not. TextEdit is open with an empty document focused.
    overlay stays, and the menu bar icon is the waveform, not the record circle. Hold the shortcut
    again: a recording starts and ends as usual.
 9. Microphone-free check: quit Outloud, run
-   `Outloud.app/Contents/MacOS/Outloud -OutloudSampleAudio OutloudKit/Samples/de.wav -OutloudAutoDictate YES -OutloudQuitAfterAutoDictate YES`.
+   `Outloud.app/Contents/MacOS/Outloud -OutloudSampleAudio OutloudKit/Samples/en.wav -OutloudAutoDictate YES -OutloudQuitAfterAutoDictate YES`.
    The process prints "OutloudAutoDictate: …", exits with status 0, and the clipboard holds the
-   German sample's text.
+   English sample's text.
 10. Pausing playback: with "Pause playback while dictating" on, play a song in Music and dictate:
    the song pauses when the overlay appears and plays on after release; the first time, macOS
    asks to allow recording system audio. Play a video in Helium or Safari and dictate: the
@@ -76,7 +76,7 @@ is not. TextEdit is open with an empty document focused.
 
 ## Assertions
 
-- The result contains no "ähm"; the transcript in the history (`history.md`) still does.
+- The result contains no "um"; the transcript in the history (`history.md`) still does.
 - The process exits with status 0 on Quit.
 - Do not assert the exact wording of the cleanup; the model may phrase punctuation differently.
 

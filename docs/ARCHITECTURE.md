@@ -131,10 +131,8 @@ request is allowed onto an expensive network only when the user allowed
 cellular data.
 
 Before the cleanup model sees a transcript, `HesitationFilter` removes
-hesitation sounds ("äh", "uh"; "um" and "er" only where a comma sets them
-off, since they are German words) and, in a German text (by
-`NLLanguageRecognizer`), "also" at the start of a sentence: the model,
-left to drop it at the start of two sentences in a row, repeats the first.
+hesitation sounds ("uh", "um", "er", "hmm") with the commas around them;
+fillers that can carry meaning ("like", "you know", "also") are left to the model.
 Each cleanup opens a fresh session whose
 transcript holds the instructions of `CleanupPrompt` and the worked
 examples as earlier turns; the transcript follows, framed as

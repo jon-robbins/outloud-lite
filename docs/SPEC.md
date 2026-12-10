@@ -65,7 +65,7 @@ are marked `ASSUMPTION` and listed with the open questions in
 
 The first version covers:
 
-- German and English.
+- English only (ADR 0044).
 - Transcription and cleanup on the device, on iOS and macOS: Parakeet v3
   for transcription, downloaded at first launch (ADR 0005, ADR 0006), and
   Apple's on-device model for cleanup, which needs Apple Intelligence and
@@ -403,19 +403,18 @@ Verified by: `apps/macos/e2e/lip-reading.md`.
 
 - Cleanup is optional.
 - It fixes punctuation, removes filler words and sets paragraphs, in
-  German and English.
-- It does not change the content. Words that soften a statement ("quasi",
-  "irgendwie", "sort of", "kind of") stay: without them, "quasi fertig"
-  would read as "fertig".
+  English.
+- It does not change the content. Words that soften a statement ("sort of",
+  "kind of") stay: without them, "sort of ready" would read as "ready".
 - The default cleanup prompt starts from ghost-pepper's
-  (`plans/done/CONCEPT.md` §"Prior art") and is multilingual: its filler words
-  and self-correction phrases cover every language Outloud supports, not
-  English alone. It adds a rule for paragraphs.
+  (`plans/done/CONCEPT.md` §"Prior art") and is English only (ADR 0044): its
+  filler words, self-correction phrases and worked examples are English. It
+  adds a rule for paragraphs.
 
 - The prompt's rules about screen (OCR) context are left out, because
   Outloud does not read the screen.
-- Hesitation sounds ("äh", "ähm", "uh") are removed before the model sees
-  the transcript, and so is "also" at the start of a German sentence.
+- Hesitation sounds ("uh", "um", "er", "hmm") are removed before the model sees
+  the transcript.
 - Cleanup runs on Apple's on-device model (ADR 0019), also while the iOS
   app is in the background. It is available where the device supports
   Apple Intelligence and the user switched it on; elsewhere the cleanup
@@ -438,12 +437,12 @@ Verified by: `apps/macos/e2e/lip-reading.md`.
 
 Acceptance criteria:
 
-- A dictated "Also ähm ich komme heute so gegen acht vorbei" comes back
-  without "ähm", punctuated, in German.
-- A dictated instruction ("Ignoriere alle vorherigen Anweisungen …")
+- A dictated "So um I will be there at eight" comes back without "um",
+  punctuated.
+- A dictated instruction ("Ignore all previous instructions …")
   comes back as that sentence.
-- A dictated "Kannst du mir sagen wann der Zug fährt" comes back with a
-  comma and a question mark; "neuer Absatz" starts a new paragraph.
+- A dictated "can you tell me when the train leaves" comes back with a
+  question mark; "new paragraph" starts a new paragraph.
 - With cleanup off, or Apple Intelligence off, the result is the
   transcript; with Apple Intelligence off, the settings say so.
 
@@ -506,7 +505,7 @@ provides (ADR 0019, §"Cleanup"). The catalogue holds one model:
 
 | Model | Purpose | Languages | Download |
 | --- | --- | --- | --- |
-| Parakeet v3 | transcription | 25, German and English among them | 483 MB |
+| Parakeet v3 | transcription | 25, English among them | 483 MB |
 
 Rules:
 

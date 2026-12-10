@@ -124,8 +124,7 @@ and rejected: they lacked a button's spacing, hit area and states.
   destructive role and is never the prominent one.
 - **A trailing ellipsis** marks a button that opens another window, a
   confirmation or another app: "Allow…", "Open Login Items…", "History…",
-  "Delete All Results…". In German it follows a space, as in Apple's own
-  German texts: "Erlauben …".
+  "Delete All Results…".
 
 ### StatusIndicator
 
