@@ -21,7 +21,7 @@ struct Benchmark {
         let store = ModelStore(
             cache: .shared(), recordURL: support.appending(path: "verification.json"))
         let selected = ProcessInfo.processInfo.environment["OUTLOUD_BENCHMARK_MODEL"]
-        let model = ModelCatalog.all.first { $0.id == selected } ?? ModelCatalog.parakeetV3
+        let model = ModelCatalog.downloadable.first { $0.id == selected } ?? ModelCatalog.parakeetV3
         if arguments.dropFirst().first == "download" {
             try await store.download(model)
             print("Model download and verification completed.")

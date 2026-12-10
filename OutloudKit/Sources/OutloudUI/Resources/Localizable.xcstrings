@@ -202,6 +202,16 @@
         }
       }
     },
+    "Apple Intelligence": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence"
+          }
+        }
+      }
+    },
     "Apple Intelligence is still getting ready; cleanup starts once it is.": {
       "localizations": {
         "de": {

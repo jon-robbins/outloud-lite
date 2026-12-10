@@ -189,7 +189,7 @@ public enum ModelCatalog {
     public static let cleanup: [ModelDescriptor] = CleanupCatalog.models
 
     /// The cleanup model new installs select (ADR 0043).
-    public static let defaultCleanup = CleanupCatalog.qwen3_1_7B
+    public static let defaultCleanup = CleanupCatalog.qwen17B
 
     /// Every model Outloud downloads: the transcription models and the cleanup models.
     public static let downloadable = all + cleanup

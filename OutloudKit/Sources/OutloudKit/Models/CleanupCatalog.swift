@@ -18,7 +18,7 @@ enum CleanupCatalog {
             kind: .cleanup)
     }
 
-    static let qwen3_0_6B = qwen(
+    static let qwen06B = qwen(
         "0.6B", repository: "mlx-community/Qwen3-0.6B-4bit",
         revision: "73e3e38d981303bc594367cd910ea6eb48349da8",
         files: [
@@ -40,7 +40,7 @@ enum CleanupCatalog {
             .git("vocab.json", size: 2_776_833, blob: "4783fe10ac3adce15ac8f358ef5462739852c569"),
         ])
 
-    static let qwen3_1_7B = qwen(
+    static let qwen17B = qwen(
         "1.7B", repository: "mlx-community/Qwen3-1.7B-4bit",
         revision: "3b1b1768f8f8cf8351c712464f906e86c2b8269e",
         files: [
@@ -62,7 +62,7 @@ enum CleanupCatalog {
             .git("vocab.json", size: 2_776_833, blob: "4783fe10ac3adce15ac8f358ef5462739852c569"),
         ])
 
-    static let qwen3_4B = qwen(
+    static let qwen4B = qwen(
         "4B", repository: "mlx-community/Qwen3-4B-4bit",
         revision: "4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25",
         files: [
@@ -85,5 +85,5 @@ enum CleanupCatalog {
         ])
 
     /// The cleanup models, smallest first.
-    static let models = [qwen3_0_6B, qwen3_1_7B, qwen3_4B]
+    static let models = [qwen06B, qwen17B, qwen4B]
 }

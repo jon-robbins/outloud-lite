@@ -17,13 +17,18 @@ public final class OutloudSettings {
             ?? .unlimited
         transcriptionModelID =
             defaults.string(forKey: Key.transcriptionModel) ?? ModelCatalog.parakeetV3.id
-        // A new install starts with the default local model; an install that finished its setup
-        // before the choice existed keeps Apple's model, which needs no download (ADR 0043).
+        // On the Mac a new install starts with the default local model; an install that finished
+        // its setup before the choice existed keeps Apple's model, which needs no download, and
+        // so does iOS, which has no local models (ADR 0043).
         let storedCleanupModel = defaults.string(forKey: Key.cleanupModel)
-        cleanupModelID =
-            storedCleanupModel.flatMap(Self.knownCleanupModel)
-            ?? (defaults.bool(forKey: Key.hasCompletedSetup)
-                ? Self.appleCleanupID : ModelCatalog.defaultCleanup.id)
+        #if os(macOS)
+            let defaultCleanupModelID =
+                defaults.bool(forKey: Key.hasCompletedSetup)
+                ? Self.appleCleanupID : ModelCatalog.defaultCleanup.id
+        #else
+            let defaultCleanupModelID = Self.appleCleanupID
+        #endif
+        cleanupModelID = storedCleanupModel.flatMap(Self.knownCleanupModel) ?? defaultCleanupModelID
         cleanupPrompt = defaults.string(forKey: "customCleanupPrompt") ?? CleanupPrompt.system
         transcriptFolderPath = defaults.string(forKey: "transcriptFolderPath")
         transcriptFileFormat =
