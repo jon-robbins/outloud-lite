@@ -2,8 +2,51 @@
 
 ## Status
 
-Planned on 2026-12-09. Tasks 1–5 and 7 (ADR, catalogue, setting, cleaner, residency, picker, setup, docs of the decision) are built and committed; task 6 ran once on 2026-12-10 and no model passed (below); the e2e run and the full check are open. The user chose MLX Swift, macOS only, the branch
-`feat/lean-macos`, three models and Qwen3 1.7B as the default for new installs (ADR 0043).
+In progress on 2026-12-11: the catalogue, setting, cleaner, residency, picker, setup download and the Mac wiring are built and committed on `feat/lean-macos` and build with `./scripts/precommit`; no part has been run in the real app, the e2e plan has not been executed, and the default model is undecided because only Qwen3 4B matches Apple's model (below). The user chose MLX Swift, macOS only, the branch `feat/lean-macos`, three models and, on 2026-12-09, Qwen3 1.7B as the default for new installs (ADR 0043); that default is now in doubt. Cleanup is English only (ADR 0044). Distribution stays Developer ID, unsandboxed (ADR 0009, ADR 0041).
+
+## Handover (2026-12-11)
+
+Everything below is committed locally in the worktree `/Users/jon.robbins/GitHub/outloud-lite-work` (branch `feat/lean-macos`, 16 commits ahead of `origin/feat/lean-macos`: the first three predate this work). Nothing is pushed; pushing is the user's call. The main checkout `/Users/jon.robbins/GitHub/outloud-lite` is untouched and equals upstream.
+
+### Decisions the user made
+
+- MLX Swift (`mlx-swift-lm` 3.33.0, exact) as the local runtime, Mac only; iOS keeps Apple's model. Models: `mlx-community/Qwen3-{0.6B,1.7B,4B}-4bit`, pinned (`CleanupCatalog.swift`).
+- The MVP is English only: German removed from prompt, filter, tests, strings, docs (ADR 0044). Lip reading, `apps/ios` and Parakeet v3's multilingual model were left alone.
+- Developer ID download, no sandbox, no App Store. The sandbox would remove auto-paste and context.
+- The `MLXHuggingFaceMacros` macro is trusted through `-skipMacroValidation` in `apps/macos/scripts/precommit` and `release` (ADR 0043). A hand-written tokenizer adapter was rejected: it changes nothing the user or review sees.
+
+### Open decisions (the user's)
+
+1. **Default for new installs.** `OutloudSettings` currently defaults to Qwen3 1.7B on macOS for a fresh install, which obeys injected instructions. Recommended: Apple Intelligence as the default, Qwen3 4B as the local choice.
+2. **Keep or drop Qwen3 0.6B and 1.7B.** The gate of task 6 says drop a model that fails the injection or correction test; both fail as the prompt stands.
+
+### Not done
+
+- Rebuild, install and run the app, then execute `apps/macos/e2e/lean-dictation.md` (step 5 now includes VS Code and the Claude app) and update and run `apps/macos/e2e/settings.md` for the picker. The running app is still the old build. The area rules require asking the user before launching it.
+- `docs/SPEC.md` and `docs/ARCHITECTURE.md` do not yet describe the local models, the picker or the setup download (task 7); ADR 0043 does.
+- Task 8: peak RAM and time are measured (tables below) but the offline run with the network blocked is not.
+- Prompt quality, shared by Apple and 4B: closing words ("thanks", "best regards, Tom") are dropped, and small models handle "comma … period" poorly. Next step: a labelled English set (DRES-style Switchboard gold text; check licences) instead of the 11 synthetic inputs.
+- Check whether Parakeet already removes "uh"/"um" itself; if it does, `HesitationFilter` is unnecessary (the repo's necessity rule). Record a short clip with fillers and read the raw transcript.
+
+### Other threads from the same sessions
+
+- **Electron paste (fixed, unverified live).** VS Code and the Claude app only copied ("Copied — press ⌘V"). Cause: Electron exposes no text field to Accessibility until asked. Fix `760b516`: `AutoPaster.openAccessibilityTree(of:)` sets `AXManualAccessibility` on the frontmost app at the hotkey press. The first dictation into an app that was never in front may still only copy.
+- **Full-screen Terminal (open, parked by the user).** No recording pill in a full-screen Terminal on a single display; the start sound plays; the end of the text is cut off. The panel already has `.fullScreenAuxiliary`, `.canJoinAllSpaces`, `.statusBar` (`RecordingOverlay.swift:25-31`). Delivery is a clipboard copy plus ⌘V, so a cut-off end comes from the recording or transcription, not the paste. The user was asked to check the History entry (full or cut?) and Terminal's "Secure Keyboard Entry"; no answers yet. Next: add timing diagnostics (hold duration, audio length, panel visibility, screen, Space) and repeat once.
+
+### Measurements (M2 Max, 32 GB, macOS 27, `OutloudCleanupBenchmark`, Release)
+
+English-only prompt, 11 inputs: Apple 1.3 s per input; Qwen3 0.6B 0.4 s, footprint 397 MiB loaded / 1122 peak; 1.7B 0.8 s, 994 / 1997; 4B 1.8 s, 2239 / 3181. Apple's model lives in a system process (our process: 6 MiB). Qwen3 4B and Apple apply corrections, keep fillers out and resist injection; 1.7B obeys injected instructions; 0.6B does not apply corrections.
+
+### How to work here
+
+- Build and check: `cd OutloudKit && swift test` (207 tests) and `xcrun swift-format lint --strict --recursive Sources Tests Tools`; `cd apps/macos && ./scripts/precommit`. A Mac build includes MLX (slow the first time); Xcode's Metal Toolchain is installed on this Mac (it is a system component).
+- Benchmark: `xcodebuild -scheme OutloudCleanupBenchmark -configuration Release -destination 'platform=macOS' -derivedDataPath .build/DerivedData-cleanup -skipMacroValidation build` in `OutloudKit/`, then `.build/DerivedData-cleanup/Build/Products/Release/OutloudCleanupBenchmark <apple | cleanup-qwen3-0.6b-4bit | cleanup-qwen3-1.7b-4bit | cleanup-qwen3-4b-4bit>`; `OUTLOUD_PROMPT_MODE=noexamples|english` reshapes the prompt. SwiftPM alone cannot run MLX (no Metal shaders).
+- The three models are downloaded and verified in `~/.cache/huggingface/hub` (about 3.5 GB; shared with other tools; `OutloudBenchmark download` with `OUTLOUD_BENCHMARK_MODEL=<id>` fetches one).
+- Commits are staged by path (`docs/COMMITS.md`) and end with the attribution line; `swift test` leaves a stray `OutloudKit/default.profraw` that must not be committed.
+
+### Greenfield reflection (AGENTS.md)
+
+`LocalCleaners` repeats the one-hour idle logic that `Engines` has; one shared residency holder would serve both. `AppModel` repeats the Apple branch of `DictationController.makeCleaner()`. Both are small and were left to keep the change reviewable.
 
 ### Measured on 2026-12-10 (task 6 and 8, first run)
 
