@@ -16,6 +16,13 @@ public struct ModelFile: Hashable, Sendable {
         }
     }
 
+    public struct Source: Hashable, Sendable, Decodable {
+        public let repository: String
+        public let revision: String
+        public let path: String
+    }
+
+    public var source: Source? = nil
     public let path: String
     public let size: Int64
     public let hash: Hash
@@ -35,6 +42,8 @@ public struct ModelDescriptor: Identifiable, Hashable, Sendable {
     public enum Kind: Hashable, Sendable {
         case transcription
         case lipReading
+        /// A model that cleans up the transcript (ADR 0043).
+        case cleanup
     }
 
     public let id: String
@@ -174,9 +183,16 @@ public enum ModelCatalog {
     )
 
     /// The transcription models, in the order the selection shows them.
-    public static let all: [ModelDescriptor] = [parakeetV3]
-    /// Every model Outloud downloads: the transcription models and the Mac's lip reader.
-    public static let downloadable = all + [lipReading]
+    public static let all: [ModelDescriptor] = [parakeetV3] + WhisperCatalog.models
+    /// The cleanup models the Mac runs itself, smallest first (ADR 0043). Apple's model is not
+    /// among them: it needs no download.
+    public static let cleanup: [ModelDescriptor] = CleanupCatalog.models
+
+    /// The cleanup model new installs select (ADR 0043).
+    public static let defaultCleanup = CleanupCatalog.qwen4B
+
+    /// Every model Outloud downloads: the transcription models and the cleanup models.
+    public static let downloadable = all + cleanup
 
     public static func model(id: String) -> ModelDescriptor? {
         downloadable.first { $0.id == id }

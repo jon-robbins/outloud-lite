@@ -7,41 +7,49 @@ let package = Package(
     defaultLocalization: "en",
     platforms: [
         .iOS("27.0"),
-        .macOS("27.0"),
+        .macOS("26.0"),
     ],
     products: [
         .library(name: "OutloudKit", targets: ["OutloudKit"]),
         .library(name: "OutloudUI", targets: ["OutloudUI"]),
-        .library(name: "OutloudLipreading", targets: ["OutloudLipreading"]),
-        .executable(name: "outloud", targets: ["OutloudCLI"]),
+        .library(name: "OutloudMLX", targets: ["OutloudMLX"]),
     ],
     dependencies: [
         // Parakeet v3 (ADR 0006). The text-normalisation trait would add a prebuilt binary
         // Outloud does not use.
         .package(
             url: "https://github.com/FluidInference/FluidAudio.git", exact: "0.17.7", traits: []),
-        // Lip reading runs and trains on MLX (ADR 0034); macOS only, so iOS does not link it.
-        .package(url: "https://github.com/ml-explore/mlx-swift.git", exact: "0.33.0"),
+        .package(url: "https://github.com/argmaxinc/argmax-oss-swift.git", exact: "1.1.1"),
+        // The local cleanup models of the Mac (ADR 0043). The trait would add an adapter for
+        // Foundation Models that needs macOS 27 and that Outloud does not use.
+        .package(
+            url: "https://github.com/ml-explore/mlx-swift-lm.git", exact: "3.33.0", traits: []),
+        .package(url: "https://github.com/huggingface/swift-transformers.git", exact: "1.4.0"),
     ],
     targets: [
         .target(
             name: "OutloudKit",
             dependencies: [
-                .product(name: "FluidAudio", package: "FluidAudio")
+                .product(name: "FluidAudio", package: "FluidAudio"),
+                .product(name: "WhisperKit", package: "argmax-oss-swift"),
             ],
             resources: [.process("Resources")]),
         .target(
             name: "OutloudUI", dependencies: ["OutloudKit"], resources: [.process("Resources")]),
         .target(
-            name: "OutloudLipreading",
+            name: "OutloudMLX",
             dependencies: [
                 "OutloudKit",
-                .product(name: "MLX", package: "mlx-swift"),
-                .product(name: "MLXNN", package: "mlx-swift"),
-                .product(name: "MLXOptimizers", package: "mlx-swift"),
+                .product(name: "MLXLLM", package: "mlx-swift-lm"),
+                .product(name: "MLXLMCommon", package: "mlx-swift-lm"),
+                .product(name: "MLXHuggingFace", package: "mlx-swift-lm"),
+                .product(name: "Tokenizers", package: "swift-transformers"),
             ]),
-        .executableTarget(name: "OutloudCLI", dependencies: ["OutloudKit", "OutloudLipreading"]),
         .testTarget(name: "OutloudKitTests", dependencies: ["OutloudKit"]),
-        .testTarget(name: "OutloudLipreadingTests", dependencies: ["OutloudLipreading"]),
+        .executableTarget(
+            name: "OutloudCleanupBenchmark", dependencies: ["OutloudKit", "OutloudMLX"],
+            path: "Tools/CleanupBenchmark"),
+        .executableTarget(
+            name: "OutloudBenchmark", dependencies: ["OutloudKit"], path: "Tools/Benchmark"),
     ]
 )

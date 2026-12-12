@@ -16,6 +16,14 @@ public struct ModelRow: View {
         self.network = network
     }
 
+    private var kindLabel: String {
+        switch model.kind {
+        case .transcription: localized("Transcription")
+        case .lipReading: localized("Lip reading")
+        case .cleanup: localized("Cleanup")
+        }
+    }
+
     public var body: some View {
         let state = library.state(of: model)
         VStack(alignment: .leading, spacing: Tokens.Spacing.s) {
@@ -23,7 +31,7 @@ public struct ModelRow: View {
                 VStack(alignment: .leading, spacing: Tokens.Spacing.xs) {
                     Text(model.displayName).font(Tokens.heading)
                     Text(
-                        "\(model.kind == .lipReading ? localized("Lip reading") : localized("Transcription")) · \(model.totalSize.formattedBytes) · \(model.languageSummary)"
+                        "\(kindLabel) · \(model.totalSize.formattedBytes) · \(model.languageSummary)"
                     )
                     .font(Tokens.caption)
                     .foregroundStyle(Tokens.textSecondary)

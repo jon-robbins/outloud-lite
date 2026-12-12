@@ -85,3 +85,5 @@ able to tell what was decided without opening the file.
 - [0036 – On macOS, a dictation pasted into an app the user listed is followed by one Return](0036-return-after-the-paste-in-the-apps-the-user-chose.md)
 - [0039 – Corrections are a word list on the device, applied literally before and after the cleanup](0039-corrections-are-a-word-list-on-the-device-applied-before-and-after-the-cleanup.md)
 - [0040 – The Mac learns a correction by reading the field it just pasted into](0040-the-mac-learns-a-correction-by-reading-the-field-it-just-pasted-into.md)
+
+- [0041 – Lean Mac dictation fork](0041-lean-macos-fork.md)

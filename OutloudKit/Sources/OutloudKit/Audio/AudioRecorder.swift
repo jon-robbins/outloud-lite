@@ -128,7 +128,11 @@ public final class AudioRecorder: @unchecked Sendable {
                 return noErr
             }
             engine.attach(meter)
-            try engine.connectNode(input, to: meter, format: inputFormat)
+            if #available(macOS 27, iOS 27, *) {
+                try engine.connectNode(input, to: meter, format: inputFormat)
+            } else {
+                engine.connect(input, to: meter, format: inputFormat)
+            }
             self.meter = meter
             loudest.store(0, ordering: .relaxed)
             recent.withLock {

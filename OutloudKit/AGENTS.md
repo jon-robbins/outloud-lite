@@ -1,5 +1,10 @@
 # OutloudKit working rules (`OutloudKit/`)
 
+## Lean fork scope
+
+The user-approved `plans/LEAN_MACOS.md` and ADR 0041 govern this Mac fork. Its app uses a fresh text-only SQLite store, optional bounded context for local cleanup, active-field paste, persistent clipboard text and one-hour model release. It removes Mac camera/lip-training, media automation, automatic correction learning and Sparkle. These decisions supersede upstream clauses for those features and the upstream signing identity. Retained core compatibility types may remain in source, but MLX/lip-reading products are excluded from the build.
+
+
 These rules cover the shared Swift package: the model catalogue, the
 downloads, transcription, cleanup, the settings, the history and the audio
 capture (`OutloudKit`), the design system's components (`OutloudUI`), lip
@@ -30,9 +35,9 @@ this area — read them before making changes here.
 - `swift run outloud models | download | delete <id> | dictate <file>`
   works on the shared cache — the same one the macOS app uses. `dictate`
   cleans up with Apple's on-device model, which needs Apple Intelligence
-  on the Mac, and takes `--no-cleanup` to skip it. `Samples/` holds German
-  and English recordings for it (made with macOS `say`; `inj.wav` is a
-  dictated instruction).
+  on the Mac, and takes `--no-cleanup` to skip it. `Samples/` holds English
+  recordings for it (made with macOS `say`; `inj.wav` is a dictated
+  instruction).
 
 ## Verifying a change
 
@@ -94,12 +99,10 @@ this area — read them before making changes here.
 ## Localisation
 
 - **(MUST)** Every user-visible string in `OutloudUI` goes through
-  `L(...)`, and in `OutloudKit` through `String(localized:bundle: .module)`;
-  each gets its German translation in the target's
-  `Resources/Localizable.xcstrings` in the same change set. `swift build`
-  does not add new keys to a catalog, unlike Xcode, so a missing key ships
-  in English without any warning. The keys a build used are in the
-  `*.stringsdata` files under the apps' `.build/DerivedData`.
+  `L(...)`, and in `OutloudKit` through `String(localized:bundle: .module)`.
+  The product is English only (ADR 0044), so a string has no translation;
+  the keys stay so that a language can be added later. The keys a build
+  used are in the `*.stringsdata` files under the apps' `.build/DerivedData`.
 
 ## Logging
 

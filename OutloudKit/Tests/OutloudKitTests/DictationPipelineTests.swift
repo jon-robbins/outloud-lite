@@ -20,28 +20,29 @@ struct DictationPipelineTests {
 
     @Test func cleansUpTheTranscriptWhenCleanupIsOn() async throws {
         let pipeline = DictationPipeline(
-            transcriber: FixedTranscriber(text: " äh hallo welt "),
-            cleaner: FixedCleaner(output: .success("<think>\n</think>\nHallo Welt.")))
+            transcriber: FixedTranscriber(text: " uh hello world "),
+            cleaner: FixedCleaner(output: .success("<think>\n</think>\nHello world.")))
         let outcome = try await pipeline.run(samples: speech)
         #expect(
             outcome
-                == DictationOutcome(transcript: "äh hallo welt", cleanup: .cleaned("Hallo Welt.")))
-        #expect(outcome.result == "Hallo Welt.")
+                == DictationOutcome(transcript: "uh hello world", cleanup: .cleaned("Hello world."))
+        )
+        #expect(outcome.result == "Hello world.")
     }
 
     @Test func handsOverTheTranscriptWhenCleanupIsOff() async throws {
-        let pipeline = DictationPipeline(transcriber: FixedTranscriber(text: "hallo"), cleaner: nil)
+        let pipeline = DictationPipeline(transcriber: FixedTranscriber(text: "hello"), cleaner: nil)
         let outcome = try await pipeline.run(samples: speech)
-        #expect(outcome.result == "hallo")
+        #expect(outcome.result == "hello")
         #expect(outcome.cleanup == .off)
     }
 
     @Test func fallsBackToTheTranscriptWhenCleanupFails() async throws {
         let pipeline = DictationPipeline(
-            transcriber: FixedTranscriber(text: "hallo"),
+            transcriber: FixedTranscriber(text: "hello"),
             cleaner: FixedCleaner(output: .failure(Failure())))
         let outcome = try await pipeline.run(samples: speech)
-        #expect(outcome == DictationOutcome(transcript: "hallo", cleanup: .failed))
+        #expect(outcome == DictationOutcome(transcript: "hello", cleanup: .failed))
     }
 
     @Test func refusesACleanupThatAnswersInsteadOfCleaningUp() async throws {
@@ -56,36 +57,35 @@ struct DictationPipelineTests {
 
     @Test func refusesAnEmptyCleanup() async throws {
         let pipeline = DictationPipeline(
-            transcriber: FixedTranscriber(text: "hallo"),
+            transcriber: FixedTranscriber(text: "hello"),
             cleaner: FixedCleaner(output: .success("  ")))
         #expect(try await pipeline.run(samples: speech).cleanup == .failed)
     }
 
     @Test func refusesACleanupThatDropsWhatWasSaid() async throws {
         let transcript = """
-            Okay, perfekt. Ich glaube, das passt jetzt. Kannst du mir daraus noch eine kleine \
-            interaktive Website bauen, wo man Schritt für Schritt durchklicken kann und immer das \
-            fertige Objekt angezeigt bekommt und auch was man machen muss? Ich glaube, du weißt \
-            ungefähr was ich will.
+            Okay, perfect. I think that works now. Can you build me one more small interactive \
+            website where people can click through step by step and always see the finished \
+            object and also what they have to do? I think you know roughly what I want.
             """
         let pipeline = DictationPipeline(
             transcriber: FixedTranscriber(text: transcript),
-            cleaner: FixedCleaner(output: .success("Okay, perfekt. Ich glaube, das passt jetzt.")))
+            cleaner: FixedCleaner(output: .success("Okay, perfect. I think that works now.")))
         let outcome = try await pipeline.run(samples: speech)
         #expect(outcome == DictationOutcome(transcript: transcript, cleanup: .failed))
     }
 
     @Test func refusesACleanupThatRepeatsAPassage() async throws {
         let transcript = """
-            Wichtig ist natürlich, dass diese Aufgabe auch getauscht werden kann und dann muss die \
-            Aufgabe, die gerade getauscht wurde, abgeschlossen sein. Also das ist dann quasi so \
-            eine., also da kommt dann keine neue Aufgabe, sondern dann ist einfach die Aufgabe, \
-            dass eine Aufgabe getauscht werden muss, abgeschlossen.
+            It is important, of course, that this task can also be swapped and then the task \
+            that was just swapped has to be completed. So that is basically like one., so there \
+            is no new task, but then it is simply the task that a task has to be swapped, \
+            completed.
             """
         let repeated = """
-            Wichtig ist natürlich, dass diese Aufgabe auch getauscht werden kann und dann muss die \
-            Aufgabe, die gerade getauscht wurde, abgeschlossen sein. Das ist dann quasi so eine. \
-            Das ist dann quasi so eine.
+            It is important, of course, that this task can also be swapped and then the task \
+            that was just swapped has to be completed. That is basically like one. That is \
+            basically like one.
             """
         let pipeline = DictationPipeline(
             transcriber: FixedTranscriber(text: transcript),
@@ -96,15 +96,15 @@ struct DictationPipelineTests {
 
     @Test func refusesACleanupThatRunsASentenceIntoTheNext() async throws {
         let transcript = """
-            Wichtig ist natürlich, dass diese Aufgabe auch getauscht werden kann und dann muss die \
-            Aufgabe, die gerade getauscht wurde, abgeschlossen sein. Also das ist dann quasi so \
-            eine, also da kommt dann keine neue Aufgabe, sondern dann ist einfach die Aufgabe, \
-            dass eine Aufgabe getauscht werden muss, abgeschlossen.
+            It is important, of course, that this task can also be swapped and then the task \
+            that was just swapped has to be completed. So that is basically like one, so there \
+            is no new task, but then it is simply the task that a task has to be swapped, \
+            completed.
             """
         let merged = """
-            Wichtig ist natürlich, dass diese Aufgabe auch getauscht werden kann und dann muss die \
-            Aufgabe, die gerade getauscht wurde, abgeschlossen sein. Das ist dann quasi eine \
-            Aufgabe, dass eine Aufgabe getauscht werden muss, abgeschlossen ist.
+            It is important, of course, that this task can also be swapped and then the task \
+            that was just swapped has to be completed. That is basically one task that a task \
+            has to be swapped, completed.
             """
         let pipeline = DictationPipeline(
             transcriber: FixedTranscriber(text: transcript),
@@ -143,12 +143,11 @@ struct DictationPipelineTests {
     @Test func listsFillersAndCorrectionsInThePrompt() {
         #expect(
             CleanupPrompt.system.contains(
-                #"German: "streich das", "vergiss das", "nein, warte", "Korrektur", "ich fang nochmal an"."#
+                #"corrected version: "scratch that", "never mind", "no wait", "let me start over"."#
             ))
         #expect(
             CleanupPrompt.system.contains(
-                "German: äh, ähm, öhm, hm, halt, ne, gell, and \"also\" at the start of a sentence.\n2."
-            ))
+                "meaning: um, uh, er, like, you know, basically, literally."))
     }
 
     @Test func keepsARepetitionThatWasSaid() async throws {
@@ -165,16 +164,16 @@ struct DictationPipelineTests {
     @Test func keepsACleanupThatRemovesFillersAndACorrection() async throws {
         let pipeline = DictationPipeline(
             transcriber: FixedTranscriber(
-                text: "Also ähm das Paket kommt halt am Montag, nein, streich das, am Dienstag"),
-            cleaner: FixedCleaner(output: .success("Das Paket kommt am Dienstag.")))
+                text: "So um the package arrives like on Monday, no wait, scratch that, on Tuesday"),
+            cleaner: FixedCleaner(output: .success("So the package arrives on Tuesday.")))
         #expect(
             try await pipeline.run(samples: speech).cleanup
-                == .cleaned("Das Paket kommt am Dienstag."))
+                == .cleaned("So the package arrives on Tuesday."))
     }
 
     @Test func measuresTheCleanupAgainstTheTextWithoutHesitations() async throws {
         let pipeline = DictationPipeline(
-            transcriber: FixedTranscriber(text: "äh ähm äh ja gerne"),
+            transcriber: FixedTranscriber(text: "uh um uh yes please"),
             cleaner: FixedCleaner(output: .success("Ja, gerne.")))
         #expect(try await pipeline.run(samples: speech).cleanup == .cleaned("Ja, gerne."))
     }
@@ -196,8 +195,8 @@ struct DictationPipelineTests {
     @Test func cleansUpTextFromSystemDictation() async throws {
         let pipeline = DictationPipeline(
             transcriber: FixedTranscriber(text: "unused"),
-            cleaner: FixedCleaner(output: .success("Hallo.")))
-        #expect(try await pipeline.run(text: "äh hallo").result == "Hallo.")
+            cleaner: FixedCleaner(output: .success("Hello.")))
+        #expect(try await pipeline.run(text: "uh hello").result == "Hello.")
     }
 
     @Test func framesTheTranscriptAsData() {
@@ -209,9 +208,9 @@ struct DictationPipelineTests {
     }
 
     @Test func stripsReasoningAndFramesFromTheOutput() {
-        #expect(CleanupPrompt.sanitize("<think>hmm</think> Hallo. ") == "Hallo.")
-        #expect(CleanupPrompt.sanitize("Hallo.<think>unterminated") == "Hallo.")
-        #expect(CleanupPrompt.sanitize("<USER-INPUT>\nHallo.\n</USER-INPUT>") == "Hallo.")
+        #expect(CleanupPrompt.sanitize("<think>hmm</think> Hello. ") == "Hello.")
+        #expect(CleanupPrompt.sanitize("Hello.<think>unterminated") == "Hello.")
+        #expect(CleanupPrompt.sanitize("<USER-INPUT>\nHello.\n</USER-INPUT>") == "Hello.")
     }
 }
 
@@ -251,7 +250,7 @@ struct CleanupDeadlineTests {
     }
 
     @Test func returnsAnAnswerInTime() async throws {
-        let answer = try await AppleCleaner.withDeadline(.seconds(5)) { "Hallo." }
-        #expect(answer == "Hallo.")
+        let answer = try await AppleCleaner.withDeadline(.seconds(5)) { "Hello." }
+        #expect(answer == "Hello.")
     }
 }

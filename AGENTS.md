@@ -105,8 +105,7 @@ stack in this repository:
   checking, and with warnings as errors — `-warnings-as-errors` for
   SwiftPM, `SWIFT_TREAT_WARNINGS_AS_ERRORS` in each `project.yml`. A data
   race the compiler reports is a defect, not noise.
-- **(MUST)** Target iOS 27 and macOS 27 (ADR 0012); no availability checks
-  for older releases.
+- **(MUST)** The lean Mac fork targets macOS 26 with guarded macOS 27 API use (ADR 0041). Inherited iOS targets remain iOS 27. Runtime compatibility with macOS 26 remains a release gate.
 - **(MUST)** Pin every dependency to an exact version or revision, and
   commit `Package.resolved`. A floating version changes the build without
   a change in the repository.

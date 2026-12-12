@@ -1,5 +1,10 @@
 # macOS app working rules (`apps/macos/`)
 
+## Lean fork scope
+
+The user-approved `plans/LEAN_MACOS.md` and ADR 0041 govern this Mac fork. Its app uses a fresh text-only SQLite store, optional bounded context for local cleanup, active-field paste, persistent clipboard text and one-hour model release. It removes Mac camera/lip-training, media automation, automatic correction learning and Sparkle. These decisions supersede upstream clauses for those features and the upstream signing identity. Retained core compatibility types may remain in source, but MLX/lip-reading products are excluded from the build.
+
+
 These rules cover the macOS menu bar app: the push-to-talk hotkey,
 recording, auto-paste, the first launch, the settings and the history
 (ADR 0004, ADR 0009). Repository-wide rules — how to work, plan and ADR
@@ -17,6 +22,10 @@ describe this area — read them before making changes here.
 - **(MUST)** Build into `.build/DerivedData` (`-derivedDataPath`), as
   `./scripts/precommit` does. The shared DerivedData folder is used by
   the user's Xcode and by other sessions.
+- **(MUST)** Pass `-skipMacroValidation` to every `xcodebuild` that builds the app. The
+  local cleanup models link `mlx-swift-lm`, whose `MLXHuggingFaceMacros` macro Xcode asks to
+  trust, and a command line cannot answer. The package is pinned exactly (ADR 0043); without the
+  flag the build stops with "Macro … must be enabled before it can be used".
 - The app runs outside the App Sandbox (ADR 0009). Debug builds are
   signed with "Apple Development" of team 95ZC649QPM, so the microphone
   and Accessibility permissions survive rebuilds; `./scripts/release`
@@ -59,10 +68,8 @@ describe this area — read them before making changes here.
 
 ## Localisation
 
-- **(MUST)** Every user-visible string of the app gets its German
-  translation in `Resources/Localizable.xcstrings` (and
-  `InfoPlist.xcstrings` for `Info.plist` texts) in the same change set;
-  see `OutloudKit/AGENTS.md` §"Localisation" for finding the keys.
+- The app is English only (ADR 0044): user-visible strings are written in English and have no
+  translations. A German translation is not added.
 
 ## Security
 

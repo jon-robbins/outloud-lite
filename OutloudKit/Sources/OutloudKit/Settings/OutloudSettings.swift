@@ -14,9 +14,26 @@ public final class OutloudSettings {
             ? true : defaults.bool(forKey: Key.cleanupEnabled)
         retentionPeriod =
             defaults.string(forKey: Key.retentionPeriod).flatMap(RetentionPeriod.init(rawValue:))
-            ?? .default
+            ?? .unlimited
         transcriptionModelID =
             defaults.string(forKey: Key.transcriptionModel) ?? ModelCatalog.parakeetV3.id
+        // On the Mac a new install starts with the default local model; an install that finished
+        // its setup before the choice existed keeps Apple's model, which needs no download, and
+        // so does iOS, which has no local models (ADR 0043).
+        let storedCleanupModel = defaults.string(forKey: Key.cleanupModel)
+        #if os(macOS)
+            let defaultCleanupModelID =
+                defaults.bool(forKey: Key.hasCompletedSetup)
+                ? Self.appleCleanupID : ModelCatalog.defaultCleanup.id
+        #else
+            let defaultCleanupModelID = Self.appleCleanupID
+        #endif
+        cleanupModelID = storedCleanupModel.flatMap(Self.knownCleanupModel) ?? defaultCleanupModelID
+        cleanupPrompt = defaults.string(forKey: "customCleanupPrompt") ?? CleanupPrompt.system
+        transcriptFolderPath = defaults.string(forKey: "transcriptFolderPath")
+        transcriptFileFormat =
+            defaults.string(forKey: "transcriptFileFormat")
+            .flatMap(TranscriptFileFormat.init(rawValue:)) ?? .jsonl
         hasCompletedSetup = defaults.bool(forKey: Key.hasCompletedSetup)
         submitAfterPasteApps = defaults.stringArray(forKey: Key.submitsAfterPaste) ?? []
         pausesPlayback =
@@ -34,6 +51,44 @@ public final class OutloudSettings {
     /// Whether the transcript is cleaned up; needs Apple's on-device model (ADR 0019).
     public var cleanupEnabled: Bool {
         didSet { defaults.set(cleanupEnabled, forKey: Key.cleanupEnabled) }
+    }
+
+    /// The id of `appleCleanupID` or of a model in `ModelCatalog.cleanup`: which model cleans up
+    /// (ADR 0043).
+    public var cleanupModelID: String {
+        didSet { defaults.set(cleanupModelID, forKey: Key.cleanupModel) }
+    }
+
+    /// The value of `cleanupModelID` that selects Apple's on-device model.
+    public static let appleCleanupID = "apple-intelligence"
+
+    /// The downloaded model that cleans up, or `nil` when Apple's model does.
+    public var localCleanupModel: ModelDescriptor? {
+        ModelCatalog.cleanup.first { $0.id == cleanupModelID }
+    }
+
+    private static func knownCleanupModel(_ id: String) -> String? {
+        id == appleCleanupID || ModelCatalog.cleanup.contains { $0.id == id } ? id : nil
+    }
+
+    public var cleanupPrompt: String {
+        didSet { defaults.set(cleanupPrompt, forKey: "customCleanupPrompt") }
+    }
+
+    /// Optional copies in a user-selected folder, independent of history retention.
+    public var transcriptFolderPath: String? {
+        didSet { defaults.set(transcriptFolderPath, forKey: "transcriptFolderPath") }
+    }
+
+    public var transcriptFileFormat: TranscriptFileFormat {
+        didSet { defaults.set(transcriptFileFormat.rawValue, forKey: "transcriptFileFormat") }
+    }
+
+    public var transcriptExport: TranscriptExportConfiguration? {
+        guard let transcriptFolderPath else { return nil }
+        return TranscriptExportConfiguration(
+            folder: URL(fileURLWithPath: transcriptFolderPath, isDirectory: true),
+            format: transcriptFileFormat)
     }
 
     /// How long results are kept (`docs/SPEC.md` §"History").
@@ -89,6 +144,7 @@ public final class OutloudSettings {
 
     private enum Key {
         static let cleanupEnabled = "cleanupEnabled"
+        static let cleanupModel = "cleanupModel"
         static let retentionPeriod = "retentionPeriod"
         static let transcriptionModel = "transcriptionModel"
         static let hasCompletedSetup = "hasCompletedSetup"

@@ -41,3 +41,11 @@ service stays single-instance by design and the manifest says so).
 
 | Service | What | What goes wrong at two nodes | What coordinating it would take |
 | --- | --- | --- | --- |
+
+## Lean Mac fork
+
+One application instance owns global shortcut capture and the residency timer. HistoryStore serialises its connection in an actor; SQLite WAL and a busy timeout coordinate accidental second connections, while the app uses a distinct fork path. Starting multiple interactive instances still risks duplicate shortcut handling, so verification runs one interactive instance. The DEBUG fixture does not register a hotkey and uses a separate temporary history.
+
+## Optional transcript files (lean Mac)
+
+HistoryStore serialises writes in one app. Daily JSONL files additionally use nonblocking filesystem locks to coordinate another local process; a busy lock produces an export warning rather than delaying clipboard delivery indefinitely. A partial final line is repaired before the next append, while a complete line without its final newline is preserved. Individual text/JSON filenames include a result UUID and writes are atomic. These are local files, not a distributed export service: synchronisation across machines or remote filesystems is not coordinated by the app.

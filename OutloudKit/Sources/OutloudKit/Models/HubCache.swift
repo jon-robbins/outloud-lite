@@ -70,7 +70,10 @@ public struct HubCache: Sendable, Hashable {
     }
 
     func downloadURL(_ file: ModelFile, of model: ModelDescriptor) -> URL {
-        URL(string: "https://huggingface.co/\(model.repository)/resolve/\(model.revision)")!
-            .appending(path: file.path)
+        URL(
+            string:
+                "https://huggingface.co/\(file.source?.repository ?? model.repository)/resolve/\(file.source?.revision ?? model.revision)"
+        )!
+        .appending(path: file.source?.path ?? file.path)
     }
 }

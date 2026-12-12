@@ -1,3 +1,7 @@
+# Lean Mac fork release
+
+The Mac release process is owned by [distribution.md](distribution.md). `apps/macos/scripts/release` builds the fork with its own bundle identity and uses explicit Developer ID and notarytool Keychain configuration. Upstream signing, Sparkle and upload instructions below are historical reference for this fork.
+
 # Release
 
 This document owns how each unit is versioned, released and rolled back,

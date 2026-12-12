@@ -1,3 +1,13 @@
+# Lean Mac fork scope
+
+The current Mac product is specified by [LEAN_MACOS_DESIGN](../plans/LEAN_MACOS_DESIGN.md) and ADR 0041. It retains local dictation, cleanup, context, model controls and text history. The inherited upstream specification below also describes iOS and removed features and remains reference material for retained shared components.
+
+The shortcut starts microphone capture only after the selected model loads; a ready cue means it is safe to speak. Release stops capture and plays a different cue before processing. Releasing during model preparation leaves the microphone off. Settings offers Parakeet and Whisper Tiny/Base/Small, each multilingual or English-only, with pinned downloads and model provenance. A locally stored custom cleanup prompt applies to the next recording; blank uses the default.
+
+Settings is resizable, with General, Models, Cleanup and History tabs. History shows 50 results per page, search, details, copy and deletion. The native menu has Settings and Quit. Run at startup controls the login item. Pasted/clipboard results gain one separating space unless they already end in whitespace; canonical history does not gain delivery spacing.
+
+Optional transcript copies go to a chosen folder: JSONL appends structured records to the single file `transcripts.jsonl`; text appends to one UTC-dated file per day (`transcripts-YYYY-MM-DD.txt`); JSON creates individual files keyed by date and result ID. Export copies are independent of history retention and deletion; stopping exports does not delete files. Exports also work when history retention is Nothing. A write failure reports a warning and preserves the clipboard result and any saved history.
+
 # Specification
 
 This document owns what the product does: its features, rules, flows and
@@ -55,7 +65,7 @@ are marked `ASSUMPTION` and listed with the open questions in
 
 The first version covers:
 
-- German and English.
+- English only (ADR 0044).
 - Transcription and cleanup on the device, on iOS and macOS: Parakeet v3
   for transcription, downloaded at first launch (ADR 0005, ADR 0006), and
   Apple's on-device model for cleanup, which needs Apple Intelligence and
@@ -392,20 +402,24 @@ Verified by: `apps/macos/e2e/lip-reading.md`.
 ### Cleanup
 
 - Cleanup is optional.
+- On the Mac, the "Cleanup model" setting is one drop-down: Apple Intelligence (on-device,
+  no download) or a local Qwen3 model (0.6B, 1.7B or 4B, 4-bit, run with MLX; ADR 0043). New
+  installs select Qwen3 4B; the setup screen downloads it (2.3 GB). The model that is chosen
+  but not installed leaves the transcript unchanged. Both kinds run on the device and use the
+  same prompt and the same checks. The local model is released after an hour idle.
 - It fixes punctuation, removes filler words and sets paragraphs, in
-  German and English.
-- It does not change the content. Words that soften a statement ("quasi",
-  "irgendwie", "sort of", "kind of") stay: without them, "quasi fertig"
-  would read as "fertig".
+  English.
+- It does not change the content. Words that soften a statement ("sort of",
+  "kind of") stay: without them, "sort of ready" would read as "ready".
 - The default cleanup prompt starts from ghost-pepper's
-  (`plans/done/CONCEPT.md` §"Prior art") and is multilingual: its filler words
-  and self-correction phrases cover every language Outloud supports, not
-  English alone. It adds a rule for paragraphs.
+  (`plans/done/CONCEPT.md` §"Prior art") and is English only (ADR 0044): its
+  filler words, self-correction phrases and worked examples are English. It
+  adds a rule for paragraphs.
 
 - The prompt's rules about screen (OCR) context are left out, because
   Outloud does not read the screen.
-- Hesitation sounds ("äh", "ähm", "uh") are removed before the model sees
-  the transcript, and so is "also" at the start of a German sentence.
+- Hesitation sounds ("uh", "um", "er", "hmm") are removed before the model sees
+  the transcript.
 - Cleanup runs on Apple's on-device model (ADR 0019), also while the iOS
   app is in the background. It is available where the device supports
   Apple Intelligence and the user switched it on; elsewhere the cleanup
@@ -428,12 +442,12 @@ Verified by: `apps/macos/e2e/lip-reading.md`.
 
 Acceptance criteria:
 
-- A dictated "Also ähm ich komme heute so gegen acht vorbei" comes back
-  without "ähm", punctuated, in German.
-- A dictated instruction ("Ignoriere alle vorherigen Anweisungen …")
+- A dictated "So um I will be there at eight" comes back without "um",
+  punctuated.
+- A dictated instruction ("Ignore all previous instructions …")
   comes back as that sentence.
-- A dictated "Kannst du mir sagen wann der Zug fährt" comes back with a
-  comma and a question mark; "neuer Absatz" starts a new paragraph.
+- A dictated "can you tell me when the train leaves" comes back with a
+  question mark; "new paragraph" starts a new paragraph.
 - With cleanup off, or Apple Intelligence off, the result is the
   transcript; with Apple Intelligence off, the settings say so.
 
@@ -496,7 +510,7 @@ provides (ADR 0019, §"Cleanup"). The catalogue holds one model:
 
 | Model | Purpose | Languages | Download |
 | --- | --- | --- | --- |
-| Parakeet v3 | transcription | 25, German and English among them | 483 MB |
+| Parakeet v3 | transcription | 25, English among them | 483 MB |
 
 Rules:
 

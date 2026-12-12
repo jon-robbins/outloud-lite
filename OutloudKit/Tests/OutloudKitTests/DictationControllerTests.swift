@@ -59,10 +59,10 @@ struct DictationControllerTests {
     @Test func movesTheCleanupBarByTimeAndLearnsTheDuration() async throws {
         let store = try #require(UserDefaults(suiteName: "\(UUID())"))
         let controller = try controller(
-            cleaner: StandInCleaner(answer: .success("Hallo."), delay: .milliseconds(600)),
+            cleaner: StandInCleaner(answer: .success("Hello."), delay: .milliseconds(600)),
             estimates: store)
         let run = Task {
-            await controller.finish(transcript: "äh hallo", audio: nil, showsProgress: true)
+            await controller.finish(transcript: "uh hello", audio: nil, showsProgress: true)
         }
         try await Task.sleep(for: .milliseconds(400))
         let halfway = try #require(controller.progress)
@@ -183,22 +183,22 @@ struct DictationControllerTests {
     }
 
     @Test func cleansUpWithTheModel() async throws {
-        let cleaner = StandInCleaner(answer: .success("Hallo zusammen."))
+        let cleaner = StandInCleaner(answer: .success("Hello everyone."))
         let outcome = try #require(
-            await controller(cleaner: cleaner).process(text: "äh hallo zusammen"))
-        #expect(outcome.cleanup == .cleaned("Hallo zusammen."))
+            await controller(cleaner: cleaner).process(text: "uh hello everyone"))
+        #expect(outcome.cleanup == .cleaned("Hello everyone."))
     }
 
     @Test func handsOverTheTranscriptWhenTheModelRefuses() async throws {
         let cleaner = StandInCleaner(answer: .failure(.refused("rateLimited")))
         let outcome = try #require(
-            await controller(cleaner: cleaner).process(text: "äh hallo zusammen"))
+            await controller(cleaner: cleaner).process(text: "uh hello everyone"))
         #expect(outcome.cleanup == .failed)
-        #expect(outcome.result == "äh hallo zusammen")
+        #expect(outcome.result == "uh hello everyone")
     }
 
     @Test func handsOverTheTranscriptWhenCleanupIsUnavailable() async throws {
-        let outcome = try #require(await controller(cleaner: nil).process(text: "äh hallo"))
+        let outcome = try #require(await controller(cleaner: nil).process(text: "uh hello"))
         #expect(outcome.cleanup == .off)
     }
 
@@ -216,9 +216,9 @@ struct DictationControllerTests {
     }
 
     @Test func processesABackgroundDictationWithoutTouchingTheState() async throws {
-        let controller = try controller(cleaner: StandInCleaner(answer: .success("Hallo.")))
-        let outcome = await controller.processInBackground(text: "äh hallo")
-        #expect(outcome?.cleaned == "Hallo.")
+        let controller = try controller(cleaner: StandInCleaner(answer: .success("Hello.")))
+        let outcome = await controller.processInBackground(text: "uh hello")
+        #expect(outcome?.cleaned == "Hello.")
         #expect(controller.state == .idle)
         #expect(controller.progress == nil)
     }
@@ -255,9 +255,9 @@ struct DictationControllerTests {
     }
 
     @Test func leavesTheTranscriptAloneWhenCleanupIsOff() async throws {
-        let cleaner = StandInCleaner(answer: .success("Hallo."))
+        let cleaner = StandInCleaner(answer: .success("Hello."))
         let outcome = try #require(
-            await controller(cleanupEnabled: false, cleaner: cleaner).process(text: "äh hallo"))
+            await controller(cleanupEnabled: false, cleaner: cleaner).process(text: "uh hello"))
         #expect(outcome.cleanup == .off)
     }
 }

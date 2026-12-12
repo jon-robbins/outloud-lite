@@ -23,8 +23,12 @@ public struct ModelSetup: View {
         self.finish = finish
     }
 
-    /// The models to download: the transcription model; the cleanup needs none (ADR 0019).
-    private var chosen: [ModelDescriptor] { [settings.transcriptionModel] }
+    /// The models to download: the transcription model and, on the Mac, the cleanup model when it
+    /// is one Outloud runs itself; Apple's model needs none (ADR 0019, ADR 0043).
+    private var chosen: [ModelDescriptor] {
+        [settings.transcriptionModel]
+            + (settings.cleanupEnabled ? settings.localCleanupModel.map { [$0] } ?? [] : [])
+    }
 
     private var isReady: Bool { chosen.allSatisfy { library.state(of: $0).isInstalled } }
     private var isDownloading: Bool { chosen.contains { library.state(of: $0).isDownloading } }
@@ -57,6 +61,7 @@ public struct ModelSetup: View {
         .task { await updateMissing() }
         .trackingCleanupAvailability($availability)
         .onChange(of: library.states) { Task { await updateMissing() } }
+        .onChange(of: chosen.map(\.id)) { Task { await updateMissing() } }
         .sheet(isPresented: $showingPrivacy) {
             VStack(alignment: .leading, spacing: Tokens.Spacing.l) {
                 PrivacyNotice(period: settings.retentionPeriod)
@@ -105,10 +110,13 @@ public struct ModelSetup: View {
     }
 
     private var cleanupCard: some View {
-        card {
+        let local = settings.localCleanupModel
+        return card {
             Toggle(
                 isOn: Binding(
-                    get: { settings.cleanupEnabled && availability == .available },
+                    get: {
+                        settings.cleanupEnabled && (local != nil || availability == .available)
+                    },
                     set: { settings.cleanupEnabled = $0 })
             ) {
                 VStack(alignment: .leading, spacing: Tokens.Spacing.xs) {
@@ -119,8 +127,14 @@ public struct ModelSetup: View {
                 }
             }
             .toggleStyle(CheckboxStyle())
-            .disabled(availability != .available)
-            CleanupAvailabilityNote(availability: availability)
+            .disabled(local == nil && availability != .available)
+            #if os(macOS)
+                CleanupModelPicker(settings: settings)
+                if let local, settings.cleanupEnabled {
+                    stateLine(for: local)
+                }
+            #endif
+            if local == nil { CleanupAvailabilityNote(availability: availability) }
         }
     }
 

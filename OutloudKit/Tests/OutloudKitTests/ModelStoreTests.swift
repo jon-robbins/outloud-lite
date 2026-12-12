@@ -51,7 +51,7 @@ struct ModelStoreTests {
                 .lfs("Encoder.mlmodelc/weights/weight.bin", size: 4096, sha256: sha256(weights)),
                 .git("config.json", size: Int64(config.count), blob: gitBlob(config)),
             ],
-            languages: ["de", "en"], attribution: "")
+            languages: ["en"], attribution: "")
     }
 
     private func store(
@@ -254,8 +254,8 @@ struct ModelStoreTests {
         }
     }
 
-    @MainActor @Test func offersTheLipReaderForDownloadButNotForTranscription() throws {
-        #expect(ModelCatalog.model(id: ModelCatalog.lipReading.id) == ModelCatalog.lipReading)
+    @MainActor @Test func excludesTheLipReaderFromTheLeanCatalogue() throws {
+        #expect(ModelCatalog.model(id: ModelCatalog.lipReading.id) == nil)
         #expect(!ModelCatalog.all.contains(ModelCatalog.lipReading))
         let settings = OutloudSettings(defaults: try #require(UserDefaults(suiteName: "\(UUID())")))
         settings.transcriptionModelID = ModelCatalog.lipReading.id

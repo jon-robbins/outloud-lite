@@ -1,3 +1,14 @@
+# Lean Mac fork architecture
+
+The Mac target links OutloudKit and OutloudUI with FluidAudio, WhisperKit, Apple Foundation Models and system SQLite. It excludes MLX, OutloudLipreading, Sparkle, camera capture, media control and correction-learning observers. HistoryStore selects the SQLite implementation for the Mac app and retains its legacy format for inherited callers. Engines owns the one-hour residency timer. ContextReader runs a bounded one-shot Accessibility read off the main actor while microphone capture starts. Apple cleanup sessions run in the system-managed local model process.
+
+WhisperKit 1.1.1 supplies only the WhisperKit product, excluding its speech synthesis and speaker-analysis products. The bundled manifest pins compiled model files from Argmax and tokenizer files from the original OpenAI repositories. Per-file source metadata controls the download URL; all files retain the normal content-hashed cache layout and model-specific snapshot paths. Tokenizer parsing is checked locally before invoking the SDK. Engines releases a previously selected engine before loading its replacement. AppModel gates microphone startup on engine readiness, and DictationController notifies the stop cue immediately after capture ends.
+
+HistoryStore also owns optional transcript-file writes, serialised off the UI actor. JSONL appends use nonblocking process locks, bounded tail reads and rollback on write failure; valid final records without a newline are preserved. Export failure is separate from history failure and does not undo a saved entry. Files selected outside the app's managed history are independent copies. OutloudSettings persists customCleanupPrompt (separate from the duration-estimate fingerprint), transcriptFolderPath and transcriptFileFormat.
+
+
+The inherited component reference follows. Removed products are not part of the Mac release.
+
 # Architecture
 
 This document owns the system's components, the communication paths between
@@ -119,11 +130,15 @@ not ended in `UserDefaults`, and both apps go on with them at launch. A
 request is allowed onto an expensive network only when the user allowed
 cellular data.
 
+On the Mac the `Cleaning` protocol has two implementations: `AppleCleaner` and `LocalCleaner`
+(ADR 0043). `LocalCleaner` builds chat turns and hands them to a `TextGenerating`; the adapter
+`OutloudMLX` implements it with `MLXLLM` (greedy decoding, thinking off) and loads the
+verified model folder from the cache. `LocalCleaners` keeps the loaded model and unloads it
+after an hour without use. The setting `cleanupModelID` picks the implementation.
+
 Before the cleanup model sees a transcript, `HesitationFilter` removes
-hesitation sounds ("äh", "uh"; "um" and "er" only where a comma sets them
-off, since they are German words) and, in a German text (by
-`NLLanguageRecognizer`), "also" at the start of a sentence: the model,
-left to drop it at the start of two sentences in a row, repeats the first.
+hesitation sounds ("uh", "um", "er", "hmm") with the commas around them;
+fillers that can carry meaning ("like", "you know", "also") are left to the model.
 Each cleanup opens a fresh session whose
 transcript holds the instructions of `CleanupPrompt` and the worked
 examples as earlier turns; the transcript follows, framed as

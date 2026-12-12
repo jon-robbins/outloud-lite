@@ -30,7 +30,7 @@ TextEdit is open with an empty document.
    is pasted into session B, also after waiting.
 6. Switch back to session A: the text appears in its input and the overlay shows "Pasted".
 7. In TextEdit, dictate a long sentence and, while its ring still runs, hold ⌥ ⌘ again in
-   TextEdit, say "Für das nächste Feld" and release. The first ring goes at the second press.
+   TextEdit, say "For the next field" and release. The first ring goes at the second press.
    Stay in TextEdit: the first text is pasted into TextEdit; once the second is done, the
    overlay says "Copied — press ⌘V where you want the text." and the clipboard holds it.
 8. Repeat step 7, but switch to Messages' message field right after the second release: the

@@ -1,84 +1,66 @@
 {
-  "sourceLanguage" : "en",
-  "strings" : {
-    "CFBundleDisplayName" : {
-      "comment" : "Bundle display name",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Outloud"
+  "sourceLanguage": "en",
+  "strings": {
+    "CFBundleDisplayName": {
+      "comment": "Bundle display name",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Outloud"
           }
         }
       }
     },
-    "CFBundleName" : {
-      "comment" : "Bundle name",
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Outloud"
+    "CFBundleName": {
+      "comment": "Bundle name",
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Outloud"
           }
         }
       }
     },
-    "NSAudioCaptureUsageDescription" : {
-      "comment" : "Privacy - Audio Capture Usage Description",
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Outloud hört, ob Musik oder ein Video beim Diktieren pausiert hat, damit danach nur weiterspielt, was es pausiert hat. Dabei wird nichts aufgenommen."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Outloud listens whether music or a video paused while you dictate, so that it plays on afterwards only what it paused. Nothing is recorded."
+    "NSAudioCaptureUsageDescription": {
+      "comment": "Privacy - Audio Capture Usage Description",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outloud listens whether music or a video paused while you dictate, so that it plays on afterwards only what it paused. Nothing is recorded."
           }
         }
       }
     },
-    "NSCameraUsageDescription" : {
-      "comment" : "Privacy - Camera Usage Description",
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ist Lippenlesen an, beobachtet Outloud deinen Mund, solange du das Kürzel hältst, um ohne Ton zu lesen, was du sagst. Behalten wird nur ein kleines Bild deines Mundes, auf diesem Mac."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "With lip reading on, Outloud watches your mouth while you hold the shortcut, to read what you say without sound. Only a small picture of your mouth is kept, on this Mac."
+    "NSCameraUsageDescription": {
+      "comment": "Privacy - Camera Usage Description",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With lip reading on, Outloud watches your mouth while you hold the shortcut, to read what you say without sound. Only a small picture of your mouth is kept, on this Mac."
           }
         }
       }
     },
-    "NSMicrophoneUsageDescription" : {
-      "comment" : "Privacy - Microphone Usage Description",
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Outloud nimmt deine Stimme auf, solange du das Kürzel hältst, um sie auf diesem Mac in Text umzuwandeln."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Outloud records your voice while you hold the shortcut, to turn it into text on this Mac."
+    "NSMicrophoneUsageDescription": {
+      "comment": "Privacy - Microphone Usage Description",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outloud records your voice while you hold the shortcut, to turn it into text on this Mac."
           }
         }
       }
     }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }
