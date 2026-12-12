@@ -27,11 +27,11 @@ struct OutloudSettingsTests {
         #expect(!reloaded.submitsAfterPaste(in: nil))
     }
 
-    @Test func aNewInstallCleansUpWithQwen17B() throws {
+    @Test func aNewInstallCleansUpWithQwen4B() throws {
         let defaults = try #require(UserDefaults(suiteName: "OutloudSettingsTests-\(UUID())"))
         let settings = OutloudSettings(defaults: defaults)
         #expect(settings.cleanupModelID == ModelCatalog.defaultCleanup.id)
-        #expect(settings.localCleanupModel?.displayName == "Qwen3 1.7B")
+        #expect(settings.localCleanupModel?.displayName == "Qwen3 4B")
     }
 
     @Test func anInstallFromBeforeTheChoiceKeepsAppleIntelligence() throws {

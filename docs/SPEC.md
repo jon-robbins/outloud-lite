@@ -402,6 +402,11 @@ Verified by: `apps/macos/e2e/lip-reading.md`.
 ### Cleanup
 
 - Cleanup is optional.
+- On the Mac, the "Cleanup model" setting is one drop-down: Apple Intelligence (on-device,
+  no download) or a local Qwen3 model (0.6B, 1.7B or 4B, 4-bit, run with MLX; ADR 0043). New
+  installs select Qwen3 4B; the setup screen downloads it (2.3 GB). The model that is chosen
+  but not installed leaves the transcript unchanged. Both kinds run on the device and use the
+  same prompt and the same checks. The local model is released after an hour idle.
 - It fixes punctuation, removes filler words and sets paragraphs, in
   English.
 - It does not change the content. Words that soften a statement ("sort of",

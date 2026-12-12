@@ -130,6 +130,12 @@ not ended in `UserDefaults`, and both apps go on with them at launch. A
 request is allowed onto an expensive network only when the user allowed
 cellular data.
 
+On the Mac the `Cleaning` protocol has two implementations: `AppleCleaner` and `LocalCleaner`
+(ADR 0043). `LocalCleaner` builds chat turns and hands them to a `TextGenerating`; the adapter
+`OutloudMLX` implements it with `MLXLLM` (greedy decoding, thinking off) and loads the
+verified model folder from the cache. `LocalCleaners` keeps the loaded model and unloads it
+after an hour without use. The setting `cleanupModelID` picks the implementation.
+
 Before the cleanup model sees a transcript, `HesitationFilter` removes
 hesitation sounds ("uh", "um", "er", "hmm") with the commas around them;
 fillers that can carry meaning ("like", "you know", "also") are left to the model.

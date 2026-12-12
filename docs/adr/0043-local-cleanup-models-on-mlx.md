@@ -28,7 +28,9 @@ We add MLX Swift LM (`MLXLLM`) as a second cleanup runtime on macOS and offer th
 `mlx-community`, 4-bit, Apache-2.0, each pinned to a revision and file hashes in the model
 catalogue: Qwen3 0.6B (0.34 GB), Qwen3 1.7B (0.97 GB) and Qwen3 4B (2.26 GB). The setting
 "Cleanup model" is one drop-down: Apple Intelligence and the three models. New installs select
-Qwen3 1.7B; the user decided this on 2026-12-09.
+Qwen3 1.7B; the user decided this on 2026-12-09 and changed it to Qwen3 4B on 2026-12-11, after the
+benchmark showed that only the 4B model matches Apple's quality and resists injected instructions.
+The 0.6B and 1.7B models stay in the drop-down; the user tunes them later.
 
 The existing downloader fetches and verifies the files (HTTPS, pinned revision, hashes); MLX
 loads from that local folder and never from the network. A new `MLXCleaner` implements
